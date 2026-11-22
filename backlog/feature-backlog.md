@@ -1400,7 +1400,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Dijital süreç; resepsiyon tasarrufu |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 6; başlamadan onay biçimi kararı: "okudum, onaylıyorum" mı e-imza mı). Araştırılacak |
 | **Bağımlılıklar** | PORTAL-003 |
 | **Notlar** | v1.0 dışı aday; Türkiye hukuki geçerlilik araştırılmalı → [IDEA-018](../research/ideas.md#idea-018--consent-and-document-signature-workflow), [PATTERN-014](../research/patterns.md#pattern-014--document-to-signature-continuity). DaySmart sandbox observation (bölüm 3): Draw/Type Signature; Lock Letter after sign → [PATTERN-023](../research/patterns.md#pattern-023--post-signature-document-immutability). **Templates Module:** Forms — Designer/Preview/Logic; conditional form logic; multi-page — → [daysmart.md](../competitors/daysmart.md#templates-forms). **Clients Module** form template örnekleri — → [daysmart.md](../competitors/daysmart.md#documents). **E-Vet SMART:** Anestezi İzin Formu — auto-fill owner/patient; imza + PDF/print; metin nihai şablon değil — → [e-vet.md](../competitors/e-vet.md#hasta-formları) |
 
@@ -1516,7 +1516,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Merkezi iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | — |
 | **Notlar** | **v1.0 dışı aday** → [IDEA-019](../research/ideas.md#idea-019--unified-client-communication-timeline). Inbox (active workspace) ≠ Communication History — → [daysmart.md](../competitors/daysmart.md#platform-inbox), [PATTERN-015](../research/patterns.md#pattern-015--conversation-to-patient-context). Outbound auto history capture (BCC örneği) — → [daysmart.md](../competitors/daysmart.md#config-bcc-forwarding) |
 
@@ -1532,7 +1532,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Etkileşimli iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | v1.0 dışı aday. **DaySmart (observed):** global Inbox + Two-Way SMS — → [daysmart.md](../competitors/daysmart.md#platform-inbox) |
 
@@ -1548,7 +1548,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Zengin iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-002 |
 | **Notlar** | v1.0 dışı aday |
 
@@ -1564,7 +1564,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Operasyonel takip |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | v1.0 dışı aday. Client/Contact/Global task read-models — shared Task domain (**implementation inferred**) — → [daysmart.md](../competitors/daysmart.md#platform-global-tasks), [PATTERN-026](../research/patterns.md#pattern-026--unified-task-worklist). Reminder **değil** |
 
@@ -1580,7 +1580,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Hasta odaklı iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Düşük |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | → [PATTERN-015](../research/patterns.md#pattern-015--conversation-to-patient-context) |
 
@@ -1596,7 +1596,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Temiz inbox; erişilebilir geçmiş |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | Sağ panel müşteri bağlamı → [PATTERN-015](../research/patterns.md#pattern-015--conversation-to-patient-context). **Clients Module:** Client Communications geçmişi. **Contacts Module:** Contact/Company communication feed — shared source — → [daysmart.md](../competitors/daysmart.md#contact-communications) |
 
@@ -2494,7 +2494,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Hesap verebilirlik |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Planlandı |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 2). Planlandı |
 | **Bağımlılıklar** | APPT-011 |
 | **Notlar** | DaySmart sandbox — Census satırından Appointment History: gözlemlenen örnekte created olayı, zaman ve kullanıcı; tam randevu yaşam döngüsü **doğrulanmadı** → [daysmart.md](../competitors/daysmart.md#appointment-history) |
 
@@ -2510,7 +2510,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Gerçekçi planlama |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Planlandı |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 3). Planlandı |
 | **Bağımlılıklar** | — |
 | **Notlar** | → [PATTERN-012](../research/patterns.md#pattern-012--configurable-resource-calendar). DaySmart sandbox: gün/hafta, hekim + Tech Appts kolonları, All Columns, boş hücre → randevu modalı — sandbox gözlemi. **Canlı sandbox — Boarding:** oda-kaynak timeline; Max:N kapasite; gün/hafta/ay — **doğrulanmadı** → [daysmart.md](../competitors/daysmart.md#reservation-calendar). **E-Vet SMART:** Yeni Randevu — Bölüm + Veteriner seçimi; slot ızgarası — → [e-vet.md](../competitors/e-vet.md#randevular). Global **Randevular** Ay/Hafta/Gün + Bölüm/Veteriner filtre — → [e-vet.md](../competitors/e-vet.md#randevular--global-calendar) |
 
@@ -3054,7 +3054,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Hızlı, hafif, KVKK açısından temiz tanıtım sitesi |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta (tahmin; ölçülmedi) |
-| **Durum** | Planlandı |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 4). Planlandı |
 | **Bağımlılıklar** | ADR-033 uygulaması (kullanıcı), AK-7, AK-8 |
 | **Notlar** | Öneri [ux/tanitim-sitesi-onerisi.md](../ux/tanitim-sitesi-onerisi.md) bölüm 6.3 ve 7 |
 
@@ -3364,7 +3364,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Her klinik AI'yi ihtiyacı kadar alır, Vetinity için maliyet öngörülebilir kalır |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Planlandı (tarife örnek, gerçek kullanımla kesinleşir). **2026-11-14 değişiklik (ADR-044):** AI her pakette kotalı dahil; kota kullanıcı başına (örnek Temel 100, Profesyonel 300, Kurumsal 800 kredi/ay), klinikte havuzlanır, kişi kendi payının en çok 2 katını harcar; aşımda ek kredi; dahil kota yalnız Hızlı AI (Haiku) |
+| **Durum** | Canlıda (kısmen, 2026-11-22 kontrolü): Kota ve hediye kredi (klinik başına aylık: Temel 0, Profesyonel 500, Kurumsal 2.000; denemede 0), kullanım ve maliyet takibi, maliyet sınırları, platform yöneticisinin elle fon tanımlaması canlıda (2026-11-20 06:30, AI-007/008). Kliniğin kendisinin ek kredi satın alması (iyzico) yok. Not: aşağıdaki 2026-11-14 kullanıcı başına kota sayıları (100/300/800) kodda uygulanmadı; geçerli olan klinik başına paket hediyesi. Önceki durum: Planlandı (tarife örnek, gerçek kullanımla kesinleşir). **2026-11-14 değişiklik (ADR-044):** AI her pakette kotalı dahil; kota kullanıcı başına (örnek Temel 100, Profesyonel 300, Kurumsal 800 kredi/ay), klinikte havuzlanır, kişi kendi payının en çok 2 katını harcar; aşımda ek kredi; dahil kota yalnız Hızlı AI (Haiku) |
 | **Bağımlılıklar** | TIER-001, AI-007, AI-008, ücretli ödemenin canlıya açılması, tek seferlik ödeme |
 | **Notlar** | Pilottan sonra (kullanıcı kararı 2026-10-30). Hukuk doğrulanmadı: dövizle fiyatlama, yurt dışı veri aktarımı, fon iadesi. Çalışmadan sitede yazılmaz. Kapsama alınanlar (2026-11-06, SaaS taraması): kalan kredi ve fon, özellik bazlı tüketim ekranı (hasta adı yok); harcama sırası tek cümle; teknik hatada kredi düşmez, liste açık ("beğenmedim" kapsam dışı); "kota bitince yalnız AI durur" her yerde aynı, Fon ekle bağlantısı; aylık eklenti ve ek fon yan yana, "otomatik para çekilmez". Açık karar: fon ömrü ve iade kuralı |
 
@@ -3380,7 +3380,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Fiyat ve kalite varsayımla değil gerçek veriyle belirlenir |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Planlandı. **2026-11-14:** pilotta ödeme altyapısını beklemeden ücretsiz erken deneme kararı (ADR-044 D4): yalnız Haiku, hasta geçmişi özeti, pilot kliniğe özel açma ayarı, düşük aylık harcama sınırı. Ön koşul: kullanıcı Claude Console API hesabını açıp anahtarı sunucuya girer (D5) |
+| **Durum** | Canlıda (kısmen, 2026-11-22 kontrolü): Altyapı (sağlayıcıdan bağımsız katman, token ve maliyet kaydı) ve hasta geçmişi özeti (AI-002) canlıda (2026-11-20 06:30). Pilotta erken deneme Claude API anahtarını ve bakiyeyi bekliyor; gerçek AI isteği denenmedi. Önceki durum: Planlandı. **2026-11-14:** pilotta ödeme altyapısını beklemeden ücretsiz erken deneme kararı (ADR-044 D4): yalnız Haiku, hasta geçmişi özeti, pilot kliniğe özel açma ayarı, düşük aylık harcama sınırı. Ön koşul: kullanıcı Claude Console API hesabını açıp anahtarı sunucuya girer (D5) |
 | **Bağımlılıklar** | ADR-008, ADR-044, AI-002, AI-008 |
 | **Notlar** | İlk özellik kullanıcı kararı (2026-11-06). Sesli not (AI-005 + AI-001) sonraya kalır. Kırmızı bayrak taraması alınmaz (ADR-008 sınırı). Deneme klinikleri bilgilendirilir; kimlik bilgisi mümkün olduğunca gönderilmez. Her gerçek istek para tutar |
 
@@ -3562,7 +3562,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Reçete ve stokta doğru ürün bilgisi iş akışının içinde; lab sonuçları okunur ve karşılaştırılabilir; cihaz entegrasyonu ve AI lab özeti için yapılandırılmış veri |
 | **Öncelik** | P2 (öneri) |
 | **Tahmini zorluk** | Orta (Dilim 1–2), Orta (Dilim 3) |
-| **Durum** | Planlandı ([ADR-049](../decisions/ADR-049-ilac-rehberi-ve-klinik-basvuru.md) kabul edildi, 2026-11-16; tanı desteği AI-105 ile, kural tabanlı ekran yok). Dilim 1'in verisi Bakanlık iznine bağlı: talebi kullanıcı gönderir, izin gelmeden toplu alım yok; model ve ekran işi paralel başlayabilir. Roadmap'e alınmadı |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 1). Planlandı ([ADR-049](../decisions/ADR-049-ilac-rehberi-ve-klinik-basvuru.md) kabul edildi, 2026-11-16; tanı desteği AI-105 ile, kural tabanlı ekran yok). Dilim 1'in verisi Bakanlık iznine bağlı: talebi kullanıcı gönderir, izin gelmeden toplu alım yok; model ve ekran işi paralel başlayabilir. Roadmap'e alınmadı |
 | **Bağımlılıklar** | ADR-049; Dilim 3 için INT-001 isteğe bağlı; AI-105 bu veriyi sonradan kullanır |
 | **Notlar** | Kaynak HBS sorgusu 2026-11-15'te 1.749 kayıt; etken madde adları normalize değil, eşleme bizde. Rakip içeriği alınmaz; görünüm kopyalanmaz. Tanı, doz ve tedavi önermez; "olası teşhis", "%" ifadesi kullanılmaz (ADR-008, AI-105 ile tutarlı). Global referans aralığı tablosu sunulmaz (aralık laboratuvara özgü). Paket önerisi: her pakette. Nekropsi ve semptom "olası hastalık" ekranları için madde açılmadı → [e-vet.md](../competitors/e-vet.md#nekropsi-modül) |
 

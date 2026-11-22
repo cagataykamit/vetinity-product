@@ -14,7 +14,7 @@ Durum etiketleri: Canlıda · Canlıda (kısmen) · Main'de, canlıya çıkmadı
 |---|---|---|---|---|---|
 | P0 | 27 | 27 | 0 | 0 | 0 |
 | P1 | 105 | 102 | 1 | 1 (MOBILE-002 geliştiriliyor) | 1 |
-| P2 | 63 | 29 | 6 | 23 (13 planlı, 10 araştırılacak) | 5 |
+| P2 | 63 | 29 | 8 | 21 (11 planlı, 10 araştırılacak) | 5 |
 | P3 | 11 | 0 | 0 | 10 (3 planlı, 7 araştırılacak) | 1 |
 
 Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları, tasarım taslakları) aşağıda "Şu an yürüyenler"de.
@@ -278,30 +278,28 @@ Geliştiriliyor: 1 · Canlıda (kısmen): 1 · Canlıda: 102 · Ertelendi: 1
 
 ## P2 (63 madde)
 
-Planlandı: 13 · Araştırılacak: 10 · Canlıda (kısmen): 6 · Canlıda: 29 · Ertelendi: 5
+Planlandı: 11 · Araştırılacak: 10 · Canlıda (kısmen): 8 · Canlıda: 29 · Ertelendi: 5
 
 | Kimlik | Başlık | Durum | Not |
 |---|---|---|---|
 | [UX-009](../backlog/feature-backlog.md#ux-009--menü-görünümünün-son-hali-satırlar-netleşince) | Menü görünümünün son hali (satırlar netleşince) | Planlandı |  |
 | [APPT-023](../backlog/feature-backlog.md#appt-023--sms-bildirimleri) | SMS bildirimleri | Planlandı |  |
-| [APPT-024](../backlog/feature-backlog.md#appt-024--randevu-talebi-geçmişi-ve-denetim-izi) | Randevu talebi geçmişi ve denetim izi | Planlandı |  |
-| [APPT-025](../backlog/feature-backlog.md#appt-025--kaynak-bazlı-takvim) | Kaynak bazlı takvim | Planlandı |  |
+| [APPT-024](../backlog/feature-backlog.md#appt-024--randevu-talebi-geçmişi-ve-denetim-izi) | Randevu talebi geçmişi ve denetim izi | Planlandı | Sıraya alındı (kullanıcı 2026-11-22, sıra 2) |
+| [APPT-025](../backlog/feature-backlog.md#appt-025--kaynak-bazlı-takvim) | Kaynak bazlı takvim | Planlandı | Sıraya alındı (kullanıcı 2026-11-22, sıra 3) |
 | [INT-003](../backlog/feature-backlog.md#int-003--sms-entegrasyonu) | SMS entegrasyonu | Planlandı | Deneme dalında ertelendi olarak işaretleniyor (SMS deneme kaydından çıkarıldı) |
 | [INT-004](../backlog/feature-backlog.md#int-004--whatsapp-entegrasyonu) | WhatsApp entegrasyonu | Planlandı |  |
 | [INT-006](../backlog/feature-backlog.md#int-006--pos-ve-online-ödeme) | POS ve online ödeme | Planlandı |  |
-| [REF-001](../backlog/feature-backlog.md#ref-001--ilaç-rehberi-ve-lab-değer-işareti) | İlaç rehberi ve lab değer işareti | Planlandı | ADR-049 kabul; ilaç verisi Bakanlık iznine bağlı (talep CİMER'den gönderildi). Tanı desteği AI-105 ile |
-| [WEB-008](../backlog/feature-backlog.md#web-008--tanıtım-sitesinin-ayrı-derlemesi-ve-çerezsiz-ziyaret-sayacı) | Tanıtım sitesinin ayrı derlemesi ve çerezsiz ziyaret sayacı | Planlandı |  |
+| [REF-001](../backlog/feature-backlog.md#ref-001--ilaç-rehberi-ve-lab-değer-işareti) | İlaç rehberi ve lab değer işareti | Planlandı | Sıraya alındı (kullanıcı 2026-11-22, sıra 1). ADR-049 kabul; ilaç verisi Bakanlık iznine bağlı (talep CİMER'den gönderildi). Tanı desteği AI-105 ile |
+| [WEB-008](../backlog/feature-backlog.md#web-008--tanıtım-sitesinin-ayrı-derlemesi-ve-çerezsiz-ziyaret-sayacı) | Tanıtım sitesinin ayrı derlemesi ve çerezsiz ziyaret sayacı | Planlandı | Sıraya alındı (kullanıcı 2026-11-22, sıra 4) |
 | [TIER-011](../backlog/feature-backlog.md#tier-011--hekim-mobil-uygulaması) | Hekim mobil uygulaması | Planlandı |  |
 | [TIER-012](../backlog/feature-backlog.md#tier-012--iys-ve-tarbil-araştırması) | İYS ve Tarbil araştırması | Planlandı | Araştırma bitti, ADR-046 kabul; ticari ileti gönderimi canlıda kapalı |
-| [TIER-013](../backlog/feature-backlog.md#tier-013--ai-eklentisi-kredi-kota-ve-fon) | AI eklentisi: kredi, kota ve fon | Planlandı | ADR-044 güncellendi (main'de): her pakette kullanıcı başına kota (örnek Temel 100 / Profesyonel 300 / Kurumsal 800 kredi/ay), ek kredi satışı |
-| [TIER-014](../backlog/feature-backlog.md#tier-014--ai-altyapısı-ve-ilk-özellik-denemesi) | AI altyapısı ve ilk özellik denemesi | Planlandı | ADR-044 güncellendi (main'de): her pakette kullanıcı başına kota (örnek Temel 100 / Profesyonel 300 / Kurumsal 800 kredi/ay), ek kredi satışı |
-| [PORTAL-005](../backlog/feature-backlog.md#portal-005--dijital-onam-ve-imza) | Dijital onam ve imza | Araştırılacak |  |
-| [MSG-001](../backlog/feature-backlog.md#msg-001--klinik-inbox) | Klinik inbox | Araştırılacak |  |
-| [MSG-002](../backlog/feature-backlog.md#msg-002--iki-yönlü-mesajlaşma) | İki yönlü mesajlaşma | Araştırılacak |  |
-| [MSG-003](../backlog/feature-backlog.md#msg-003--konuşmaya-attachment) | Konuşmaya attachment | Araştırılacak |  |
-| [MSG-004](../backlog/feature-backlog.md#msg-004--konuşmadan-görev-oluşturma) | Konuşmadan görev oluşturma | Araştırılacak |  |
-| [MSG-005](../backlog/feature-backlog.md#msg-005--konuşmayı-hasta-ile-ilişkilendirme) | Konuşmayı hasta ile ilişkilendirme | Araştırılacak |  |
-| [MSG-006](../backlog/feature-backlog.md#msg-006--konuşma-arşivleme-ve-kapatma) | Konuşma arşivleme ve kapatma | Araştırılacak |  |
+| [PORTAL-005](../backlog/feature-backlog.md#portal-005--dijital-onam-ve-imza) | Dijital onam ve imza | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 6; başlamadan onay biçimi kararı: "okudum, onaylıyorum" mı e-imza mı) |
+| [MSG-001](../backlog/feature-backlog.md#msg-001--klinik-inbox) | Klinik inbox | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
+| [MSG-002](../backlog/feature-backlog.md#msg-002--iki-yönlü-mesajlaşma) | İki yönlü mesajlaşma | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
+| [MSG-003](../backlog/feature-backlog.md#msg-003--konuşmaya-attachment) | Konuşmaya attachment | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
+| [MSG-004](../backlog/feature-backlog.md#msg-004--konuşmadan-görev-oluşturma) | Konuşmadan görev oluşturma | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
+| [MSG-005](../backlog/feature-backlog.md#msg-005--konuşmayı-hasta-ile-ilişkilendirme) | Konuşmayı hasta ile ilişkilendirme | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
+| [MSG-006](../backlog/feature-backlog.md#msg-006--konuşma-arşivleme-ve-kapatma) | Konuşma arşivleme ve kapatma | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
 | [IMG-005](../backlog/feature-backlog.md#img-005--dicom-desteği-araştırması) | DICOM desteği araştırması | Araştırılacak |  |
 | [IMG-006](../backlog/feature-backlog.md#img-006--dijital-röntgen-cihazı-entegrasyonu-araştırması) | Dijital röntgen cihazı entegrasyonu araştırması | Araştırılacak |  |
 | [INT-001](../backlog/feature-backlog.md#int-001--laboratuvar-cihazı-entegrasyonu-araştırması) | Laboratuvar cihazı entegrasyonu araştırması | Araştırılacak |  |
@@ -311,6 +309,8 @@ Planlandı: 13 · Araştırılacak: 10 · Canlıda (kısmen): 6 · Canlıda: 29 
 | [PORTAL-004](../backlog/feature-backlog.md#portal-004--açık-fatura-görüntüleme) | Açık fatura görüntüleme | Canlıda (kısmen) | Bakiye/ödeme var; fatura modeli yok (ADR-012) |
 | [APPT-036](../backlog/feature-backlog.md#appt-036--provider-seçimlerinde-uygunluk-ve-rol-filtresi) | Provider seçimlerinde uygunluk ve rol filtresi | Canlıda (kısmen) | Hekim filtresi yalnız geliş diyaloğunda |
 | [APPT-026](../backlog/feature-backlog.md#appt-026--kayıtlı-filtreler-ve-talep-görünüm-tercihleri) | Kayıtlı filtreler ve talep görünüm tercihleri | Canlıda (kısmen) | Kayıtlı filtreler randevu takviminde ve talep listesinde canlıda (2026-11-20 20:28; panel `d5edb75a`). "Talep görünüm tercihleri"nin geri kalanı doğrulanmadı |
+| [TIER-014](../backlog/feature-backlog.md#tier-014--ai-altyapısı-ve-ilk-özellik-denemesi) | AI altyapısı ve ilk özellik denemesi | Canlıda (kısmen) | Altyapı (sağlayıcıdan bağımsız katman, token ve maliyet kaydı) ve hasta geçmişi özeti (AI-002) canlıda (2026-11-20 06:30). Pilotta erken deneme Claude API anahtarını ve bakiyeyi bekliyor; gerçek AI isteği denenmedi |
+| [TIER-013](../backlog/feature-backlog.md#tier-013--ai-eklentisi-kredi-kota-ve-fon) | AI eklentisi: kredi, kota ve fon | Canlıda (kısmen) | Kota ve hediye kredi (klinik başına aylık: Temel 0, Profesyonel 500, Kurumsal 2.000; denemede 0), kullanım ve maliyet takibi, maliyet sınırları, platform yöneticisinin elle fon tanımlaması canlıda (2026-11-20 06:30, AI-007/008). Kliniğin kendisinin ek kredi satın alması (iyzico) yok |
 | [UX-007](../backlog/feature-backlog.md#ux-007--rol-bazlı-ayrı-menüler) | Rol bazlı ayrı menüler | Ertelendi |  |
 | [FIN-006](../backlog/feature-backlog.md#fin-006--çoklu-para-birimi) | Çoklu para birimi | Ertelendi |  |
 | [FIN-007](../backlog/feature-backlog.md#fin-007--eski-ödemelerin-bağlanması-ve-açılış-bakiyesi) | Eski ödemelerin bağlanması ve açılış bakiyesi | Ertelendi | İçe aktarmada açılış bakiyesi var (TIER-024); elle kayıt ertelendi |
