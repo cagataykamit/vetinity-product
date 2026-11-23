@@ -1,6 +1,6 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-11-23 11:05 (durum panosu oturumu; 11:00 yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Son güncelleme:** 2026-11-23 12:45 (durum panosu oturumu; pilot kiracı kalıcı silindi, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
 > **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `60f84e5d` (2026-11-23 10:50), panel `9e017c08` (`main-PQUAYCFT.js`; 10:51), portal, tanıtım ve klinik sitesi `498bafa9` (portal `main-4X6GMUJ7.js`; 09:45). [Sürüm notu](../release-notes/2026-11-23-musteri-hasta-silme-paneli.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
@@ -77,6 +77,7 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Hasta kartı zaman çizelgesi A (gün başlıklı gruplar, tür renk ve ikonu, bekleyen sarı / iptal kırmızı, "Eski programdan" etiketi); ürün adı aktarmasında noktasız "ı" sözlüğü ve `fix-product-names` komutu | BE `bcc964eb`, panel `1ee56528` (`feature/zaman-cizelgesi-a`, `fix/urun-adi-noktasiz-i`) | Canlıda (2026-11-23 02:31) | Canlıda pilot kiracısında 949 ürün adı düzeltildi, ikinci çalıştırmada 0 (sürüm notu; DB'de ben okumadım). Migration yok, yedek 02:32 ([sürüm notu](../release-notes/2026-11-23-zaman-cizelgesi-ve-urun-adlari.md)) |
 | 13 düzen işi (B-01, B-02 → [ADR-052](../decisions/ADR-052-ozet-kaldirilir-rapor-merkezi-sorular.md) eki, G-02, G-04, S-03, R-02, M-02, A-04, S-05, L-01, T-04, W-01/K-01 klinik sitesi yenilemesi; T-03 hariç), küçük tasarım maddeleri, para birimi alanı kalktı, "Boş saat bul" açık günden, Raporlar açılışı, APPT-025 takvimden gelen saat, aşı çift sayımı, kamerayla barkod tüm paketlerde ([ADR-035](../decisions/ADR-035-paketler-ve-fiyat.md) eki), hukuki metin yer tutucuları ve yeni sürümler (kullanıcılar bir kez yeniden onaylar), ürün adı sözlüğü, müşteri ve hasta yumuşak silme backend ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md)) | BE `3ac749d1`, panel/portal/site `498bafa9`, docs `a5d2ba1` | Canlıda (2026-11-23 09:45) | Migration: komut ve sorgu DB'ye yalnız ekleme (yumuşak silme sütunları); 4 yetki bağı; yedek 09:42. Pilot kiracısında 49 ürün adı düzeltildi (sürüm notu; DB'de ben okumadım). Ekranlar canlıda girişle denenmedi ([sürüm notu](../release-notes/2026-11-23-tasarim-duzen-isleri-ve-gece-duzeltmeleri.md)) |
 | Müşteri ve hasta silme ekranı ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md)): kartta "…" › Sil (engel nedenleri, Geri al), silinmiş kartta bant ve Geri yükle, Müşteri ve Hasta › Silinenler sekmesi | BE `60f84e5d`, panel `9e017c08`, docs `11756e8` | Canlıda (2026-11-23 11:00) | Migration yok. Canlıda girişle silme ve geri yükleme denenmedi ([sürüm notu](../release-notes/2026-11-23-musteri-hasta-silme-paneli.md)) |
+| Pilot kiracı kalıcı silindi (kullanıcı kararı): canlıdaki tek klinik kiracısı, E-vet aktarması dahil (138.020 satır, 1 kullanıcı). Canlıda yalnız Platform kiracısı kaldı; pilot klinik aynı e-postayla sıfırdan kaydolup içe aktarmayı kendisi yapacak | Silme aracı BE `feature/kiraci-kalici-silme` (+3: `purge-tenant` komutu), main'e alınmadı | Yapıldı (2026-11-23 ~12:37) | Öncesi yedek 12:35 (komut ve sorgu DB `.bak` sunucuda görüldü). Satır sayısı ve kalan kiracı koordinatör bildirimi; DB'de ben okumadım |
 | T-03 tanıtım telefon yeniden tasarımı; T-02 tanıtım görselleri yenilenecek | — | Kullanıcıda | T-03 için örnek galerisi bekleniyor |
 | WhatsApp otomatik kanal araştırması | — | Karar bekliyor | Araştırma bitti, ADR yazılacak (koordinatör bildirimi 2026-11-23) |
 
@@ -122,7 +123,9 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 5. Tasarım taramasının taramadıkları: portal 1280 px ve koyu tema oturumlu ekranlar, davet kabulü, talebin 2.–3. adımları, dolu Veteriner bul, klinik sitesinin diğer konseptleri, Web sayfam sihirbazı 2.–7. ve içe aktarma 2.–4. adımları, salt okunur durum, AI ve platform sayfaları, borçlu Hesabı kapat, yazdırma ve PDF, e-posta şablonları, 768 px, klavye ve ekran okuyucu. Portal stil bütçesi 2,70 kB (sınır 2 kB).
 
 **Pilot verisi**
-1. Pilot verisinde 9 gündür açık kalmış eski bir geliş kaydı: panelde gerekçeli Düzelt ile kapatılır, kod işi yok ([pilot listesi](PILOT-HAZIRLIK-2026-11-20.md)).
+1. ~~Pilot verisinde 9 gündür açık kalmış eski bir geliş kaydı.~~ Konu kapandı: pilot kiracı 2026-11-23 ~12:37 kalıcı silindi (yedek 12:35).
+2. Pilot klinik aynı e-postayla yeniden kaydolup E-vet içe aktarmasını kendisi yapacak; ürün adı sözlüğü ve aktarma düzeltmeleri bu yeni aktarmada denenmiş olur.
+3. Silme aracı (`purge-tenant`, BE `feature/kiraci-kalici-silme`) main'e alınmadı.
 
 **Yerel temizlik (acele yok)**
 1. `.claude/launch.json`'da biriken deneme girdileri; `C:wt` altındaki birleşmiş worktree'ler (silmeden önce her birinde `git status` boş olmalı); yerel dev DB'deki deneme verileri (5 örnek ilaç kaydı dahil). `seed-dev-drug-guide` yalnız Development içindir, canlıda çalıştırılmaz.
