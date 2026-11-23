@@ -1,7 +1,7 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-11-23 09:55 (durum panosu oturumu; 09:45 yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
-> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `3ac749d1` (2026-11-23 09:45), panel, portal, tanıtım ve klinik sitesi `498bafa9` (`main-667WGS2C.js`, portal `main-4X6GMUJ7.js`; 09:45). [Sürüm notu](../release-notes/2026-11-23-tasarim-duzen-isleri-ve-gece-duzeltmeleri.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
+> **Son güncelleme:** 2026-11-23 11:05 (durum panosu oturumu; 11:00 yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `60f84e5d` (2026-11-23 10:50), panel `9e017c08` (`main-PQUAYCFT.js`; 10:51), portal, tanıtım ve klinik sitesi `498bafa9` (portal `main-4X6GMUJ7.js`; 09:45). [Sürüm notu](../release-notes/2026-11-23-musteri-hasta-silme-paneli.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
 **Pilot klinik henüz canlıda değil** (kullanıcı, 2026-11-19). Kullanıcı E-vet aktarmasını canlıda kendisi denedi ve aktardı; pilot kliniğe henüz verilmedi. "Canlıda" etiketi kodun yayında olduğunu söyler, klinikte kullanıldığını değil.
@@ -76,7 +76,7 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Tasarım taraması düzeltmeleri (Fable taraması: 172 ekran, 71 bulgu): liste tabloları 1280 px'e sığar, hastalar listesinde müşteri adı, kurum üyelerinde rol ve klinik, telefonda tek satır sekme, takvim mesai başından açılır, randevuda "Geldi", portal turkuaz, tek terim (geliş, klinik, kurum, yöntem, ırk) | BE `1649c2ea`, panel `6dbe352a` (`fix/tasarim-taramasi`) | Canlıda (2026-11-23) | Migration ve seed yok ([sürüm notu](../release-notes/2026-11-23-tasarim-taramasi-duzeltmeleri.md)) |
 | Hasta kartı zaman çizelgesi A (gün başlıklı gruplar, tür renk ve ikonu, bekleyen sarı / iptal kırmızı, "Eski programdan" etiketi); ürün adı aktarmasında noktasız "ı" sözlüğü ve `fix-product-names` komutu | BE `bcc964eb`, panel `1ee56528` (`feature/zaman-cizelgesi-a`, `fix/urun-adi-noktasiz-i`) | Canlıda (2026-11-23 02:31) | Canlıda pilot kiracısında 949 ürün adı düzeltildi, ikinci çalıştırmada 0 (sürüm notu; DB'de ben okumadım). Migration yok, yedek 02:32 ([sürüm notu](../release-notes/2026-11-23-zaman-cizelgesi-ve-urun-adlari.md)) |
 | 13 düzen işi (B-01, B-02 → [ADR-052](../decisions/ADR-052-ozet-kaldirilir-rapor-merkezi-sorular.md) eki, G-02, G-04, S-03, R-02, M-02, A-04, S-05, L-01, T-04, W-01/K-01 klinik sitesi yenilemesi; T-03 hariç), küçük tasarım maddeleri, para birimi alanı kalktı, "Boş saat bul" açık günden, Raporlar açılışı, APPT-025 takvimden gelen saat, aşı çift sayımı, kamerayla barkod tüm paketlerde ([ADR-035](../decisions/ADR-035-paketler-ve-fiyat.md) eki), hukuki metin yer tutucuları ve yeni sürümler (kullanıcılar bir kez yeniden onaylar), ürün adı sözlüğü, müşteri ve hasta yumuşak silme backend ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md)) | BE `3ac749d1`, panel/portal/site `498bafa9`, docs `a5d2ba1` | Canlıda (2026-11-23 09:45) | Migration: komut ve sorgu DB'ye yalnız ekleme (yumuşak silme sütunları); 4 yetki bağı; yedek 09:42. Pilot kiracısında 49 ürün adı düzeltildi (sürüm notu; DB'de ben okumadım). Ekranlar canlıda girişle denenmedi ([sürüm notu](../release-notes/2026-11-23-tasarim-duzen-isleri-ve-gece-duzeltmeleri.md)) |
-| Müşteri ve hasta silme panel ekranı (ADR-054; backend canlıda) | — | Planlandı | Sonraki yayın |
+| Müşteri ve hasta silme ekranı ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md)): kartta "…" › Sil (engel nedenleri, Geri al), silinmiş kartta bant ve Geri yükle, Müşteri ve Hasta › Silinenler sekmesi | BE `60f84e5d`, panel `9e017c08`, docs `11756e8` | Canlıda (2026-11-23 11:00) | Migration yok. Canlıda girişle silme ve geri yükleme denenmedi ([sürüm notu](../release-notes/2026-11-23-musteri-hasta-silme-paneli.md)) |
 | T-03 tanıtım telefon yeniden tasarımı; T-02 tanıtım görselleri yenilenecek | — | Kullanıcıda | T-03 için örnek galerisi bekleniyor |
 | WhatsApp otomatik kanal araştırması | — | Karar bekliyor | Araştırma bitti, ADR yazılacak (koordinatör bildirimi 2026-11-23) |
 
@@ -104,7 +104,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 2. APPT-024: randevudan talebe geri bağlantı; portal "taleplerim"de geçmiş.
 3. REF-001: global aramada rehber sonucu (ADR-049 açık karar 6); farmasötik şekil, ATCvet, terapötik grup alanları; katalog Bakanlık izniyle.
 4. Telefon ajandası: hâlâ ayrı aşı şeridi kullanıyor; pilot listesinde "hekim telefondan bakacaksa ilk hafta" (0,5–1 gün).
-5. Müşteri ve hasta silme panel ekranı ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md); backend canlıda). Yöneticiler yeni yetki için çıkış yapıp yeniden girmeli.
+5. ~~Müşteri ve hasta silme panel ekranı ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md)).~~ Canlıda 2026-11-23 11:00. Yöneticiler yeni yetki için bir kez çıkış yapıp yeniden girmeli; canlıda girişle denenmedi.
 6. [TRIAL-010](../backlog/feature-backlog.md#trial-010--kiracı-kapatma-ve-veri-imha-akışı) (P2, yeni): hukuki metindeki 30 gün dışa aktarma + 90 gün silme taahhüdü için kapatma ve imha akışı; portal giriş kayıtlarının 2 yıl sonra silinmesi de yok.
 7. Küçük P3 kalanları: kayıt sonrası "Aşağıdaki tarihlerle giriş yapabilirsiniz" cümlesi, kayıttan sonra otomatik giriş yok, Hesabı kapat çekmecesinde yeni hizmet/ürün kalemi eklenemiyor, panelden abonelik iptali yok, panel tema seçilmezse hep açık (portal cihazı izliyor).
 
@@ -131,7 +131,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 ## Kullanıcının onayını bekleyenler
 
 **Canlıya çıkış**
-Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
+Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
 
 **Ürün kararı**
 1. ~~RECORD-006 / ADR-043~~ Karar verildi (2026-11-14, Fable önerileri kabul). ADR dalı `docs/adr043-fable-degerlendirme` main'e alınmadı; kodlama "Şu an yürüyenler"de.
