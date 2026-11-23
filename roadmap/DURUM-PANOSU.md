@@ -1,7 +1,7 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-11-23 04:20 (durum panosu oturumu; gece dalları tarandı, yeni yayın yok). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
-> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `bcc964eb` (2026-11-23 02:31), panel, tanıtım ve klinik sitesi `1ee56528` (`main-HOJ5FLOJ.js`; 02:10), portal `main-DR7ZUFIF.js` (2026-11-23). [Sürüm notu](../release-notes/2026-11-23-zaman-cizelgesi-ve-urun-adlari.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
+> **Son güncelleme:** 2026-11-23 09:55 (durum panosu oturumu; 09:45 yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `3ac749d1` (2026-11-23 09:45), panel, portal, tanıtım ve klinik sitesi `498bafa9` (`main-667WGS2C.js`, portal `main-4X6GMUJ7.js`; 09:45). [Sürüm notu](../release-notes/2026-11-23-tasarim-duzen-isleri-ve-gece-duzeltmeleri.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
 **Pilot klinik henüz canlıda değil** (kullanıcı, 2026-11-19). Kullanıcı E-vet aktarmasını canlıda kendisi denedi ve aktardı; pilot kliniğe henüz verilmedi. "Canlıda" etiketi kodun yayında olduğunu söyler, klinikte kullanıldığını değil.
@@ -14,7 +14,7 @@ Durum etiketleri: Canlıda · Canlıda (kısmen) · Main'de, canlıya çıkmadı
 |---|---|---|---|---|---|
 | P0 | 27 | 27 | 0 | 0 | 0 |
 | P1 | 105 | 102 | 1 | 1 (MOBILE-002 geliştiriliyor) | 1 |
-| P2 | 63 | 30 | 10 | 18 (8 planlı, 10 araştırılacak) | 5 |
+| P2 | 64 | 30 | 10 | 19 (9 planlı, 10 araştırılacak) | 5 |
 | P3 | 11 | 0 | 0 | 10 (3 planlı, 7 araştırılacak) | 1 |
 
 Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları, tasarım taslakları) aşağıda "Şu an yürüyenler"de.
@@ -75,7 +75,10 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Tam test düzeltmeleri (aşı vadesi tek kural `VaccinationDueRule`, çalışma saatleri ilk kayıt, davet e-postası, rol düzeltmeleri, istek sınırı, fiş, biçimler, portal koyu tema), lab işareti ve ilaç rehberi (REF-001 dilim 2–3), talep geçmişi (APPT-024), oda ve cihaz takvimi (APPT-025 dilim 1) | BE `9e75d4e7`, panel `48431432`, portal `main-MDTQ5ZKD.js` | Canlıda (2026-11-22 22:45) | Migration `AddLabResultLines`, `AddDrugGuideCatalog`, `AddAppointmentResources`; seed 7 yetki bağı; yedek 22:41 (sürüm notu; DB'de ben okumadım). Entegrasyonda 1 aralıklı eşzamanlılık testi, panelde 1 zaman aşımı testi tekrarda geçti ([sürüm notu](../release-notes/2026-11-22-tam-test-ref001-appt024-appt025.md)) |
 | Tasarım taraması düzeltmeleri (Fable taraması: 172 ekran, 71 bulgu): liste tabloları 1280 px'e sığar, hastalar listesinde müşteri adı, kurum üyelerinde rol ve klinik, telefonda tek satır sekme, takvim mesai başından açılır, randevuda "Geldi", portal turkuaz, tek terim (geliş, klinik, kurum, yöntem, ırk) | BE `1649c2ea`, panel `6dbe352a` (`fix/tasarim-taramasi`) | Canlıda (2026-11-23) | Migration ve seed yok ([sürüm notu](../release-notes/2026-11-23-tasarim-taramasi-duzeltmeleri.md)) |
 | Hasta kartı zaman çizelgesi A (gün başlıklı gruplar, tür renk ve ikonu, bekleyen sarı / iptal kırmızı, "Eski programdan" etiketi); ürün adı aktarmasında noktasız "ı" sözlüğü ve `fix-product-names` komutu | BE `bcc964eb`, panel `1ee56528` (`feature/zaman-cizelgesi-a`, `fix/urun-adi-noktasiz-i`) | Canlıda (2026-11-23 02:31) | Canlıda pilot kiracısında 949 ürün adı düzeltildi, ikinci çalıştırmada 0 (sürüm notu; DB'de ben okumadım). Migration yok, yedek 02:32 ([sürüm notu](../release-notes/2026-11-23-zaman-cizelgesi-ve-urun-adlari.md)) |
-| Bu gece sürenler: 13 düzen işi için tasarım taslakları (Fable); ürün adı sözlüğüne ek kelimeler (BE `fix/urun-adi-sozluk-2`); panel küçük açıklar (FE `fix/gece-kucuk-aciklar`: para birimi alanı, "Boş saat bul" Bugün etiketi, `date-input-datetime` testi). Sırada: aşı çift sayımı (`VaccinationDueRule`), APPT-025'te oda boşaltılmış ikinci randevu hatası | Commit'li, main'e alınmadı (2026-11-23 04:20): BE `fix/urun-adi-sozluk-2` (+2), `fix/asi-cift-ve-oda` (+4: aşı çift sayımı düzeltmesi, oda boşaltma testi), `feature/b02-acik-isler-rapor` (+2: Rapor Merkezi bandında gecikmiş randevu, B-02); FE `fix/gece-kucuk-aciklar` (+3), `fix/appt025-oda-bosaltma` (+1: takvimden gelen saat silinmez), `feature/tasarim-telefon` (+30, `fix/kucuk-tasarim-maddeleri` dahil: küçük tasarım maddeleri) | Geliştiriliyor | Koordinatör bildirimi |
+| 13 düzen işi (B-01, B-02 → [ADR-052](../decisions/ADR-052-ozet-kaldirilir-rapor-merkezi-sorular.md) eki, G-02, G-04, S-03, R-02, M-02, A-04, S-05, L-01, T-04, W-01/K-01 klinik sitesi yenilemesi; T-03 hariç), küçük tasarım maddeleri, para birimi alanı kalktı, "Boş saat bul" açık günden, Raporlar açılışı, APPT-025 takvimden gelen saat, aşı çift sayımı, kamerayla barkod tüm paketlerde ([ADR-035](../decisions/ADR-035-paketler-ve-fiyat.md) eki), hukuki metin yer tutucuları ve yeni sürümler (kullanıcılar bir kez yeniden onaylar), ürün adı sözlüğü, müşteri ve hasta yumuşak silme backend ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md)) | BE `3ac749d1`, panel/portal/site `498bafa9`, docs `a5d2ba1` | Canlıda (2026-11-23 09:45) | Migration: komut ve sorgu DB'ye yalnız ekleme (yumuşak silme sütunları); 4 yetki bağı; yedek 09:42. Pilot kiracısında 49 ürün adı düzeltildi (sürüm notu; DB'de ben okumadım). Ekranlar canlıda girişle denenmedi ([sürüm notu](../release-notes/2026-11-23-tasarim-duzen-isleri-ve-gece-duzeltmeleri.md)) |
+| Müşteri ve hasta silme panel ekranı (ADR-054; backend canlıda) | — | Planlandı | Sonraki yayın |
+| T-03 tanıtım telefon yeniden tasarımı; T-02 tanıtım görselleri yenilenecek | — | Kullanıcıda | T-03 için örnek galerisi bekleniyor |
+| WhatsApp otomatik kanal araştırması | — | Karar bekliyor | Araştırma bitti, ADR yazılacak (koordinatör bildirimi 2026-11-23) |
 
 Taslak dallar (main'e alınmaz, bilgi için): FE `taslak/hesabi-kapat` (CHECKOUT-001 tasarımı; uygulandı, canlıda), `taslak/vital-olcumu` (HOSP-004, B seçildi), `claude/raporlar-tasarim-7ebf18` (Rapor Merkezi taslakları, B uygulandı), `taslak/klinik-web-sayfasi` (kliniğe özel web sayfası sihirbazı), `taslak/ozellik-tablosu`, `taslak/talep-baslik`.
 
@@ -86,14 +89,14 @@ Boşta, işi bitmiş oturumlar: Paraşüt e-belge oturumu (Paraşüt canlıda ka
 Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinator-notlaridevir-2026-11-23-gece.md`, 2026-11-23; depo dışında). Arşivlenen oturumların dallarının hepsi main'de (koordinatör doğruladı; pano oturumu da 2026-11-23'te taradı: main dışında yalnız taslak ve deneme dalları var). Bir madde bitince burada üstünü çiz.
 
 **Olası hatalar (bak)**
-1. APPT-025: odayı temizleyip ikinci randevuyu kaydetme denemesi başarısız oldu, nedeni incelenmedi.
-2. Aşı çift sayımı: aynı aşı için hem sonraki tarihli hem planlı kayıt varsa listede iki kez sayılıyor (hatırlatma birini gönderiyor). Koordinatör kararı: planlı kayıt sonraki tarihi kapatsın (`VaccinationDueRule`).
+1. ~~APPT-025: odayı temizleyip ikinci randevuyu kaydetme denemesi başarısız oldu, nedeni incelenmedi.~~ Düzeltildi, canlıda 2026-11-23 09:45 (takvimden gelen saat silinmiyor; oda boşaltma testi).
+2. ~~Aşı çift sayımı: aynı aşı için hem sonraki tarihli hem planlı kayıt varsa listede iki kez sayılıyor.~~ Canlıda 2026-11-23 09:45: planlı kayıt aynı aşının önceki sonraki tarihini kapatır.
 
-**Bu gece başlayanlar (koordinatörde)**
-1. Düzen değiştiren 13 tasarım işi (B-01, B-02, G-02, G-04, R-02, M-02, A-04, S-03, S-05, L-01, T-03, T-04, W-01): Fable 3 seçenek, kullanıcı seçer. **B-02, S-05, L-01 kullanıcı kararı istiyor.**
-2. Küçük tasarım maddeleri: G-10 ortak rapor filtre çubuğu, G-11 masaüstünde yapışkan Kaydet, G-12, B-03, M-03, K-02, S-01, S-04, A-06, L-02, PO-02…04, W-02, W-03, T-02, D bulguları, KVKK yer tutucu düğmeleri, muayene başlığında "Hasta: … · —".
-3. Formlardan para birimi seçimi kalkacak (yalnız TRY, ADR-012); "Boş saat bul"da başka gün açıkken "Bugün" etiketi; `date-input-datetime` testi yük altında zaman aşımı.
-4. Ürün adı sözlüğüne ek kelimeler (İp, İyot, İyodür, İntrameduller; Senior, Indoor, Sensitive, Digestive). "Irk" ve "Irak" doğru kalır.
+**Bu gece başlayanlar (2026-11-23 09:45 yayınında çoğu kapandı)**
+1. Düzen değiştiren 13 tasarım işi (B-01, B-02, G-02, G-04, R-02, M-02, A-04, S-03, S-05, L-01, T-03, T-04, W-01): Fable 3 seçenek, kullanıcı seçer. ~~**B-02, S-05, L-01 kullanıcı kararı istiyor.**~~ Kararlar verildi; T-03 dışında hepsi canlıda 2026-11-23 09:45. **T-03 açık: örnek galerisi bekleniyor.**
+2. ~~Küçük tasarım maddeleri: G-10 ortak rapor filtre çubuğu, G-11 masaüstünde yapışkan Kaydet, G-12, B-03, M-03, K-02, S-01, S-04, A-06, L-02, PO-02…04, W-02, W-03, T-02, D bulguları, KVKK yer tutucu düğmeleri, muayene başlığında "Hasta: … · —".~~ Canlıda 2026-11-23 09:45. **T-02 açık: tanıtım görselleri yenilenecek.**
+3. ~~Formlardan para birimi seçimi kalkacak (yalnız TRY, ADR-012); "Boş saat bul"da başka gün açıkken "Bugün" etiketi; `date-input-datetime` testi yük altında zaman aşımı.~~ Canlıda 2026-11-23 09:45.
+4. ~~Ürün adı sözlüğüne ek kelimeler (İp, İyot, İyodür, İntrameduller; Senior, Indoor, Sensitive, Digestive). "Irk" ve "Irak" doğru kalır.~~ Canlıda 2026-11-23 09:45 (pilot kiracısında 49 ad düzeltildi).
 5. Kullanıcı kılavuzu yeni terimlerle (geliş, klinik, kurum, yöntem, ırk; "Muayeneye al" / "Muayene başlat").
 
 **Sonraki dilimler**
@@ -101,15 +104,18 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 2. APPT-024: randevudan talebe geri bağlantı; portal "taleplerim"de geçmiş.
 3. REF-001: global aramada rehber sonucu (ADR-049 açık karar 6); farmasötik şekil, ATCvet, terapötik grup alanları; katalog Bakanlık izniyle.
 4. Telefon ajandası: hâlâ ayrı aşı şeridi kullanıyor; pilot listesinde "hekim telefondan bakacaksa ilk hafta" (0,5–1 gün).
-5. Küçük P3 kalanları: kayıt sonrası "Aşağıdaki tarihlerle giriş yapabilirsiniz" cümlesi, kayıttan sonra otomatik giriş yok, Hesabı kapat çekmecesinde yeni hizmet/ürün kalemi eklenemiyor, panelden abonelik iptali yok, panel tema seçilmezse hep açık (portal cihazı izliyor).
+5. Müşteri ve hasta silme panel ekranı ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md); backend canlıda). Yöneticiler yeni yetki için çıkış yapıp yeniden girmeli.
+6. [TRIAL-010](../backlog/feature-backlog.md#trial-010--kiracı-kapatma-ve-veri-imha-akışı) (P2, yeni): hukuki metindeki 30 gün dışa aktarma + 90 gün silme taahhüdü için kapatma ve imha akışı; portal giriş kayıtlarının 2 yıl sonra silinmesi de yok.
+7. Küçük P3 kalanları: kayıt sonrası "Aşağıdaki tarihlerle giriş yapabilirsiniz" cümlesi, kayıttan sonra otomatik giriş yok, Hesabı kapat çekmecesinde yeni hizmet/ürün kalemi eklenemiyor, panelden abonelik iptali yok, panel tema seçilmezse hep açık (portal cihazı izliyor).
 
 **Karar bekleyen küçük sorular**
 1. Zaman çizelgesi: ödeme satırına backend `clinicId` döndürsün mü; etiketler kısaltılsın mı ("Sonuç bekleniyor", "Sonradan eklendi").
 2. REF-001: rehberdeki "Bakanlık ruhsat listesinden alınmıştır" notu kaynağa göre değişsin mi (yalnız yerelde önemli).
-3. Outbox'taki en eski kayıt 2026-11-16, kiracılar 2026-11-10'dan beri var: temizlik mi var?
+3. WhatsApp otomatik kanal: araştırma bitti, ADR bekliyor.
+4. Outbox'taki en eski kayıt 2026-11-16, kiracılar 2026-11-10'dan beri var: temizlik mi var?
 
 **Denenmeyenler**
-1. Canlıda kısa tur (kullanıcı girişiyle): gerçek e-posta (Şifremi unuttum, davet); yeni ekranlar: ilaç rehberi, oda ve cihazlar, takvimde kaynak görünümü, lab değer satırları, sonraki doz, zaman çizelgesi A ("Eski programdan" etiketi gerçek veriyle), davet e-postası ve rol adları, tasarım düzeltmeleri.
+1. Canlıda kısa tur (kullanıcı girişiyle): gerçek e-posta (Şifremi unuttum, davet); yeni ekranlar: ilaç rehberi, oda ve cihazlar, takvimde kaynak görünümü, lab değer satırları, sonraki doz, zaman çizelgesi A ("Eski programdan" etiketi gerçek veriyle), davet e-postası ve rol adları, tasarım düzeltmeleri; 09:45 yayınının yeni düzenleri (Bugün, Kasa sekmesi, telefon listeleri, giriş ekranları), yenilenen klinik sitesi ve site oluşturucu önizlemesi, hukuki metin yeniden onay ekranı, gerçek telefon ve Safari.
 2. Koordinatör turu: alan adı ve SSL süreleri, e-Belge bağlantısı, gece yedeği günlüğü, panelin kendini güncellemesi, API günlüğünde hata.
 3. Klinik yöneticisi rolü ve çok klinikli işletme tarayıcıda gezilmedi; 11 Kasım sonrası kod için güvenlik ve yük incelemesi yapılmadı.
 4. Tarayıcıda denenmeyen akışlar: APPT-024 red, vazgeçme, süre dolması; APPT-025 kapasite 2 ve telefon görünümü; REF-001 sekreter rolü ve telefon; davetle katılımda ad-soyad.
@@ -125,7 +131,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 ## Kullanıcının onayını bekleyenler
 
 **Canlıya çıkış**
-Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi) yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
+Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
 
 **Ürün kararı**
 1. ~~RECORD-006 / ADR-043~~ Karar verildi (2026-11-14, Fable önerileri kabul). ADR dalı `docs/adr043-fable-degerlendirme` main'e alınmadı; kodlama "Şu an yürüyenler"de.
@@ -146,7 +152,7 @@ Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 0
 6. Veteriner bul site haritasını `robots.txt`'ye ekleme.
 7. ~~Virüs taraması~~ Yapıldı (2026-11-16 03:47): ClamAV 1.5.4 sunucuda, tarama açık.
 8. Canlıdan gerçek e-posta (davet, hatırlatma, parola sıfırlama) gidişi denenmedi.
-9. Şahıs işletmesi unvanı ve vergi numarası gelince hukuki metinlerdeki yer tutucular doldurulacak.
+9. Hukuki metinlerdeki yer tutucular dolduruldu (2026-11-23, taraf "Vetinity", canlıda 09:45). Şahıs işletmesi unvanı ve vergi numarası gelince yalnız taraf adı yazılır.
 10. SMTP uygulama parolasını döndürmek (Gmail parolası daha önce sızmıştı).
 11. Pilot açılışında kiracının hatırlatma ayarlarında e-posta kanalı, randevu ve aşı hatırlatmasını açmak (şu an kapalı; canlıda hiç uygulama e-postası gitmedi).
 12. Rol bazlı testleri canlıda yapmak (yeni izinler için 2026-11-23'te çıkış-giriş yapıldı).
@@ -325,9 +331,9 @@ Geliştiriliyor: 1 · Canlıda (kısmen): 1 · Canlıda: 102 · Ertelendi: 1
 
 </details>
 
-## P2 (63 madde)
+## P2 (64 madde)
 
-Planlandı: 8 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 · Ertelendi: 5
+Planlandı: 9 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 · Ertelendi: 5
 
 | Kimlik | Başlık | Durum | Not |
 |---|---|---|---|
@@ -338,6 +344,7 @@ Planlandı: 8 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 
 | [INT-006](../backlog/feature-backlog.md#int-006--pos-ve-online-ödeme) | POS ve online ödeme | Planlandı |  |
 | [WEB-008](../backlog/feature-backlog.md#web-008--tanıtım-sitesinin-ayrı-derlemesi-ve-çerezsiz-ziyaret-sayacı) | Tanıtım sitesinin ayrı derlemesi ve çerezsiz ziyaret sayacı | Planlandı | Sıraya alındı (kullanıcı 2026-11-22, sıra 4) |
 | [TIER-011](../backlog/feature-backlog.md#tier-011--hekim-mobil-uygulaması) | Hekim mobil uygulaması | Planlandı |  |
+| [TRIAL-010](../backlog/feature-backlog.md#trial-010--kiracı-kapatma-ve-veri-imha-akışı) | Kiracı kapatma ve veri imha akışı | Planlandı | Yeni (2026-11-23 hukuki metin denetimi) |
 | [TIER-012](../backlog/feature-backlog.md#tier-012--iys-ve-tarbil-araştırması) | İYS ve Tarbil araştırması | Planlandı | Araştırma bitti, ADR-046 kabul; ticari ileti gönderimi canlıda kapalı |
 | [PORTAL-005](../backlog/feature-backlog.md#portal-005--dijital-onam-ve-imza) | Dijital onam ve imza | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 6; başlamadan onay biçimi kararı: "okudum, onaylıyorum" mı e-imza mı) |
 | [MSG-001](../backlog/feature-backlog.md#msg-001--klinik-inbox) | Klinik inbox | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
@@ -385,7 +392,7 @@ Planlandı: 8 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 
 | [TIER-003](../backlog/feature-backlog.md#tier-003--otomatik-hatırlatıcılar) | Otomatik hatırlatıcılar | Canlıda | "Uzun süredir gelmedi" kuralı İYS/ticari ileti onayına kadar göndermez |
 | [TIER-004](../backlog/feature-backlog.md#tier-004--gelişmiş-raporlar) | Gelişmiş raporlar | Canlıda | Varsayımlar kullanıcı onayı bekliyor |
 | [TIER-005](../backlog/feature-backlog.md#tier-005--otomatik-aşı-sihirbazı) | Otomatik aşı sihirbazı | Canlıda |  |
-| [TIER-006](../backlog/feature-backlog.md#tier-006--mobil-barkod) | Mobil barkod | Canlıda | Gerçek telefon kamerasıyla denenmedi |
+| [TIER-006](../backlog/feature-backlog.md#tier-006--mobil-barkod) | Mobil barkod | Canlıda | Kamerayla okutma 2026-11-23 09:45'ten beri tüm paketlerde. Gerçek telefon kamerasıyla denenmedi |
 | [TIER-007](../backlog/feature-backlog.md#tier-007--patron-ekranı) | Patron ekranı | Canlıda | Tarayıcıda görülmedi; varsayımlar onay bekliyor |
 | [TIER-008](../backlog/feature-backlog.md#tier-008--çoklu-kasa-ve-nakit-yönetimi) | Çoklu kasa ve nakit yönetimi | Canlıda | Çoklu kasa; küçük açıklar backlog notunda |
 | [TIER-009](../backlog/feature-backlog.md#tier-009--api-erişimi) | API erişimi | Canlıda | İlk dilim (salt okunur API anahtarı) |
