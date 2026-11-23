@@ -1,6 +1,6 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-11-23 13:30 (durum panosu oturumu; sıradaki tanıtım yayınına yapay zekâ ve olumlu dil eklendi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Son güncelleme:** 2026-11-23 13:45 (durum panosu oturumu; P4 "şu an olmayanlar" listesi eklendi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
 > **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `60f84e5d` (2026-11-23 10:50), panel `9e017c08` (`main-PQUAYCFT.js`; 10:51), portal, tanıtım ve klinik sitesi `498bafa9` (portal `main-4X6GMUJ7.js`; 09:45). [Sürüm notu](../release-notes/2026-11-23-musteri-hasta-silme-paneli.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
@@ -16,6 +16,8 @@ Durum etiketleri: Canlıda · Canlıda (kısmen) · Main'de, canlıya çıkmadı
 | P1 | 105 | 102 | 1 | 1 (MOBILE-002 geliştiriliyor) | 1 |
 | P2 | 64 | 30 | 10 | 19 (9 planlı, 10 araştırılacak) | 5 |
 | P3 | 11 | 0 | 0 | 10 (3 planlı, 7 araştırılacak) | 1 |
+
+P4: 28 madde ve 5 ticari karar, rakipte olup bizde olmayanlar; kullanıcı önceliklendirecek (aşağıda [P4](#p4-şu-an-olmayanlar-28-madde-kullanıcı-önceliklendirecek)).
 
 Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları, tasarım taslakları) aşağıda "Şu an yürüyenler"de.
 
@@ -430,3 +432,45 @@ Planlandı: 3 · Araştırılacak: 7 · Ertelendi: 1
 | [APPT-032](../backlog/feature-backlog.md#appt-032--ics--apple-calendar--outlook-desteği) | .ics / Apple Calendar / Outlook desteği | Araştırılacak |  |
 | [APPT-035](../backlog/feature-backlog.md#appt-035--ai-destekli-uygun-saat-önerisi) | AI destekli uygun saat önerisi | Araştırılacak |  |
 | [APPT-034](../backlog/feature-backlog.md#appt-034--mini-klinik-sayfası) | Mini klinik sayfası | Ertelendi | TIER-002 kapsamına alındı |
+
+## P4: şu an olmayanlar (28 madde, kullanıcı önceliklendirecek)
+
+Kaynak: koordinatör bildirimi 2026-11-23 (kullanıcı isteği: kaybolmasın, sonra bakılacak) ve `C:Vetinitykoordinator-notlarikolayvet-fiyat-karsilastirma.md` §3 (depo dışında). Rakip karşılaştırmasında rakipte olup bizde olmayanlar. Kullanıcının önceliklendirmesini bekliyor; koordinatör önerisi: ilk 3 madde pilottan önce.
+
+| No | Grup | Madde | İlgili | Not |
+|---|---|---|---|---|
+| 1 | Pilot için gerekebilecekler | Reçete, aşı kartı, muayene/epikriz çıktısı | — | Panelde var mı doğrulanmalı; S–M |
+| 2 |  | Hasta/müşteri kartına belge-dosya ekleme | RECORD-003 (kısmi) | S–M |
+| 3 |  | Deneme süresini uzatma / ücretsiz pilot tanımlama | — | Platform yönetici ekranı yok, şimdilik elle DB; S |
+| 4 |  | e-Fatura / e-Arşiv | — | Kod hazır, Nilvera hesabı yok |
+| 5 |  | Online ödeme | — | iyzico canlı anahtarı ertelendi |
+| 6 | Satıştan önce | SMS | INT-003 | M; ücretli hesap |
+| 7 |  | Otomatik WhatsApp | INT-004 | Araştırma bitti (`whatsapp-otomatik-arastirma.md`), ~10–15 gün |
+| 8 |  | İYS | TIER-012 |  |
+| 9 |  | Toplu fiyat güncelleme | yeni | S |
+| 10 |  | Telefon uygulaması + push | MOBILE-002/003 | Mağaza hesapları ertelendi |
+| 11 |  | Yapay zekâ canlıda çalışmıyor | ADR-044 D4 | API anahtarı ve bakiye yok |
+| 12 | Sonra | POS / yazarkasa | INT-006 | L |
+| 13 |  | Tedarikçi kartı, alış faturası, tedarikçi ödemeleri | yeni | M |
+| 14 |  | Müşteriyle görüşme notu | yeni | S |
+| 15 |  | Yıllık aşı-bakım paketi | TIER-005 / EXAM-007 | M |
+| 16 |  | Videolu eğitim | — |  |
+| 17 |  | Hekim mobil uygulaması | TIER-011 | L |
+| 18 |  | Marka yönetimi, çoklu depo | — |  |
+| 19 |  | Doğum günü / özel gün mesajı | — | İYS gerekir |
+| 20 |  | Personel / İK | — |  |
+| 21 |  | Görev yönetimi | MSG-004 |  |
+| 22 |  | Pet otel / konaklama | — |  |
+| 23 |  | IDEXX / cihaz entegrasyonu; PACS/DICOM | INT-001; IMG-005/006 |  |
+| 24 |  | AI ile alış faturası okuma, teşhis yardımı | AI-105 |  |
+| 25 |  | Kliniğin kendi alan adı | ADR-045 |  |
+| 26 |  | Kiracı kapatma ve veri imha akışı | TRIAL-010 | P2'de de var |
+| 27 |  | Hastane paketi | ADR-034 |  |
+| 28 |  | Büyükbaş tohumlama | — | Hedef dışı |
+
+**Kullanıcı kararı bekleyen ticari konular**
+1. Telefonla destek ve destek saatleri.
+2. Ücretsiz veri taşıma hangi paketlerde (bugün yalnız Kurumsal).
+3. Yıllık indirim (öneri: 8 ay fiyatı; 7.120 / 14.320 / 30.320 TL).
+4. Aşı sihirbazı ve hatırlatıcıların tüm paketlere inmesi.
+5. Kurumsal kullanıcı sınırı.
