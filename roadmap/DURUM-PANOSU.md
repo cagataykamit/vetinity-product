@@ -81,6 +81,47 @@ Taslak dallar (main'e alınmaz, bilgi için): FE `taslak/hesabi-kapat` (CHECKOUT
 
 Boşta, işi bitmiş oturumlar: Paraşüt e-belge oturumu (Paraşüt canlıda kapalı), E-fatura görüşmesi oturumu, Sistem katalogları oturumu (2026-11-14'te canlıya çıktı).
 
+## Açık uçlar (unutulmasın)
+
+Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinator-notlaridevir-2026-11-23-gece.md`, 2026-11-23; depo dışında). Arşivlenen oturumların dallarının hepsi main'de (koordinatör doğruladı; pano oturumu da 2026-11-23'te taradı: main dışında yalnız taslak ve deneme dalları var). Bir madde bitince burada üstünü çiz.
+
+**Olası hatalar (bak)**
+1. APPT-025: odayı temizleyip ikinci randevuyu kaydetme denemesi başarısız oldu, nedeni incelenmedi.
+2. Aşı çift sayımı: aynı aşı için hem sonraki tarihli hem planlı kayıt varsa listede iki kez sayılıyor (hatırlatma birini gönderiyor). Koordinatör kararı: planlı kayıt sonraki tarihi kapatsın (`VaccinationDueRule`).
+
+**Bu gece başlayanlar (koordinatörde)**
+1. Düzen değiştiren 13 tasarım işi (B-01, B-02, G-02, G-04, R-02, M-02, A-04, S-03, S-05, L-01, T-03, T-04, W-01): Fable 3 seçenek, kullanıcı seçer. **B-02, S-05, L-01 kullanıcı kararı istiyor.**
+2. Küçük tasarım maddeleri: G-10 ortak rapor filtre çubuğu, G-11 masaüstünde yapışkan Kaydet, G-12, B-03, M-03, K-02, S-01, S-04, A-06, L-02, PO-02…04, W-02, W-03, T-02, D bulguları, KVKK yer tutucu düğmeleri, muayene başlığında "Hasta: … · —".
+3. Formlardan para birimi seçimi kalkacak (yalnız TRY, ADR-012); "Boş saat bul"da başka gün açıkken "Bugün" etiketi; `date-input-datetime` testi yük altında zaman aşımı.
+4. Ürün adı sözlüğüne ek kelimeler (İp, İyot, İyodür, İntrameduller; Senior, Indoor, Sensitive, Digestive). "Irk" ve "Irak" doğru kalır.
+5. Kullanıcı kılavuzu yeni terimlerle (geliş, klinik, kurum, yöntem, ırk; "Muayeneye al" / "Muayene başlat").
+
+**Sonraki dilimler**
+1. APPT-025 (ADR-053): boş saat bulmada, online talepte, telefonda takvimde ve randevu ayrıntısında oda ve cihaz.
+2. APPT-024: randevudan talebe geri bağlantı; portal "taleplerim"de geçmiş.
+3. REF-001: global aramada rehber sonucu (ADR-049 açık karar 6); farmasötik şekil, ATCvet, terapötik grup alanları; katalog Bakanlık izniyle.
+4. Telefon ajandası: hâlâ ayrı aşı şeridi kullanıyor; pilot listesinde "hekim telefondan bakacaksa ilk hafta" (0,5–1 gün).
+5. Küçük P3 kalanları: kayıt sonrası "Aşağıdaki tarihlerle giriş yapabilirsiniz" cümlesi, kayıttan sonra otomatik giriş yok, Hesabı kapat çekmecesinde yeni hizmet/ürün kalemi eklenemiyor, panelden abonelik iptali yok, panel tema seçilmezse hep açık (portal cihazı izliyor).
+
+**Karar bekleyen küçük sorular**
+1. Zaman çizelgesi: ödeme satırına backend `clinicId` döndürsün mü; etiketler kısaltılsın mı ("Sonuç bekleniyor", "Sonradan eklendi").
+2. REF-001: rehberdeki "Bakanlık ruhsat listesinden alınmıştır" notu kaynağa göre değişsin mi (yalnız yerelde önemli).
+3. Outbox'taki en eski kayıt 2026-11-16, kiracılar 2026-11-10'dan beri var: temizlik mi var?
+
+**Denenmeyenler**
+1. Canlıda kısa tur (kullanıcı girişiyle): gerçek e-posta (Şifremi unuttum, davet); yeni ekranlar: ilaç rehberi, oda ve cihazlar, takvimde kaynak görünümü, lab değer satırları, sonraki doz, zaman çizelgesi A ("Eski programdan" etiketi gerçek veriyle), davet e-postası ve rol adları, tasarım düzeltmeleri.
+2. Koordinatör turu: alan adı ve SSL süreleri, e-Belge bağlantısı, gece yedeği günlüğü, panelin kendini güncellemesi, API günlüğünde hata.
+3. Klinik yöneticisi rolü ve çok klinikli işletme tarayıcıda gezilmedi; 11 Kasım sonrası kod için güvenlik ve yük incelemesi yapılmadı.
+4. Tarayıcıda denenmeyen akışlar: APPT-024 red, vazgeçme, süre dolması; APPT-025 kapasite 2 ve telefon görünümü; REF-001 sekreter rolü ve telefon; davetle katılımda ad-soyad.
+5. Tasarım taramasının taramadıkları: portal 1280 px ve koyu tema oturumlu ekranlar, davet kabulü, talebin 2.–3. adımları, dolu Veteriner bul, klinik sitesinin diğer konseptleri, Web sayfam sihirbazı 2.–7. ve içe aktarma 2.–4. adımları, salt okunur durum, AI ve platform sayfaları, borçlu Hesabı kapat, yazdırma ve PDF, e-posta şablonları, 768 px, klavye ve ekran okuyucu. Portal stil bütçesi 2,70 kB (sınır 2 kB).
+
+**Pilot verisi**
+1. Pilot verisinde 9 gündür açık kalmış eski bir geliş kaydı: panelde gerekçeli Düzelt ile kapatılır, kod işi yok ([pilot listesi](PILOT-HAZIRLIK-2026-11-20.md)).
+
+**Yerel temizlik (acele yok)**
+1. `.claude/launch.json`'da biriken deneme girdileri; `C:wt` altındaki birleşmiş worktree'ler (silmeden önce her birinde `git status` boş olmalı); yerel dev DB'deki deneme verileri (5 örnek ilaç kaydı dahil). `seed-dev-drug-guide` yalnız Development içindir, canlıda çalıştırılmaz.
+2. Bu pano dalı (`docs/durum-panosu-4`) main'e alınmadı.
+
 ## Kullanıcının onayını bekleyenler
 
 **Canlıya çıkış**
@@ -106,6 +147,10 @@ Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 0
 7. ~~Virüs taraması~~ Yapıldı (2026-11-16 03:47): ClamAV 1.5.4 sunucuda, tarama açık.
 8. Canlıdan gerçek e-posta (davet, hatırlatma, parola sıfırlama) gidişi denenmedi.
 9. Şahıs işletmesi unvanı ve vergi numarası gelince hukuki metinlerdeki yer tutucular doldurulacak.
+10. SMTP uygulama parolasını döndürmek (Gmail parolası daha önce sızmıştı).
+11. Pilot açılışında kiracının hatırlatma ayarlarında e-posta kanalı, randevu ve aşı hatırlatmasını açmak (şu an kapalı; canlıda hiç uygulama e-postası gitmedi).
+12. Rol bazlı testleri canlıda yapmak (yeni izinler için 2026-11-23'te çıkış-giriş yapıldı).
+13. Alan adı geçişi (ADR-033): kullanıcı söyleyince; WEB-008 buna bağlı.
 
 ## Dış yanıt bekleyenler
 
