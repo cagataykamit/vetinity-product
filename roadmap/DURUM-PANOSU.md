@@ -1,7 +1,7 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-11-23 14:35 (durum panosu oturumu; 3. yayın, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
-> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `6d6542ec` (2026-11-23 14:24), panel ve tanıtım `143e1385` (`main-ITVTRBOR.js`; 14:25), portal ve klinik sitesi `498bafa9` (portal `main-4X6GMUJ7.js`; 09:45). [Sürüm notu](../release-notes/2026-11-23-giris-a-tanitim-telefon-yapay-zeka.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
+> **Son güncelleme:** 2026-11-24 10:35 (durum panosu oturumu; klinik sitesi dört tasarım yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `6d6542ec` (2026-11-23 14:24), panel, tanıtım ve klinik sitesi `b71bcc55` (`main-Y7WFL47T.js`; 2026-11-24 10:25), portal `498bafa9` (`main-4X6GMUJ7.js`; 2026-11-23 09:45). [Sürüm notu](../release-notes/2026-11-24-klinik-sitesi-dort-tasarim.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
 **Pilot klinik henüz canlıda değil** (kullanıcı, 2026-11-19). Kullanıcı E-vet aktarmasını canlıda kendisi denedi ve aktardı; pilot kliniğe henüz verilmedi. "Canlıda" etiketi kodun yayında olduğunu söyler, klinikte kullanıldığını değil.
@@ -81,7 +81,7 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Müşteri ve hasta silme ekranı ([ADR-054](../decisions/ADR-054-musteri-hasta-yumusak-silme.md)): kartta "…" › Sil (engel nedenleri, Geri al), silinmiş kartta bant ve Geri yükle, Müşteri ve Hasta › Silinenler sekmesi | BE `60f84e5d`, panel `9e017c08`, docs `11756e8` | Canlıda (2026-11-23 11:00) | Migration yok. Canlıda girişle silme ve geri yükleme denenmedi ([sürüm notu](../release-notes/2026-11-23-musteri-hasta-silme-paneli.md)) |
 | Pilot kiracı kalıcı silindi (kullanıcı kararı): canlıdaki tek klinik kiracısı, E-vet aktarması dahil (138.020 satır, 1 kullanıcı). Canlıda yalnız Platform kiracısı kaldı; pilot klinik aynı e-postayla sıfırdan kaydolup içe aktarmayı kendisi yapacak | Silme aracı BE `feature/kiraci-kalici-silme` (+3: `purge-tenant` komutu), main'e alınmadı | Yapıldı (2026-11-23 ~12:37) | Öncesi yedek 12:35 (komut ve sorgu DB `.bak` sunucuda görüldü). Satır sayısı ve kalan kiracı koordinatör bildirimi; DB'de ben okumadım |
 | Giriş sayfaları L-01 A (sabah onaysız çıkan A2 geri alındı); tanıtım telefon T-03 B "Günün saatleri"; T-02 güncel ürün görselleri; yapay zekâ tanıtımı ve paket kredisi satırı; olumlu dil ([ADR-035](../decisions/ADR-035-paketler-ve-fiyat.md) eki: "bizde yok" cümleleri kalktı, kırmızı çarpı kaldı); SSS "Nasıl destek alırım?" | BE `6d6542ec`, panel/tanıtım `143e1385`, docs `c53348d` | Canlıda (2026-11-23 ~14:25) | Migration yok. Canlıda girişle denenmedi ([sürüm notu](../release-notes/2026-11-23-giris-a-tanitim-telefon-yapay-zeka.md)) |
-| Klinik sitesi dört tasarımın geri getirilmesi | FE `feature/klinik-sitesi-dort-tasarim` | Geliştiriliyor | Kullanıcının görsel onayını bekleyecek (koordinatör bildirimi 2026-11-23) |
+| Klinik sitesi dört tasarım (Modern, Zarif, Samimi, Doğal) kendi düzenleriyle geri geldi, K-01 düzeltmeleri her birinde (kullanıcı kararı: tek görünüm yok) | Panel/site `b71bcc55`, docs `ff7644e` | Canlıda (2026-11-24 10:25) | Migration yok. Yayınlanmış klinik sitesi olmadığı için gerçek sitede ve site oluşturucuda tarayıcıda görülmedi ([sürüm notu](../release-notes/2026-11-24-klinik-sitesi-dort-tasarim.md)) |
 | WhatsApp otomatik kanal araştırması | — | Karar bekliyor | Araştırma bitti, ADR yazılacak (koordinatör bildirimi 2026-11-23) |
 
 Taslak dallar (main'e alınmaz, bilgi için): FE `taslak/hesabi-kapat` (CHECKOUT-001 tasarımı; uygulandı, canlıda), `taslak/vital-olcumu` (HOSP-004, B seçildi), `claude/raporlar-tasarim-7ebf18` (Rapor Merkezi taslakları, B uygulandı), `taslak/klinik-web-sayfasi` (kliniğe özel web sayfası sihirbazı), `taslak/ozellik-tablosu`, `taslak/talep-baslik`.
@@ -137,7 +137,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 ## Kullanıcının onayını bekleyenler
 
 **Canlıya çıkış**
-Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
+Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25, 2026-11-24 10:25 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
 
 **Ürün kararı**
 1. ~~RECORD-006 / ADR-043~~ Karar verildi (2026-11-14, Fable önerileri kabul). ADR dalı `docs/adr043-fable-degerlendirme` main'e alınmadı; kodlama "Şu an yürüyenler"de.
