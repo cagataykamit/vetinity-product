@@ -67,3 +67,14 @@ Kullanıcı kararı: "eksikleri tamamla tanıtımda negatif dil istemiyorum". Bu
 ## Ek (2026-11-25): Geçiş desteği tüm paketlerde ücretsiz
 
 Kullanıcı kararı: "geçişte destek kısmını komple yapmamız lazım herkese, bu bizim müşteri kazanmamızı engeller". Geçiş desteği ve 1 saatlik kurulum görüşmesi (TIER-021, `FreeMigrationSupport`) **Temel dahil tüm paketlerde ücretsiz**; 2026-11-09 notundaki "Kurumsal'da ücretsiz, diğer paketlerde ücretli" kuralının ve aynı günkü tanıtım notundaki "Yalnız Kurumsal'da: ücretsiz geçiş desteği" dağılımının yerine geçer. Destek kapsamı içe aktarmanın bugün aktardığı her şeydir (ADR-048): müşteriler ve hastalar, aşı geçmişi, klinik geçmiş (muayene notları), açık bakiye ve hesap hareketleri, gelecek randevular, ürün ve hizmet kartları; ekranlarda olumlu dille sayılır (2026-11-23 eki). Paketler tablosunda satır "tüm paketler"e açıldı, Kurumsal kartındaki fark listesinden çıktı. `PlanFeature` değeri ve "ücretli, fiyat bildirilir" yolu ileride yeniden ücretlendirme için durur; daha önce açılmış talepler kayıtlı ücret bilgisini korur. Paketler sayfasının yeniden tasarımı (dördüncü kart, destek satırı, yıllık ödeme, "+ KDV") ayrı iştir. Dal `feature/gecis-destegi-herkese`: BE `2a881861`, `76f1d2b1`; FE `8556b1f8`.
+
+## Ek (2026-11-25): Paketler sayfası
+
+Kullanıcı kararları (koordinatör aracılığıyla, taslak istenmedi):
+
+- **Yıllık ödeme:** 6 ay ücreti ("Yıllık ödemede yarı fiyat"; ayrıntı ADR-037 2026-11-25 eki). Yıllık: 5.340 / 10.740 / 22.740 TL.
+- **KDV:** ayrı "Fiyatlar KDV hariç" cümlesi kalktı; fiyatın yanında küçük "+ KDV" yazar ("₺890 + KDV / ay"): ana sayfa ve paketler kartları, karşılaştırma tablosu başlığı. SSS'teki "Fiyatlara KDV dahil mi?" cevabı ve JSON-LD (`valueAddedTaxIncluded: false`) bununla tutarlı; SEO açıklaması "fiyatlara KDV eklenir" der.
+- **Destek satırı:** Temel "E-posta ve WhatsApp", Profesyonel "E-posta ve WhatsApp, öncelikli", Kurumsal "E-posta, WhatsApp ve telefon, öncelikli". "Kurulum" bu satırdan çıktı (geçiş desteği ve kurulum görüşmesi her pakette, 2026-11-25 eki).
+- **Dördüncü kart "Size özel çözümler":** abonelik paketi değil; fiyat ve ödeme yok, "Teklif alın" sitedeki WhatsApp destek hattını hazır mesajla açar, ikinci bağlantı e-posta. Kimin için: 15'ten fazla kullanıcı ya da çok şube (zincir klinik, hastane). İçerik: özel entegrasyonlar (cihaz, laboratuvar), yerinde kurulum ve ekip eğitimi, özel sözleşme ve ödeme koşulları. Kurumsal'daki "Size özel geliştirmeler" satırı durur. Kart karşılaştırma tablosuna sütun olarak girmez; ana sayfadaki paket kartlarında da görünür.
+
+Temel kartında tek özellikli grup sayı yerine özelliğin adıyla yazılır ("Destek: 1 özellik" yerine "Ücretsiz geçiş desteği"). Dal `feature/gecis-destegi-herkese`: BE `a7b92b5d` (yıllık 6 ay); FE `75532579` (destek satırı), `e8e92c18` (yarı fiyat, + KDV), `7d36291f` (dördüncü kart).
