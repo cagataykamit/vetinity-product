@@ -25,7 +25,7 @@ Fiyat sayfasındaki tam listede "Yalnızca Bizde" işaretli 12 özellik var (Vet
 |---|---|
 | Genel Bakış | müşteri/hasta/satış grafikleri; bugünkü aşılar, randevular, son tahsilat/satış, destek talepleri; hızlı müşteri, hasta, aşı, randevu, satış, tahsilat |
 | Randevular | Randevu Takvimi, Aşı Takvimi (takvim görünümü), Son Randevular, Gelişmiş Raporlar |
-| Müşteriler | Müşteri Listesi (Tümü / Borçlu / Yeni / Pasif / Arşivlenmiş / Tarbil kaydı olmayan / İYS kaydı olmayan), Telefon Rehberi, Dökümanlar, Dış Müşteriler, Yeni Müşteri. İşlemler: toplu SMS, İYS, toplu uygulama şifresi, Dışa Aktar, İçe Aktar, Petvet/Türkvet/Tanımsız hasta eşitleme (beta) |
+| Müşteriler | Müşteri Listesi (Tümü / Borçlu / Yeni / Pasif / Arşivlenmiş / Tarbil kaydı olmayan / İYS kaydı olmayan), Telefon Rehberi, Dökümanlar, Dış Müşteriler, Yeni Müşteri. Entegrasyonlar menüsü: toplu SMS, İYS, toplu uygulama şifresi, Dışa Aktar, İçe Aktar, Petvet/Türkvet/Tanımsız hasta eşitleme (beta) |
 | Hastalar | Hasta Listesi, Muayeneler, Reçeteler, Konaklama, Laboratuvar (Standart'ta kilitli), Tohumlama |
 | Aşı Takvimi | Tüm / Bugünkü / Yaklaşan / Geçen / Yapılmamış / Yapılmış aşılar, ATS & ITS Takip, Aşı Listesi (tür, gün, yenileme, ürün, ücret), takvim görünümü |
 | Satışlar | satış geçmişi, Barkodlu Satış, Yeni Satış, tahsilat/ödeme ekle |
@@ -51,7 +51,7 @@ Hasta kartı sekmeleri: aşı takvimi, randevular, muayeneler, reçeteler, konak
 
 ## Dışa aktarma
 
-Tam yedek yok. Liste ekranlarında "İşlemler > Dışa Aktar" ya da "Excel Olarak İndir" ekrandaki tabloyu `.xlsx` olarak indirir. Yalnız ekrandaki sayfa iner; tümü için sayfa altındaki satır sayısından "Tümünü listele" seçilmeli. Başlık satırı ilk satırdır.
+Tam yedek yok. Liste ekranlarındaki "Dışa Aktar" ekrandaki tabloyu `.xlsx` olarak indirir. Yalnız ekrandaki sayfa iner; tümü için sayfa altındaki satır sayısından "Tümünü listele" seçilmeli. Başlık satırı ilk satırdır. Dışa Aktar her ekranda başka menüde: Müşteri Listesi'nde Entegrasyonlar, Hasta Listesi ve Aşı Takvimi'nde Hızlı İşlemler, Hasta Listesi (Detaylı) raporunda Filtrele yanındaki Dışa Aktar > Excel Dosyası.
 
 | Ekran | Biçim | Sütunlar | Not |
 |---|---|---|---|
