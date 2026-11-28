@@ -1,18 +1,18 @@
 # Bakanlık başvurusu: ATS ve e-Reçete işlem prosedürü ve iş planı (2026-11-28)
 
-**İç not (gönderilecek metne girmez).** Bakanlığın 27.11.2026 tarihli, E-48207892-622.01-27925850 sayılı CİMER yanıtına cevap olarak hazırlandı. Yanıt 16.11.2026 tarihli başvuruya ([HBS ve e-belge görüşme paketi](hbs-e-belge-gorusme-paketi.md) bölüm 4) geldi; Bakanlık yanıtta ruhsatlı ürün listesi ve KÜB erişimini de andı (o konudaki 17.11.2026 başvurusu, [ruhsatlı ürün listesi izin talebi](bakanlik-ilac-listesi-izin-talebi.md), ayrıca yanıtlanmadı) ve "işlem prosedürü ve iş planı" istedi. Dayanak kararlar: [ADR-036](../decisions/ADR-036-hbs-ve-e-belge-entegrasyonu.md), [ADR-049](../decisions/ADR-049-ilac-rehberi-ve-klinik-basvuru.md). Gönderimden önce `[...]` ile işaretli alanlar doldurulur; bu iç not ve en alttaki "Gönderim notları" bölümü gönderilen metinden çıkarılır. Word sürümü aynı içerikten üretilir.
+**İç not (gönderilecek metne girmez).** Bakanlığın 27.11.2026 tarihli, E-48207892-622.01-27925850 sayılı CİMER yanıtına cevap olarak hazırlandı. Veteriner Sağlık Ürünleri Daire Başkanlığı iki başvuruya ([HBS ve e-belge görüşme paketi](hbs-e-belge-gorusme-paketi.md) bölüm 4 konusu, 16.11.2026; [ruhsatlı ürün listesi izin talebi](bakanlik-ilac-listesi-izin-talebi.md), 17.11.2026) tek ortak yanıt verdi ve "işlem prosedürü ve iş planı" istedi. Dayanak kararlar: [ADR-036](../decisions/ADR-036-hbs-ve-e-belge-entegrasyonu.md), [ADR-049](../decisions/ADR-049-ilac-rehberi-ve-klinik-basvuru.md). Gönderimden önce `[...]` ile işaretli alanlar doldurulur; bu iç not ve en alttaki "Gönderim notları" bölümü gönderilen metinden çıkarılır. Word sürümü aynı içerikten üretilir.
 
 ---
 
 **T.C. TARIM VE ORMAN BAKANLIĞINA**
-**[İlgili Genel Müdürlük / Daire Başkanlığı]**
+**(Veteriner Sağlık Ürünleri Daire Başkanlığı)**
 **ANKARA**
 
 **Konu:** Hayvan Bilgi Sistemi (ATS ve e-Reçete) ile veteriner klinik yazılımı arasında veri alışverişi için işlem prosedürü ve iş planı
 
-**İlgi:** Bakanlığınızın 27.11.2026 tarihli ve E-48207892-622.01-27925850 sayılı yazısı (16.11.2026 tarihli ve [CİMER no 1] sayılı CİMER başvurumuza cevap).
+**İlgi:** Bakanlığınızın 27.11.2026 tarihli ve E-48207892-622.01-27925850 sayılı yazısı (16.11.2026 tarihli ve [CİMER no 1] sayılı ile 17.11.2026 tarihli ve [CİMER no 2] sayılı CİMER başvurularımıza cevap).
 
-İlgi yazınızda, veteriner hekimlerin aşılama ve tedavi kayıtlarını Aşı Takip Sistemi (ATS) ve E-Reçete sistemlerine yazılımımız üzerinden kaydetmesi ile ruhsatlı veteriner tıbbi ürün listelerine ve ürün özellikleri özetlerine yazılımdan erişilmesi taleplerimizin, işlem prosedürü ve iş planının belirlenerek Bakanlığınıza sunulması sonrasında değerlendirilebileceği bildirilmiştir. Ruhsatlı veteriner tıbbi ürün listesinin yazılımda kullanılmasına ilişkin 17.11.2026 tarihli ve [CİMER no 2] sayılı CİMER başvurumuz henüz yanıtlanmamıştır; bu başvurudaki talepler de ekteki prosedürün kapsamındadır.
+İlgi yazınızda, veteriner hekimlerin aşılama ve tedavi kayıtlarını Aşı Takip Sistemi (ATS) ve E-Reçete sistemlerine yazılımımız üzerinden kaydetmesi ile ruhsatlı veteriner tıbbi ürün listelerine ve ürün özellikleri özetlerine yazılımdan erişilmesi taleplerimizin, işlem prosedürü ve iş planının belirlenerek Bakanlığınıza sunulması sonrasında değerlendirilebileceği bildirilmiştir.
 
 Bu doğrultuda hazırladığımız işlem prosedürü ve iş planı ekte sunulmuştur. Prosedür, Bakanlığınızın belirleyeceği teknik yöntem ve güvenlik koşullarına uyarlanmaya açıktır. Uygun görülmesi halinde, teknik dokümanın ve test ortamı erişiminin tarafımıza sağlanması ile ilgili birimlerinizle bir teknik görüşme yapılması hususunda gereğini bilgilerinize arz ederim.
 
@@ -342,8 +342,8 @@ beyan ederiz.
 
 | Alan | Kim doldurur | Not |
 |---|---|---|
-| Muhatap birim | Kullanıcı | 27.11.2026 yanıtını gönderen birim yanıtın antetinde yazar; ön yazı o birime hitap edilir. Antette birim yoksa öneri: Gıda ve Kontrol Genel Müdürlüğü (e-Reçete ve veteriner sağlık ürünlerinin sahibi) |
-| CİMER başvuru numaraları | Çıktıda | Yanıt 16.11.2026 başvurusuna (HBS e-Reçete/ATS) geldi; İlgi o başvuruyu anar. 17.11.2026 ruhsatlı ürün listesi başvurusu yanıtlanmadı; ön yazıda bu başvurunun da kapsamda olduğu yazılır. Numaralar depoya yazılmaz, Word/PDF üretilirken doldurulur |
+| Muhatap birim | Dolduruldu | Veteriner Sağlık Ürünleri Daire Başkanlığı: iki başvuruya da yanıtı veren birim (CİMER yanıt başlığı, kullanıcı ekran görüntüsü 2026-11-28). Üst genel müdürlüğü yanıtta görünmediği için yazılmadı |
+| CİMER başvuru numaraları | Çıktıda | İki başvuruya (16.11.2026 HBS web servisi ve ilaç listesi; 17.11.2026 ruhsatlı ürün listesi) 27.11.2026 tarihinde tek ortak yanıt geldi; İlgi ikisini de anar. Numaralar depoya yazılmaz, Word/PDF üretilirken doldurulur |
 | Ad soyad, telefon, e-posta (ön yazı, 1.1, taahhüt) | Kullanıcı | Başvuru gerçek kişi olarak yapılır (2026-11-28: işletme henüz kurulmadı, vergi no yok). T.C. kimlik no ve adres CİMER formunda zaten istendiği için metne yazılmaz. İşletme kurulunca 1.1'e unvan ve vergi bilgisi eklenebilir |
 | Tarih | Çıktıda | Word/PDF üretilirken gönderim günü yazılır (ilk sürüm 28.11.2026) |
 
