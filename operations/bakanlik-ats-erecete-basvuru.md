@@ -355,7 +355,7 @@ beyan ederiz.
 
 ### Dosyada verilen ve kullanıcı onayı gereken taahhütler
 
-Bunlar ürün kararıdır; dosya gönderilmeden önce kullanıcı onaylamalıdır.
+Bunlar ürün kararıdır. **Kullanıcı 2026-11-28'de dördünü de onayladı ("Kalsın").** Hepsi entegrasyon canlıya alınmadan yapılacak işlerdir; Bakanlık olumlu yanıt verince backlog'a açılır.
 
 - **İki adımlı doğrulama (4.2):** Vetinity'de bugün yok. Entegrasyon canlıya alınmadan hekim hesaplarında zorunlu yapılacağı yazıldı.
 - **Yurt içi yedek (7.4):** Bugün sunucu dışı yedek Google Drive'da şifreli tutuluyor ([CANLI-ISLETIM-KILAVUZU](CANLI-ISLETIM-KILAVUZU.md) bölüm 9). Bakanlık verisi için yurt içi depolamaya geçileceği yazıldı; maliyet doğurabilir.
