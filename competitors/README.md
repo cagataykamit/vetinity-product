@@ -30,6 +30,7 @@ Vetinity'nin hedef kalite seviyesi ve ürün stratejisi için ana referanslardı
 | Rakip | Analiz durumu | Belge |
 |---|---|---|
 | E-Vet SMART | Devam ediyor (IN PROGRESS) — canlı ürün incelemesi | [e-vet.md](e-vet.md) |
+| Kolayvet | Kısmi — Standart paket hesabı, salt okunur (2026-11-28) | [kolayvet.md](kolayvet.md) |
 
 ---
 
