@@ -389,7 +389,7 @@ Bakanlığın yanıtı "Bakanlığımıza başvuru yapılması" diyor. Önerilen
 
 1. CİMER'e e-Devlet ile girilir, yeni başvuru açılır, kurum olarak Tarım ve Orman Bakanlığı seçilir.
 2. Ön yazının metni (Konu ve İlgi dahil) başvuru metni kutusuna yapıştırılır.
-3. **CİMER ek olarak yalnız görüntü kabul ediyor (png, jpg, jpeg, tiff, tif; kullanıcı, 2026-11-28).** PDF'in 11 sayfası ayrı PNG olarak (A4, yaklaşık 200 dpi, sayfa başı 230–490 KB) yüklenir; kutudaki metin "ekte 11 sayfa görüntü" der ve PDF/Word sürümünün e-postayla iletilebileceğini ekler. Dosya sayısı ya da boyut sınırı çıkarsa sayfalar birleştirilir ya da JPG'ye çevrilir.
+3. **CİMER ek olarak yalnız görüntü kabul ediyor (png, jpg, jpeg, tiff, tif; kullanıcı, 2026-11-28).** PDF'in 11 sayfası ayrı PNG olarak (A4, yaklaşık 200 dpi, sayfa başı 230–490 KB) yüklenir; kutudaki metin "ekte 11 sayfa görüntü" der ve PDF/Word sürümünün e-postayla iletilebileceğini ekler. Dosya sayısı ya da boyut sınırı çıkarsa sayfalar birleştirilir ya da JPG'ye çevrilir. Kullanıcı tek dosya istedi (2026-11-28): 11 sayfa alt alta tek JPG (1240 px genişlik, yaklaşık 2,9 MB; tarayıcıda açılır) ve çok sayfalı TIFF (yaklaşık 4,5 MB) üretildi; önerilen JPG. Düz metin sürümü görünüm yüzünden tercih edilmedi.
 4. Başvuru numarası bu belgeye yazılmaz, kullanıcıda kalır.
 
 İkinci yol: yanıtı gönderen birime e-posta ya da dilekçe. Gönderimi kullanıcı yapar.
