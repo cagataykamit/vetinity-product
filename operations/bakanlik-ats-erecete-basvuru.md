@@ -393,3 +393,9 @@ Bakanlığın yanıtı "Bakanlığımıza başvuru yapılması" diyor. Önerilen
 4. Başvuru numarası bu belgeye yazılmaz, kullanıcıda kalır.
 
 İkinci yol: yanıtı gönderen birime e-posta ya da dilekçe. Gönderimi kullanıcı yapar.
+
+### Gönderim kaydı
+
+| Tarih | Kanal | Durum |
+|---|---|---|
+| 2026-11-28 | CİMER (e-Devlet, başvuru tipi İstek) | **Gönderildi** (kullanıcı). Metin kutusunda kısa ön yazı; ekte 11 sayfa JPG (Sayfa-01 ön yazı, 02–11 ek; toplam yaklaşık 2,4 MB, CİMER sınırı 3.072 KB). Başvuru numarası kullanıcıda, bu belgeye yazılmadı. Yanıt bekleniyor |
