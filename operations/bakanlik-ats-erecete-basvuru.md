@@ -252,7 +252,7 @@ Her aşı ve reçete kaydının HBS durumu tek bir durum makinesiyle izlenir:
 
 ### 7.4 Veri yerelliği
 
-- Bakanlık sistemlerine gönderilen ve oradan alınan veriler Türkiye'de bulunan sunucularda işlenir ve saklanır. [Birincil sunucunun bulunduğu veri merkezi: …]
+- Vetinity'nin uygulama ve veritabanı sunucuları Türkiye'dedir. Bakanlık sistemlerine gönderilen ve oradan alınan veriler bu sunucularda işlenir ve saklanır.
 - Entegrasyon canlıya alınmadan önce sunucu dışı yedek kopyası da yurt içindeki bir depolama hizmetine taşınır.
 - Bakanlıktan alınan veriler yurt dışına aktarılmaz.
 
@@ -350,7 +350,6 @@ beyan ederiz.
 | CİMER başvuru numaraları | Kullanıcı | İki başvuru: HBS e-Reçete/ATS bilgi talebi ve ruhsatlı ürün listesi talebi (2026-11-17) |
 | Unvan, VKN, vergi dairesi, adres | Kullanıcı | Şahıs işletmesi bilgileri gelince |
 | İletişim ve teknik iletişim kişisi | Kullanıcı | Aynı kişi olabilir |
-| Veri merkezi (7.4) | Kullanıcı | VPS sağlayıcısının sunucu konumu; Türkiye değilse 7.4 metni değiştirilmeli |
 | Günlük saklama süresi (7.6) | Kullanıcı | Öneri: 5 yıl |
 | Pilot hekim sayısı ve klinik (8.3) | Kullanıcı | Pilot klinik henüz canlıda değil; adı yazıya Bakanlık onayından sonra eklenir |
 
