@@ -263,7 +263,7 @@ Her aşı ve reçete kaydının HBS durumu tek bir durum makinesiyle izlenir:
 ### 7.6 Saklama ve imha
 
 - Aşı ve reçete kayıtları ile HBS numaraları, kliniğin saklama ve imha politikasına ve mevzuattaki sürelere göre saklanır.
-- Gönderim günlükleri ve Bakanlık yanıtları en az [… yıl] saklanır; Bakanlık farklı bir süre belirlerse o süre uygulanır.
+- Gönderim günlükleri ve Bakanlık yanıtları en az 5 yıl saklanır; Bakanlık farklı bir süre belirlerse o süre uygulanır.
 - Hekim yetki belirteçleri, yetki geri alındığında ya da süresi dolduğunda silinir.
 - Ruhsatlı ürün listesinde geçmiş kayıtların bozulmaması için listeden çıkan ürünler işaretlenerek saklanır.
 
@@ -291,7 +291,7 @@ Her aşı ve reçete kaydının HBS durumu tek bir durum makinesiyle izlenir:
 
 ### 8.3 Pilot uygulama önerisi
 
-- **Kapsam:** Bir klinik ve bu klinikte çalışan [1–2] veteriner hekim. [Pilot klinik adı ve ili: Bakanlığın onayından sonra bildirilecektir.]
+- **Kapsam:** Bir klinik ve bu klinikte çalışan 1–2 veteriner hekim. Pilot kliniğin adı ve ili Bakanlığın onayından sonra bildirilecektir.
 - **Sıra:** önce ruhsatlı ürün listesi ve ürün özellikleri özeti, sonra aşı kaydı (ATS), en son e-Reçete.
 - **Süre:** her işlem türü için en az 4 hafta.
 - **Denetim:** Pilot süresince hekim, Vetinity'den gönderilen kayıtları HBS ekranından da kontrol eder; farklar günlük olarak kayda alınır.
@@ -345,8 +345,7 @@ beyan ederiz.
 | Muhatap birim | Kullanıcı | 27.11.2026 yanıtını gönderen birim yanıtın antetinde yazar; ön yazı o birime hitap edilir. Antette birim yoksa öneri: Gıda ve Kontrol Genel Müdürlüğü (e-Reçete ve veteriner sağlık ürünlerinin sahibi) |
 | CİMER başvuru numaraları | Kullanıcı | İki başvuru: HBS e-Reçete/ATS bilgi talebi ve ruhsatlı ürün listesi talebi (2026-11-17) |
 | Ad soyad, telefon, e-posta (ön yazı, 1.1, taahhüt) | Kullanıcı | Başvuru gerçek kişi olarak yapılır (2026-11-28: işletme henüz kurulmadı, vergi no yok). T.C. kimlik no ve adres CİMER formunda zaten istendiği için metne yazılmaz. İşletme kurulunca 1.1'e unvan ve vergi bilgisi eklenebilir |
-| Günlük saklama süresi (7.6) | Kullanıcı | Öneri: 5 yıl |
-| Pilot hekim sayısı ve klinik (8.3) | Kullanıcı | Pilot klinik henüz canlıda değil; adı yazıya Bakanlık onayından sonra eklenir |
+| Tarih | Çıktıda | Word/PDF üretilirken gönderim günü yazılır (ilk sürüm 28.11.2026) |
 
 ### Dosyada verilen ve kullanıcı onayı gereken taahhütler
 
