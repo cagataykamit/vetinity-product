@@ -19,8 +19,6 @@ Bu doğrultuda hazırladığımız işlem prosedürü ve iş planı ekte sunulmu
 [Tarih]
 
 [Ad Soyad]
-[Unvan: İşletme sahibi]
-[İmza]
 
 **Ek:** İşlem Prosedürü ve İş Planı
 
@@ -34,13 +32,11 @@ Bu doğrultuda hazırladığımız işlem prosedürü ve iş planı ekte sunulmu
 
 | Bilgi | Değer |
 |---|---|
-| Unvan | [Şahıs işletmesi unvanı] |
-| İşletme türü | Şahıs işletmesi |
-| Vergi dairesi / Vergi kimlik no | [Vergi dairesi] / [VKN] |
-| Adres | [İşletme adresi] |
+| Başvuru sahibi | [Ad Soyad], Vetinity yazılımının geliştiricisi (gerçek kişi) |
 | Web | www.vetinity.com |
-| İletişim kişisi | [Ad Soyad], [Görev], [Telefon], [E-posta] |
-| Teknik iletişim | [Ad Soyad], [Telefon], [E-posta] |
+| İletişim | [Telefon], [E-posta] |
+
+Vetinity için şahıs işletmesi kaydı yapılacaktır. Bakanlığınızca protokol, taahhütname ya da yazılım yetkilendirmesi öngörülmesi halinde, bu işlemler işletme kaydı tamamlandıktan sonra işletme adına yürütülecektir.
 
 ### 1.2 Ürün
 
@@ -336,7 +332,7 @@ Vetinity olarak:
 
 beyan ederiz.
 
-[Tarih] · [Ad Soyad] · [İmza]
+[Tarih] · [Ad Soyad]
 
 ---
 
@@ -348,8 +344,7 @@ beyan ederiz.
 |---|---|---|
 | Muhatap birim | Kullanıcı | 27.11.2026 yanıtını gönderen birim yanıtın antetinde yazar; ön yazı o birime hitap edilir. Antette birim yoksa öneri: Gıda ve Kontrol Genel Müdürlüğü (e-Reçete ve veteriner sağlık ürünlerinin sahibi) |
 | CİMER başvuru numaraları | Kullanıcı | İki başvuru: HBS e-Reçete/ATS bilgi talebi ve ruhsatlı ürün listesi talebi (2026-11-17) |
-| Unvan, VKN, vergi dairesi, adres | Kullanıcı | Şahıs işletmesi bilgileri gelince |
-| İletişim ve teknik iletişim kişisi | Kullanıcı | Aynı kişi olabilir |
+| Ad soyad, telefon, e-posta (ön yazı, 1.1, taahhüt) | Kullanıcı | Başvuru gerçek kişi olarak yapılır (2026-11-28: işletme henüz kurulmadı, vergi no yok). T.C. kimlik no ve adres CİMER formunda zaten istendiği için metne yazılmaz. İşletme kurulunca 1.1'e unvan ve vergi bilgisi eklenebilir |
 | Günlük saklama süresi (7.6) | Kullanıcı | Öneri: 5 yıl |
 | Pilot hekim sayısı ve klinik (8.3) | Kullanıcı | Pilot klinik henüz canlıda değil; adı yazıya Bakanlık onayından sonra eklenir |
 
@@ -391,4 +386,11 @@ Bunlar ürün kararıdır. **Kullanıcı 2026-11-28'de dördünü de onayladı (
 
 ### Kanal
 
-Bakanlığın yanıtı "Bakanlığımıza başvuru yapılması" diyor. Seçenekler: CİMER üzerinden yeni başvuru (ek dosya yüklenebiliyorsa PDF), ya da yanıtı gönderen birime KEP / e-posta / dilekçe. Gönderimi kullanıcı yapar.
+Bakanlığın yanıtı "Bakanlığımıza başvuru yapılması" diyor. Önerilen yol, önceki iki başvuru gibi **CİMER** (e-Devlet ile giriş). e-Devlet girişi kimliği doğruladığı için ıslak ya da elektronik imza gerekmez; metinde imza alanı yoktur.
+
+1. CİMER'e e-Devlet ile girilir, yeni başvuru açılır, kurum olarak Tarım ve Orman Bakanlığı seçilir.
+2. Ön yazının metni (Konu ve İlgi dahil) başvuru metni kutusuna yapıştırılır.
+3. Ek (PDF) dosya olarak yüklenir. Form dosya eki almazsa ya da metin sınırı yetmezse ajan kısa metin sürümü hazırlar.
+4. Başvuru numarası bu belgeye yazılmaz, kullanıcıda kalır.
+
+İkinci yol: yanıtı gönderen birime e-posta ya da dilekçe. Gönderimi kullanıcı yapar.
