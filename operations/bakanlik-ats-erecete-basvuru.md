@@ -292,25 +292,25 @@ Her aşı ve reçete kaydının HBS durumu tek bir durum makinesiyle izlenir:
 ### 8.3 Pilot uygulama önerisi
 
 - **Kapsam:** Bir klinik ve bu klinikte çalışan 1–2 veteriner hekim. Pilot kliniğin adı ve ili Bakanlığın onayından sonra bildirilecektir.
-- **Sıra:** önce ruhsatlı ürün listesi ve ürün özellikleri özeti, sonra aşı kaydı (ATS), en son e-Reçete.
-- **Süre:** her işlem türü için en az 4 hafta.
+- **Sıra:** her işlem türü Bakanlık kabul testini geçtiği hafta pilota alınır: önce ruhsatlı ürün listesi ve ürün özellikleri özeti, sonra aşı kaydı (ATS), en son e-Reçete. Pilotlar birbirini beklemez.
+- **Süre:** her işlem türü için en az 2 hafta.
 - **Denetim:** Pilot süresince hekim, Vetinity'den gönderilen kayıtları HBS ekranından da kontrol eder; farklar günlük olarak kayda alınır.
 - **Başarı ölçütleri:** gönderilen her kaydın HBS'te karşılığının bulunması (mutabakat farkı sıfır); çift kayıt olmaması; hatalı gönderimin hekime anlaşılır biçimde bildirilmesi; hekimin HBS'e ayrıca veri girme süresinin azalması.
 - **Raporlama:** Pilot sonunda Bakanlığa kayıt sayıları, hata türleri, çözüm süreleri ve hekim geri bildirimini içeren rapor sunulur. Genel kullanıma geçiş Bakanlığın onayına bağlıdır.
 
 ## 9. İş planı ve zaman çizelgesi
 
-Süreler, Bakanlığın teknik dokümanı ve test ortamı erişimini sağladığı tarihten (**T0**) itibaren tahmindir; Bakanlığın belirleyeceği yöntem ve kurallara göre güncellenir.
+Süreler, Bakanlığın teknik dokümanı ve test ortamı erişimini sağladığı tarihten (**T0**) itibaren tahmindir. İşler paralel yürütülür; toplam süre **yaklaşık 2 aydır (8 hafta)**. Vetinity'de aşı, reçete ve ürün verisi bugün yapılandırılmış olarak tutulduğundan ve HBS'e gönderilecek verinin hazırlığı mevcut olduğundan, işin büyük kısmı servis bağlantısıdır. Bakanlık incelemesi ve onay süreleri Bakanlığın takvimine bağlıdır; plan Bakanlığın belirleyeceği yöntem ve kurallara göre güncellenir.
 
 | Aşama | İş | Süre (tahmini) | Çıktı |
 |---|---|---|---|
 | 0 | Teknik görüşme; yöntem, veri alanları ve güvenlik koşullarının netleşmesi; gerekiyorsa protokol | T0'dan önce | Toplantı tutanağı, protokol |
-| 1 | Ruhsatlı ürün listesi ve KÜB erişimi (T7, T8): veri alımı, ürün eşleme, gösterim | T0 + 0–4 hafta | Test ortamında çalışan liste |
-| 2 | Hekim yetkilendirmesi (4.2), hayvan sorgusu (T5) | T0 + 2–6 hafta | Yetkilendirme akışı, test raporu |
-| 3 | Aşı kaydı (T1, T2, T6): gönderim, iptal, mutabakat | T0 + 4–10 hafta | Test raporu |
-| 4 | e-Reçete (T3, T4): gönderim, iptal, gerekirse elektronik imza | T0 + 8–14 hafta | Test raporu |
-| 5 | Güvenlik değerlendirmesi ve Bakanlık kabul testi | T0 + 12–16 hafta | Kabul onayı |
-| 6 | Pilot klinik (sırayla: liste, aşı, e-Reçete) | Kabulden sonra 8–12 hafta | Pilot raporu |
+| 1 | Ruhsatlı ürün listesi ve KÜB erişimi (T7, T8): veri alımı, ürün eşleme, gösterim | T0 + 0–1. hafta | Test ortamında çalışan liste |
+| 2 | Hekim yetkilendirmesi (4.2), hayvan sorgusu (T5) | T0 + 1–3. hafta | Yetkilendirme akışı, test raporu |
+| 3 | Aşı kaydı (T1, T2, T6): gönderim, iptal, mutabakat | T0 + 1–4. hafta | Test raporu |
+| 4 | e-Reçete (T3, T4): gönderim, iptal, gerekirse elektronik imza | T0 + 3–6. hafta | Test raporu |
+| 5 | Güvenlik değerlendirmesi ve Bakanlık kabul testi (her işlem hazır olduğu hafta) | T0 + 2–6. hafta | Kabul onayı |
+| 6 | Pilot klinik: liste 2. haftadan, aşı 5. haftadan, e-Reçete 7. haftadan itibaren | T0 + 2–8. hafta | Pilot raporu (8. hafta) |
 | 7 | Genel kullanım: diğer kliniklere aşamalı açılış | Bakanlık onayından sonra | Dönemsel kullanım raporu |
 
 Genel kullanıma geçtikten sonra:
