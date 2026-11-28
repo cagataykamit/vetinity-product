@@ -57,3 +57,4 @@ Yanıtı tarih ve kanal bilgisiyle bu belgenin altına ekleyin (kişisel veri ol
 |---|---|---|
 | 2026-11-16 | CİMER | Gönderilemedi: günlük başvuru sınırı dolu (kullanıcı). 2026-11-17'de gönderilecek |
 | 2026-11-17 | CİMER | **Gönderildi** (kullanıcı). Başvuru numarası kullanıcıda, bu belgeye yazılmadı. Yanıt bekleniyor |
+| 2026-11-27 | CİMER yanıtı (E-48207892-622.01-27925850) | Bakanlık bu talebi HBS e-Reçete/ATS talebiyle birlikte değerlendirdi; reddetmedi, "işlem prosedürü ve iş planı" ile yeniden başvuru istedi. Yanıt dosyası: [bakanlik-ats-erecete-basvuru.md](bakanlik-ats-erecete-basvuru.md) |
