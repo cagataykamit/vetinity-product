@@ -1200,7 +1200,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Tek operasyonel kapanış; resepsiyon hızı; izlenebilirlik |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırıldı (2026-11-09, [not](../research/p2-arastirma-2026-11-09.md)): tek "Hesabı kapat" paneli (backend özet okuma ucu + mevcut yazma uçları, parçalı tahsilat, borçla kapatma, bilgi fişi "fatura değildir" ibaresiyle); yeni bakım durumu yok. Orta-büyük, ~5 dilim. Kararlar (kullanıcı "sırayla yap", öneriyle, 2026-11-09): kapanış zamanı ve kapatan kişi ilk sürümde gelişe kalıcı yazılmaz; başka gelişlerden kalan borç varsayılan seçili gelmez, yalnız gösterilir. Tasarım taslağı hazır (Fable, FE dal `taslak/hesabi-kapat`, main'e alınmaz) ve kullanıcı onayladı (2026-11-09, "tüm önerilerin okey"): yan panel; kalemler açılışta hepsi seçili; ücretsiz sayımda kısa gerekçe zorunlu; ana düğme metni duruma göre değişir; fişte kısa evde bakım özeti. Kodlamaya hazır |
+| **Durum** | Canlıda (2026-11-20 API 20:27 BE `6931231a`, panel 20:28 `209307f8`; [sürüm notu](../release-notes/2026-11-20-hesabi-kapat-asi-saati.md); gerçek tahsilatla canlıda denenmedi). Önceki durum: Araştırıldı (2026-11-09, [not](../research/p2-arastirma-2026-11-09.md)): tek "Hesabı kapat" paneli (backend özet okuma ucu + mevcut yazma uçları, parçalı tahsilat, borçla kapatma, bilgi fişi "fatura değildir" ibaresiyle); yeni bakım durumu yok. Orta-büyük, ~5 dilim. Kararlar (kullanıcı "sırayla yap", öneriyle, 2026-11-09): kapanış zamanı ve kapatan kişi ilk sürümde gelişe kalıcı yazılmaz; başka gelişlerden kalan borç varsayılan seçili gelmez, yalnız gösterilir. Tasarım taslağı hazır (Fable, FE dal `taslak/hesabi-kapat`, main'e alınmaz) ve kullanıcı onayladı (2026-11-09, "tüm önerilerin okey"): yan panel; kalemler açılışta hepsi seçili; ücretsiz sayımda kısa gerekçe zorunlu; ana düğme metni duruma göre değişir; fişte kısa evde bakım özeti. Kodlamaya hazır |
 | **Bağımlılıklar** | CHECKIN-005, RECORD-001 |
 | **Notlar** | DaySmart sandbox observation (~28:13–35:25). Belge paketi → [IDEA-018](../research/ideas.md#idea-018--consent-and-document-signature-workflow), [PATTERN-024](../research/patterns.md#pattern-024--event-to-document-package), [PORTAL-005](#portal-005--dijital-onam-ve-imza). **Clients Module:** customer-scoped billing — → [daysmart.md](../competitors/daysmart.md#client-billing). **Billing Module:** — → [daysmart.md](../competitors/daysmart.md#sandbox--billing--financial-operations). **Reports Module:** AR Reconciliation (reopened invoice warning), Accounts Receivable, EOD/Cash Reconciliation, Collections by Type — → [daysmart.md](../competitors/daysmart.md#reports-billing), [daysmart.md](../competitors/daysmart.md#reports-ar-reconciliation). **Kapsam dışı:** POS, e-belge → [INT-005](#int-005--e-fatura--e-smm), [INT-006](#int-006--pos-ve-online-ödeme). → [IDEA-027](../research/ideas.md#idea-027--checkout-as-visit-completion-orchestrator). **E-Vet SMART:** Yeni Ziyaret > Satış **Kaydet / Öde** — UI kopyalanmaz — → [e-vet.md](../competitors/e-vet.md#yeni-ziyaret). Global **Doğrudan Satış** **Kaydet / Öde** → Fatura Ödemesi; split tender (ör. Nakit + Kredi Kartı); linked payment blocks Direct Sale deletion; related payment removed → same sale record deletable (UI/product — FK/cascade **iddia edilmez**) — → [e-vet.md](../competitors/e-vet.md#ödeme-bağımlılığı-ve-silme-canlı-test) |
 
@@ -1416,7 +1416,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Dijital süreç; resepsiyon tasarrufu |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 6; başlamadan onay biçimi kararı: "okudum, onaylıyorum" mı e-imza mı). Araştırılacak |
 | **Bağımlılıklar** | PORTAL-003 |
 | **Notlar** | v1.0 dışı aday; Türkiye hukuki geçerlilik araştırılmalı → [IDEA-018](../research/ideas.md#idea-018--consent-and-document-signature-workflow), [PATTERN-014](../research/patterns.md#pattern-014--document-to-signature-continuity). DaySmart sandbox observation (bölüm 3): Draw/Type Signature; Lock Letter after sign → [PATTERN-023](../research/patterns.md#pattern-023--post-signature-document-immutability). **Templates Module:** Forms — Designer/Preview/Logic; conditional form logic; multi-page — → [daysmart.md](../competitors/daysmart.md#templates-forms). **Clients Module** form template örnekleri — → [daysmart.md](../competitors/daysmart.md#documents). **E-Vet SMART:** Anestezi İzin Formu — auto-fill owner/patient; imza + PDF/print; metin nihai şablon değil — → [e-vet.md](../competitors/e-vet.md#hasta-formları) |
 
@@ -1532,7 +1532,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Merkezi iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | — |
 | **Notlar** | **v1.0 dışı aday** → [IDEA-019](../research/ideas.md#idea-019--unified-client-communication-timeline). Inbox (active workspace) ≠ Communication History — → [daysmart.md](../competitors/daysmart.md#platform-inbox), [PATTERN-015](../research/patterns.md#pattern-015--conversation-to-patient-context). Outbound auto history capture (BCC örneği) — → [daysmart.md](../competitors/daysmart.md#config-bcc-forwarding) |
 
@@ -1548,7 +1548,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Etkileşimli iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | v1.0 dışı aday. **DaySmart (observed):** global Inbox + Two-Way SMS — → [daysmart.md](../competitors/daysmart.md#platform-inbox) |
 
@@ -1564,7 +1564,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Zengin iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-002 |
 | **Notlar** | v1.0 dışı aday |
 
@@ -1580,7 +1580,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Operasyonel takip |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | v1.0 dışı aday. Client/Contact/Global task read-models — shared Task domain (**implementation inferred**) — → [daysmart.md](../competitors/daysmart.md#platform-global-tasks), [PATTERN-026](../research/patterns.md#pattern-026--unified-task-worklist). Reminder **değil** |
 
@@ -1596,7 +1596,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Hasta odaklı iletişim |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Düşük |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | → [PATTERN-015](../research/patterns.md#pattern-015--conversation-to-patient-context) |
 
@@ -1612,7 +1612,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Temiz inbox; erişilebilir geçmiş |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Araştırılacak |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım). Araştırılacak |
 | **Bağımlılıklar** | MSG-001 |
 | **Notlar** | Sağ panel müşteri bağlamı → [PATTERN-015](../research/patterns.md#pattern-015--conversation-to-patient-context). **Clients Module:** Client Communications geçmişi. **Contacts Module:** Contact/Company communication feed — shared source — → [daysmart.md](../competitors/daysmart.md#contact-communications) |
 
@@ -1991,7 +1991,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kategori** | AI (Epic) |
 | **Açıklama** | Vetinity'de yapay zekâ ayrı bir modül veya sohbet ekranı olarak değil, kullanıcıların çalıştığı ekranların doğal bir parçası olarak konumlandırılır. AI, veri özetleme, doğal dil sorgulama, karar desteği ve iş akışı hızlandırma amacıyla kullanılır. Klinik kararın sorumluluğu her zaman veteriner hekime aittir. |
 | **Öncelik** | P1 |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Alt maddeler** | AI-101, AI-102, AI-103, AI-104, AI-105, AI-106, AI-107, AI-108 |
 | **Notlar** | Bu Epic, E-vet Smart Plus'ın SmartAI yaklaşımı incelendikten sonra oluşturulmuştur. Ancak Vetinity'nin hedefi AI'ı ayrı bir ekran yerine ürünün tamamına gömülü şekilde sunmaktır. SmartAI'daki doğal dil sorgulama ve hasta özeti yaklaşımları ürün vizyonu için referans alınmış, ancak kapsam muayene, timeline ve klinik iş akışlarını kapsayacak şekilde genişletilmiştir. → [ADR-008](../decisions/ADR-008-embedded-ai-assistant.md), [AI stratejisi](../ai/ai-strategy.md) |
 
@@ -2007,7 +2007,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Dashboard ve raporlar arasında gezinmeden anlık işletme görünürlüğü |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009 |
 | **Notlar** | Gömülü yardımcı; ayrı sohbet ekranı değil. **Inventory Module:** DaySmart Inventory Alerts (low balance, expiring); item Actions low-balance threshold — operasyonel alert UI ayrı değerlendirme → [daysmart.md](../competitors/daysmart.md#inventory-alerts) |
 
@@ -2023,7 +2023,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Muayene öncesi hızlı klinik hazırlık |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009, TIMELINE-001 |
 | **Notlar** | AI-002 ile ilişkili; Epic kapsamında genişletilmiş hasta özeti. DaySmart sandbox observation (~28:13–35:25): hasta profilinde bağlamlı AI yan paneli; aktif hasta otomatik bağlam; Summarize aksiyonu; hasta geçmişi/SOAP/ilaçlar kapsamı; AI hata uyarısı. **v1.0 dışı aday**; insan doğrulaması → [AI-009](#ai-009--ai-çıktı-onay-akışı). Halüsinasyon/klinik güvenlik riski; kaynak kapsamı doğrulanmadı |
 
@@ -2039,7 +2039,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Tutarlı ve okunabilir muayene kayıtları; zaman tasarrufu |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009, EXAM-001 |
 | **Notlar** | AI-001 ile ilişkili; muayene ekranına gömülü. DaySmart sandbox observation (~28:13–35:25): SOAP summary hazır aksiyonu; klinik kaynaklarla sınırlı özet adayı. Çıktı doğrulanmadan kayda geçmemeli → [AI-009](#ai-009--ai-çıktı-onay-akışı). **v1.0 dışı aday** |
 
@@ -2055,7 +2055,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Hasta hikâyesindeki dönüm noktalarının hızlı fark edilmesi |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009, TIMELINE-001 |
 | **Notlar** | Tanı koymaz; önemli olay vurgusu |
 
@@ -2071,7 +2071,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Lab yorumlamasında hız; kritik değerlere odaklanma |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009 |
 | **Notlar** | Kesin tanı veya tedavi önerisi vermez; taslak özet. **Genişletme (kullanıcı kararı 2026-11-16, [ADR-049](../decisions/ADR-049-ilac-rehberi-ve-klinik-basvuru.md) açık karar 8):** hasta kaydına ve yapılandırılmış lab satırlarına (REF-001 Dilim 3) dayanan "Düşünülebilecek durumlar" ayırıcı tanı taslağı; her satırda dayandığı değer, uymayan bulgu ve eksik tetkik; "teşhis", olasılık ve yüzde yok; hekim onayı (AI-009). Pilotta doğruluk ölçülmeden tanıtıma girmez. Kural tabanlı "olası teşhis" ekranı yapılmaz |
 
@@ -2087,7 +2087,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Görüntüleme geçmişinin hızlı taranması |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009, IMG-001 |
 | **Notlar** | Tanı koymaz; yalnızca kayıt özeti |
 
@@ -2103,7 +2103,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | İletişim hızı; tutarlı hasta sahibi bilgilendirmesi |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009 |
 | **Notlar** | AI-004 ile ilişkili; taslak statüsü |
 
@@ -2119,7 +2119,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Hasta sahibi iletişiminde hız |
 | **Öncelik** | P1 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Ertelendi (kullanıcı kararı 2026-10-30: pilottan sonra; kotalı, ücretli ek paket olarak açılacak — AI-007/008 ile; model ADR-044, TIER-013) |
+| **Durum** | Canlıda (2026-11-20 06:30; BE `5a7e5b8e`, panel `944ac06f`, [sürüm notu](../release-notes/2026-11-20-yapay-zeka-ve-kvkk.md)). Klinik başına kapalı başlar, talep üzerine açılır; canlıda Claude API anahtarı ve fon yok, gerçek AI isteği denenmedi. Önceki durum: ertelendi (2026-10-30), kotalı ek paket modeli ADR-044, TIER-013 |
 | **Bağımlılıklar** | AI-100, AI-009, INT-003, INT-004 |
 | **Notlar** | Gönderim kullanıcı onayı ile; trial'da gerçek gönderim kısıtlanabilir |
 
@@ -2542,7 +2542,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Kişisel verimlilik |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Düşük |
-| **Durum** | Planlandı |
+| **Durum** | Canlıda (kısmen): kayıtlı filtreler randevu takviminde ve talep listesinde (2026-11-20 20:28, panel `d5edb75a`; sözleşme BE `98a19316`); talep görünüm tercihlerinin geri kalanı doğrulanmadı. Önceki durum: Planlandı |
 | **Bağımlılıklar** | APPT-010, APPT-016 |
 | **Notlar** | — |
 
@@ -3070,7 +3070,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Hızlı, hafif, KVKK açısından temiz tanıtım sitesi |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta (tahmin; ölçülmedi) |
-| **Durum** | Planlandı |
+| **Durum** | Sıraya alındı (kullanıcı 2026-11-22, sıra 4). Planlandı |
 | **Bağımlılıklar** | ADR-033 uygulaması (kullanıcı), AK-7, AK-8 |
 | **Notlar** | Öneri [ux/tanitim-sitesi-onerisi.md](../ux/tanitim-sitesi-onerisi.md) bölüm 6.3 ve 7 |
 
@@ -3270,7 +3270,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Tahmini zorluk** | Orta |
 | **Durum** | Geliştirildi (2026-11-08): main'de BE `878d5eab`, FE `0d76a443`; **canlıda** (2026-11-14 git kontrolü: canlı sürümde). Gerçek telefon kamerasıyla doğrulama bekliyor |
 | **Bağımlılıklar** | TIER-001, MOBILE-004 |
-| **Notlar** | Ürün kartındaki barkod kiracı içinde benzersiz (pasif dahil), boş bırakılabilir; barkod alanı ve elle/okuyucuyla barkod araması her pakette açık. Kamerayla okutma 2026-11-23'ten beri Temel dahil tüm paketlerde (`MobileBarcode`, ADR-035 ek; dal `feature/barkod-tum-paketler`, BE `51e1f48f`, FE `3546fa86`, yayında değil); mal kabul, satış, ürün listesi ve ürün kartında. Önce tarayıcının yerel BarcodeDetector'ı, yoksa `barcode-detector` 3.2.3 (MIT) kütüphanesi; WASM dosyası kendi sunucumuzdan. Kamera yalnız HTTPS/localhost'ta açılır, izin reddinde elle giriş kalır. İlaç karekodundan (GS1 DataMatrix) yalnız GTIN alınır. Sözleşme backend `docs/MOBILE_BARCODE_API_CONTRACT.md`. Migration `AddProductBarcodeUniqueIndex`: canlı sürüm bu şemayı kullanıyor (canlı DB'ye bakılmadı); paylaşılan/üretim DB'de önce çift barkod kontrolü (sözleşme §6). Çalışma varsayımları (kullanıcı onayı bekliyor): pasif ürün dahil benzersizlik, ürün başına tek barkod, karekoddaki parti/SKT'nin mal kabule yazılmaması. Öneri (ayrı iş): karekoddan parti ve SKT'yi mal kabul satırına doldurmak |
+| **Notlar** | Ürün kartındaki barkod kiracı içinde benzersiz (pasif dahil), boş bırakılabilir; barkod alanı ve elle/okuyucuyla barkod araması her pakette açık. Kamerayla okutma 2026-11-23'ten beri Temel dahil tüm paketlerde (`MobileBarcode`, ADR-035 ek; dal `feature/barkod-tum-paketler`, BE `51e1f48f`, FE `3546fa86`; canlıda 2026-11-23 09:45); mal kabul, satış, ürün listesi ve ürün kartında. Önce tarayıcının yerel BarcodeDetector'ı, yoksa `barcode-detector` 3.2.3 (MIT) kütüphanesi; WASM dosyası kendi sunucumuzdan. Kamera yalnız HTTPS/localhost'ta açılır, izin reddinde elle giriş kalır. İlaç karekodundan (GS1 DataMatrix) yalnız GTIN alınır. Sözleşme backend `docs/MOBILE_BARCODE_API_CONTRACT.md`. Migration `AddProductBarcodeUniqueIndex`: canlı sürüm bu şemayı kullanıyor (canlı DB'ye bakılmadı); paylaşılan/üretim DB'de önce çift barkod kontrolü (sözleşme §6). Çalışma varsayımları (kullanıcı onayı bekliyor): pasif ürün dahil benzersizlik, ürün başına tek barkod, karekoddaki parti/SKT'nin mal kabule yazılmaması. Öneri (ayrı iş): karekoddan parti ve SKT'yi mal kabul satırına doldurmak |
 
 ### TIER-007 — Patron ekranı
 
@@ -3380,7 +3380,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Her klinik AI'yi ihtiyacı kadar alır, Vetinity için maliyet öngörülebilir kalır |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Planlandı (tarife örnek, gerçek kullanımla kesinleşir). **2026-11-14 değişiklik (ADR-044):** AI her pakette kotalı dahil; kota kullanıcı başına (örnek Temel 100, Profesyonel 300, Kurumsal 800 kredi/ay), klinikte havuzlanır, kişi kendi payının en çok 2 katını harcar; aşımda ek kredi; dahil kota yalnız Hızlı AI (Haiku) |
+| **Durum** | Canlıda (kısmen, 2026-11-22 kontrolü): Kota ve hediye kredi (klinik başına aylık: Temel 0, Profesyonel 500, Kurumsal 2.000; denemede 0), kullanım ve maliyet takibi, maliyet sınırları, platform yöneticisinin elle fon tanımlaması canlıda (2026-11-20 06:30, AI-007/008). Kliniğin kendisinin ek kredi satın alması (iyzico) yok. Paket hediyesi kalır (kullanıcı kararı 2026-11-22). Not: aşağıdaki 2026-11-14 kullanıcı başına kota sayıları (100/300/800) kodda uygulanmadı; geçerli olan klinik başına paket hediyesi. Önceki durum: Planlandı (tarife örnek, gerçek kullanımla kesinleşir). **2026-11-14 değişiklik (ADR-044):** AI her pakette kotalı dahil; kota kullanıcı başına (örnek Temel 100, Profesyonel 300, Kurumsal 800 kredi/ay), klinikte havuzlanır, kişi kendi payının en çok 2 katını harcar; aşımda ek kredi; dahil kota yalnız Hızlı AI (Haiku) |
 | **Bağımlılıklar** | TIER-001, AI-007, AI-008, ücretli ödemenin canlıya açılması, tek seferlik ödeme |
 | **Notlar** | Pilottan sonra (kullanıcı kararı 2026-10-30). Hukuk doğrulanmadı: dövizle fiyatlama, yurt dışı veri aktarımı, fon iadesi. Çalışmadan sitede yazılmaz. Kapsama alınanlar (2026-11-06, SaaS taraması): kalan kredi ve fon, özellik bazlı tüketim ekranı (hasta adı yok); harcama sırası tek cümle; teknik hatada kredi düşmez, liste açık ("beğenmedim" kapsam dışı); "kota bitince yalnız AI durur" her yerde aynı, Fon ekle bağlantısı; "otomatik para çekilmez". **Kullanıcı kararı 2026-11-28 (ADR-044 E1–E4):** AI'yi klinik yöneticisi açar (bilgilendirme kabulüyle); yalnız tek seferlik üç boy ek kredi paketi, aylık eklenti yok; havale talebi ve iyzico kart ödemesi birlikte; satın alınan kredi 12 ay, iadesiz, önce en erken süresi dolan. Kapsam ve dilimler: [ai-kredi-satis-kapsami](../ai/ai-kredi-satis-kapsami.md). Dilim 1: Yapay zekâ ayar sayfası ve klinik aç/kapa; Dilim 2: havale talebi ve 12 ay kuralı; Dilim 3: iyzico kart. **Dilim 1 geliştirildi (2026-11-28):** BE ve FE `feature/ai-klinik-ayari` dallarında, main'e birleşmedi; `GET/PUT /api/v1/clinics/{clinicId}/ai-settings` (sözleşme backend `docs/AI_HISTORY_SUMMARY_API_CONTRACT.md` §3a), panel Ayarlar > Yapay zekâ; migration `AddClinicAiAcknowledgement` yalnız yerel DB'de |
 
@@ -3396,7 +3396,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Fiyat ve kalite varsayımla değil gerçek veriyle belirlenir |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Planlandı. **2026-11-14:** pilotta ödeme altyapısını beklemeden ücretsiz erken deneme kararı (ADR-044 D4): yalnız Haiku, hasta geçmişi özeti, pilot kliniğe özel açma ayarı, düşük aylık harcama sınırı. Ön koşul: kullanıcı Claude Console API hesabını açıp anahtarı sunucuya girer (D5) |
+| **Durum** | Canlıda (kısmen, 2026-11-22 kontrolü): Altyapı (sağlayıcıdan bağımsız katman, token ve maliyet kaydı) ve hasta geçmişi özeti (AI-002) canlıda (2026-11-20 06:30). Pilotta erken deneme Claude API anahtarını ve bakiyeyi bekliyor; gerçek AI isteği denenmedi. Önceki durum: Planlandı. **2026-11-14:** pilotta ödeme altyapısını beklemeden ücretsiz erken deneme kararı (ADR-044 D4): yalnız Haiku, hasta geçmişi özeti, pilot kliniğe özel açma ayarı, düşük aylık harcama sınırı. Ön koşul: kullanıcı Claude Console API hesabını açıp anahtarı sunucuya girer (D5) |
 | **Bağımlılıklar** | ADR-008, ADR-044, AI-002, AI-008 |
 | **Notlar** | İlk özellik kullanıcı kararı (2026-11-06). Sesli not (AI-005 + AI-001) sonraya kalır. Kırmızı bayrak taraması alınmaz (ADR-008 sınırı). Deneme klinikleri bilgilendirilir; kimlik bilgisi mümkün olduğunca gönderilmez. Her gerçek istek para tutar |
 
