@@ -57,3 +57,4 @@ Yanıtı tarih ve kanal bilgisiyle bu belgenin altına ekleyin (kişisel veri ol
 |---|---|---|
 | 2026-11-16 | CİMER | Gönderilemedi: günlük başvuru sınırı dolu (kullanıcı). 2026-11-17'de gönderilecek |
 | 2026-11-17 | CİMER | **Gönderildi** (kullanıcı). Başvuru numarası kullanıcıda, bu belgeye yazılmadı. Yanıt bekleniyor |
+| 2026-11-27 | CİMER yanıtı (E-48207892-622.01-27925850, Veteriner Sağlık Ürünleri Daire Başkanlığı) | Bu başvuruya ve 16.11.2026 tarihli HBS başvurusuna **tek ortak yanıt**. Reddetmedi; ATS/e-Reçete kaydı ile ruhsatlı ürün listesi ve KÜB erişimi için "işlem prosedürü ve iş planı" ile yeniden başvuru istedi. Yeni başvuru dosyası: [bakanlik-ats-erecete-basvuru.md](bakanlik-ats-erecete-basvuru.md) (T7, T8) |

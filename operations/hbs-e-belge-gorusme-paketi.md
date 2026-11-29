@@ -119,6 +119,8 @@ Sonuç: **Nilvera** başvuru beklemeden doküman okunabilen ve e-SMM API'si gör
 
 Gönderim kanalı ve imza kullanıcıdadır; yanıtı keşif belgesine D9 olarak işleyin.
 
+**Yanıt (2026-11-27, CİMER, E-48207892-622.01-27925850, Veteriner Sağlık Ürünleri Daire Başkanlığı):** 16.11.2026 tarihli başvuru (konu: HBS web servisi ve ruhsatlı ilaç listesi) ile 17.11.2026 tarihli ruhsatlı ürün listesi başvurusuna ([bakanlik-ilac-listesi-izin-talebi.md](bakanlik-ilac-listesi-izin-talebi.md)) tek ortak yanıt. Reddetmedi; ATS ve e-Reçete üzerinden bilgi alma ve kayıt yapma işinin nasıl yapılacağını anlatan "işlem prosedürü ve iş planı" ile yeniden başvuru istedi. Resmî web servis olup olmadığı yanıtta yazmıyor (D9 hâlâ açık). Yeni başvuru dosyası: [bakanlik-ats-erecete-basvuru.md](bakanlik-ats-erecete-basvuru.md).
+
 ---
 
 ## Yanıtlar gelince
