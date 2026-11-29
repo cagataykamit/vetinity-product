@@ -39,7 +39,3 @@
 ## Ek (2026-11-10)
 
 Kullanıcı: "küçük yazısını kaldıralım, biz büyük firmaları da hedefliyoruz." Karar 1 güncellendi: ana kitle tek hekimli klinikten çok şubeli işletmeye her ölçekte veteriner kliniği; sitede "küçük klinik" ifadesi yok (Hakkımızda, ana sayfa "Kime göre?", alt bilgi, SSS). Kime göre kartları (tek hekimli, birkaç kullanıcılı, birden fazla şube) aynen kalır. Hastane ayrı paket kararı değişmedi; sitede hâlâ yer almaz. Temel paket açıklaması ("tek hekimli ya da küçük ekipli") paketi tanımladığı için kalır.
-
-## Ek (2026-11-25)
-
-Paketler sayfasındaki "Size özel çözümler" kartı (ADR-035 2026-11-25 eki) kimin için satırında **zincir klinik ve hastane** sayar (kullanıcı kararı). Karar 1'deki "hastane sitede şimdilik yer almaz" kuralı yalnız bu kart için gevşer: hastaneler ayrı abonelik paketi olarak değil, teklif üzerine özel çözüm olarak anılır. Ana sayfa "Kime göre?" kartları değişmedi.
