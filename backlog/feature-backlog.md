@@ -100,7 +100,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Günlük kullanımın büyük bölümü deneyimlenir; risk kontrol altında |
 | **Öncelik** | P1 (roadmap 2026-10-09, ADR-001/002: P0 → P1; etiket 2026-10-24 düzeltildi) |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Geliştirildi (main + origin, 2026-10-24 gece, karar: Standart): denemede e-posta hatırlatma günde 20, dışa aktarma 1.000 satır, içe aktarma tablo başına 500 satır; 422 Trial.* kodları + kullanıcı mesajı + "Aboneliğe geç"; ücretli kiracıda kısıt yok |
+| **Durum** | Geliştirildi (main + origin, 2026-10-24 gece, karar: Standart): denemede e-posta hatırlatma günde 20, dışa aktarma 1.000 satır, içe aktarma tablo başına 500 satır (2026-11-30 kaldırıldı, ADR-001 eki); 422 Trial.* kodları + kullanıcı mesajı + "Aboneliğe geç"; ücretli kiracıda kısıt yok |
 | **Bağımlılıklar** | TRIAL-001 |
 | **Notlar** | Kısıtlamalar kullanıcıya açık şekilde gösterilmeli |
 
@@ -134,7 +134,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Tahmini zorluk** | Orta |
 | **Durum** | Geliştirildi (P1 Dalga 4a, 2026-11-01; main + origin; main'e 2026-11-02, origin'e 2026-11-04): deneme kiracısında toplam müşteri 1.000, hasta 2.000, dosya depolama 500 MB; aşımda 422 `Trial.ClientQuotaExceeded` / `PetQuotaExceeded` / `StorageQuotaExceeded` + "Aboneliğe geç". Kullanıcı sayısı plan koltuğuyla (Basic 3) zaten sınırlı, şube sınırsız. Değerler ajan önerisi (TRIAL-004 ile tutarlı; rakip belgelerinde kota verisi yok). BE `dc7e3ddd`, FE `e9c80cb4`; sözleşme backend `docs/TRIAL_LIMITS_API_CONTRACT.md` K7 §3.4 |
 | **Bağımlılıklar** | TRIAL-001 |
-| **Notlar** | Limitler günlük klinik deneyimini engellememeli |
+| **Notlar** | Limitler günlük klinik deneyimini engellememeli. 2026-11-30 (kullanıcı kararı, ADR-001 eki): içe aktarmanın açtığı müşteri ve hasta kotaya bakmaz; kota yalnız elle açılan yeni kayıtta uygulanır (backend `TrialQuotaGuard`, `fromImport`). |
 
 ### TRIAL-007 — Trial'dan ücretli plana dönüşüm
 
