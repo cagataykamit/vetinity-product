@@ -134,7 +134,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Tahmini zorluk** | Orta |
 | **Durum** | Geliştirildi (P1 Dalga 4a, 2026-11-01; main + origin; main'e 2026-11-02, origin'e 2026-11-04): deneme kiracısında toplam müşteri 1.000, hasta 2.000, dosya depolama 500 MB; aşımda 422 `Trial.ClientQuotaExceeded` / `PetQuotaExceeded` / `StorageQuotaExceeded` + "Aboneliğe geç". Kullanıcı sayısı plan koltuğuyla (Basic 3) zaten sınırlı, şube sınırsız. Değerler ajan önerisi (TRIAL-004 ile tutarlı; rakip belgelerinde kota verisi yok). BE `dc7e3ddd`, FE `e9c80cb4`; sözleşme backend `docs/TRIAL_LIMITS_API_CONTRACT.md` K7 §3.4 |
 | **Bağımlılıklar** | TRIAL-001 |
-| **Notlar** | Limitler günlük klinik deneyimini engellememeli |
+| **Notlar** | Limitler günlük klinik deneyimini engellememeli. 2026-11-30 (kullanıcı kararı, ADR-001 eki): içe aktarmanın açtığı müşteri ve hasta kotaya bakmaz; kota yalnız elle açılan yeni kayıtta uygulanır (backend `TrialQuotaGuard`, `fromImport`). |
 
 ### TRIAL-007 — Trial'dan ücretli plana dönüşüm
 
