@@ -24,10 +24,10 @@
 
 **Karar.**
 
-1. **Uyarılar son 1 takvim ayı** (değişmedi, karar 2026-11-21): pano ve Bugün uyarıları, Rapor Merkezi "Bakmanız gerekenler" sayacı, bildirim ve hatırlatma sayıları, rozetler, AI hasta araması.
-2. **Veri gizlenmez:** hasta kartı (özet "Sıradaki" ve Yapılacaklar), takvim (eski vade kendi gününde), sahip portalı ve hasta geçmişi AI bağlamı bütün gecikmiş dozları gösterir.
+1. **Uyarı ayrı kavramdır, son 1 takvim ayı** (değişmedi, karar 2026-11-21): pano ve Bugün uyarıları, Rapor Merkezi "Bakmanız gerekenler" sayacı, bildirim ve hatırlatma sayıları, rozetler. Bunlar "son 1 ayda" diye yazar.
+2. **Görünürlük ayrı kavramdır, veri gizlenmez:** hasta kartı (özet "Sıradaki" ve Yapılacaklar), takvim (eski vade kendi gününde), sahip portalının Aşılar sayfası, muayenedeki hasta bağlamı, AI "aşısı geciken" araması ve hasta geçmişi özeti bütün gecikmiş dozları gösterir.
 3. **Gecikmiş aşı listesi:** varsayılan görünüm son 1 ay; filtreyle ("1 aydan eski dahil") bütün gecikmişler görülür. Aşı raporu (durum + tarih aralığı) zaten tamamını verir.
 4. **Aktarma sonu:** "Eski programdan gelen gecikmiş aşılar" listesi indirilebilir (müşteri, telefon, hasta, aşı, vade, gecikme günü); klinik sahipleri bu listeyle arar.
-5. Kural tek yerde: `VaccinationDueRule` (backend), kapsam `VaccinationOverdueScope` (`Recent` uyarılar, `All` veri).
+5. Kural tek yerde: `VaccinationDueRule` (backend); uyarı ve görünürlük iki ayrı kapsamdır: `VaccinationOverdueScope.Recent` (uyarı, sayaç, rozet) ve `VaccinationOverdueScope.All` (görünürlük, veri).
 
 **Sonuç.** Backend `fix/kolayvet-denetim` (`512c4700`, `61411ef0`); sözleşmeler BACKEND-CONTRACT-STANDARD (`overdueScope`), PET_OPEN_ITEMS, PET_TIMELINE, PORTAL, APPOINTMENT_CALENDAR, IMPORT §7.16. Frontend: gecikmiş listesinde kapsam filtresi, aktarma sonucunda liste indirme.
