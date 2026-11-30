@@ -17,3 +17,17 @@
 - Backend: tanımı kullanan her yerin envanteri ve tek kurala bağlanması; testler; sözleşme belgeleri.
 - Frontend: Pano kartı/uyarısı ve liste bağlantısı aynı aralığı kullanır; yerel hesap varsa kaldırılır.
 - Hatırlatma işçisi bu tanımı kullanıyorsa müşteriye giden mesajın zamanı değişebilir; etkisi raporlanır.
+
+## Ek (2026-11-30, kullanıcı kararı): 1 ay sınırı yalnız uyarılar içindir
+
+**Bağlam.** 2026-11-21'de "gecikmiş aşı son 1 takvim ayı görünsün" kararı verildi ve kod bunu bütün gecikmiş görünümlerine uyguladı. Kolayvet aktarma denetiminde (gerçek dosya) eski programdan gelen 75 geçmiş vadenin 71'i bu yüzden hasta kartında görünmedi: kart "planlanmış aşı yok" diyordu. Kullanıcı kararın anlamını netleştirdi: sınır, klinik uzun süredir gelmeyen kişilerin bilgisiyle bunalmasın diye **uyarılar** içindir; veri gizlenmez.
+
+**Karar.**
+
+1. **Uyarılar son 1 takvim ayı** (değişmedi, karar 2026-11-21): pano ve Bugün uyarıları, Rapor Merkezi "Bakmanız gerekenler" sayacı, bildirim ve hatırlatma sayıları, rozetler, AI hasta araması.
+2. **Veri gizlenmez:** hasta kartı (özet "Sıradaki" ve Yapılacaklar), takvim (eski vade kendi gününde), sahip portalı ve hasta geçmişi AI bağlamı bütün gecikmiş dozları gösterir.
+3. **Gecikmiş aşı listesi:** varsayılan görünüm son 1 ay; filtreyle ("1 aydan eski dahil") bütün gecikmişler görülür. Aşı raporu (durum + tarih aralığı) zaten tamamını verir.
+4. **Aktarma sonu:** "Eski programdan gelen gecikmiş aşılar" listesi indirilebilir (müşteri, telefon, hasta, aşı, vade, gecikme günü); klinik sahipleri bu listeyle arar.
+5. Kural tek yerde: `VaccinationDueRule` (backend), kapsam `VaccinationOverdueScope` (`Recent` uyarılar, `All` veri).
+
+**Sonuç.** Backend `fix/kolayvet-denetim` (`512c4700`, `61411ef0`); sözleşmeler BACKEND-CONTRACT-STANDARD (`overdueScope`), PET_OPEN_ITEMS, PET_TIMELINE, PORTAL, APPOINTMENT_CALENDAR, IMPORT §7.16. Frontend: gecikmiş listesinde kapsam filtresi, aktarma sonucunda liste indirme.
