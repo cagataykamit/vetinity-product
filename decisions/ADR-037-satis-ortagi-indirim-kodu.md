@@ -49,3 +49,12 @@ Ayrıntı ve uç sözleşmesi: backend `docs/SALES_PARTNER_DISCOUNT_API_CONTRACT
 ## Ek (2026-11-29): Yıllık ödemede 2 ay hediye kalır
 
 2026-11-25'te yıllık ödemenin 6 ay ücretine ("yarı fiyat") indirilmesi istenmişti; kod yalnız dalda kaldı, canlıya çıkmadı. Kullanıcı kararı (2026-11-29): **"yarı fiyat" olmayacak, kural "2 ay hediye"**: yıllık ödemede 10 ay ücreti alınır, canlıdaki kural budur. `SubscriptionPricing.YearlyBilledMonths = 10` tek yerde kalır; katalog, panel özeti ve checkout tutarı aynı kuraldan okur. Tanıtımda kazanç metni sayfada bir kez yazılır ("Yıllık ödemede 2 ay hediye", Paketler'de dönem anahtarının yanında); kartlarda tekrar etmez. Dal `feature/gecis-destegi-herkese`: 6 ay commit'i ve onu geri alan commit birlikte durur (BE `2ca67f84`, `cdd9d552`); net etkisi yoktur.
+
+## Ek (2026-11-30): Koda ücretsiz ay ve fiyat kilidi
+
+Kurucu klinik teklifi (ADR-035 2026-11-30 eki) için indirim koduna iki isteğe bağlı koşul eklendi; mevcut kodlar etkilenmez (ikisi de 0):
+
+- **Ücretsiz ay** (0–12): kodla kayıt olan, hiç ödeme yapmamış kiracıya denemenin üstüne ödemesiz etkin dönem verir.
+- **Fiyat kilidi** (0–60 ay): kodun kullanıldığı andaki paket fiyatlarını sabitler; abonelik kesilince düşer.
+
+İndirim yüzdesi %0 olabilir (kurucu kod indirim değil, ücretsiz dönem ve kilit verir); komisyon %0 ile ortak Vetinity'nin kendisidir. Koşullar kullanım anında kopyalanır, sonradan kodu değiştirmek var olan kullanımları etkilemez. "Kodun geçerli sayılması" ve tek tip geçersiz yanıt kuralı (madde 5) değişmedi; kullanım limiti dolunca kod geçersizdir.
