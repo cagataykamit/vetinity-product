@@ -58,3 +58,18 @@ Kurucu klinik teklifi (ADR-035 2026-11-30 eki) için indirim koduna iki isteğe 
 - **Fiyat kilidi** (0–60 ay): kodun kullanıldığı andaki paket fiyatlarını sabitler; abonelik kesilince düşer.
 
 İndirim yüzdesi %0 olabilir (kurucu kod indirim değil, ücretsiz dönem ve kilit verir); komisyon %0 ile ortak Vetinity'nin kendisidir. Koşullar kullanım anında kopyalanır, sonradan kodu değiştirmek var olan kullanımları etkilemez. "Kodun geçerli sayılması" ve tek tip geçersiz yanıt kuralı (madde 5) değişmedi; kullanım limiti dolunca kod geçersizdir.
+
+## Ek (2026-12-01): İndirim süresi koda özel; yıllık ödemede pencere kuralı
+
+Kurucu klinik teklifi değişti (ADR-035 2026-12-01 eki: fiyat kilidi yerine 24 ay %20 indirim). Bunun için madde 3–4'teki sabit "ilk 12 ay" koda özel oldu:
+
+- **İndirim süresi (ay)** kod koşuludur: 1–36, varsayılan **12**. Mevcut kodların değeri 12'dir; davranışları değişmez. Kullanım anında koddan kopyalanır (yüzdeler gibi). Komisyon penceresi aynı süreyi izler.
+- **Pencere başlangıcı:** ilk tahsilatın karşılık geldiği **ücretli dönemin başlangıcı**. Normalde ödeme anıdır; kurucu klinik ücretsiz dönemde öderse ödenen dönem ücretsiz dönemin bitişinde başladığı için pencere de o gün başlar.
+- **Aylık:** dönem başlangıcı pencere içindeyse indirim tamdır (değişmedi).
+- **Yıllık (yeni kural):** yıllık ödemenin indirimi, ödenen yılın **pencere içinde kalan süresi oranında**dır. Gerekçe: madde 3'teki "yıllıkta tek tahsilat" kuralının amacı, bir yıllık ödemenin 12 ayı kapsadığı için indirimli sürenin 12 ayı aşmamasıydı ("yıllık satışta da 1 kerelik"). Oran kuralı bunu genelleştirir:
+  - 12 aylık kodda ilk yıllık ödeme tam indirimli, ikinci yıllık ödeme pencere dışında kalır → indirimsiz. Eski davranış korunur.
+  - 24 aylık kodda iki yıllık ödemenin ikisi de tam indirimli.
+  - Pencere sonunu aşan yıllık ödemede (ör. birkaç aylık ödemeden sonra yıllığa geçiş) indirim yalnız pencere içinde kalan kısma uygulanır; toplam indirimli süre koda yazılan süreyi aşmaz. Eski kurala göre bu durumda yıllık ödeme hiç indirim almıyordu; bu küçük değişiklik bilerek yapıldı (müşteri vaat edilen süreyi tam alır, fazlasını almaz).
+  - Paket yükseltme farkında da aynı oran uygulanır (yükseltilen kalan dönemin pencere içindeki kısmı).
+- **Komisyon:** tahsilatın dönemi pencereyle örtüşüyorsa net tutar üzerinden işlenir (eskisi gibi tek kural); kurucu kodunda komisyon %0.
+- **Uygulama:** dal `feature/kurucu-indirim-24-ay`. BE `2bdd22aa` (kod, migration `AddDiscountCodeDurationMonths`, testler), `02d134cc` (sözleşme §10); FE `c8a89c15` (abonelik), `7f4f60f7` (kod formu). Kural tek yerde: `DiscountRedemption.DiscountShare`.
