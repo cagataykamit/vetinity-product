@@ -2768,9 +2768,9 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Tanıdık iletişim kanalı |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Planlandı |
+| **Durum** | Geliştirildi (dalda, 2026-12-01; yayında değil) |
 | **Bağımlılıklar** | — |
-| **Notlar** | Paket (2026-11-06, ADR-035): Profesyonel ve Kurumsal; sağlayıcı anlaşması gerekir. **E-Vet SMART (2026-09-27):** Takvim > Hatırlatma — WhatsApp Web handoff, prefilled reminder metni; Business API / server-side send **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#whatsapp-web-handoff-hatırlatma). **E-Vet SMART (2026-10-01):** Müşteri Kartı → Whatsapp — person-message handoff (in-app inbox **gözlemlenmedi**); API/server-side **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#müşteri-modül) |
+| **Notlar** | **2026-12-01 ([ADR-057](../decisions/ADR-057-whatsapp-cloud-api-klinik-hesabi.md)):** otomatik randevu ve aşı hatırlatması kliniğin kendi Meta Cloud API hesabıyla (aracı yok); dal `feature/whatsapp-cloud-api`, kurulum [operations/whatsapp-klinik-kurulumu.md](../operations/whatsapp-klinik-kurulumu.md). Embedded Signup sonra. Paket (2026-11-06, ADR-035): Profesyonel ve Kurumsal; sağlayıcı anlaşması gerekir. **E-Vet SMART (2026-09-27):** Takvim > Hatırlatma — WhatsApp Web handoff, prefilled reminder metni; Business API / server-side send **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#whatsapp-web-handoff-hatırlatma). **E-Vet SMART (2026-10-01):** Müşteri Kartı → Whatsapp — person-message handoff (in-app inbox **gözlemlenmedi**); API/server-side **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#müşteri-modül) |
 
 ### INT-005 — e-Fatura / e-SMM
 
