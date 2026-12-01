@@ -318,6 +318,84 @@ Prova **canlı veritabanına değil**, geçici bir veritabanına (`VetinityProva
 
 Prova sonucu alınmamış bir yedeğe "çalışıyor" denmez.
 
+### 9.6 Klinik hesabını kalıcı silme ve yedekten geri dönüş (ADR-058)
+
+Kalıcı silme panelden yapılmaz. Panelde (**Yönetim › Klinik hesapları**) yapılan adımlar:
+1. Hesap kapatılır.
+2. Kapanıştan en az 30 gün sonra ve son 30 günde kullanım yoksa silme talebi açılır.
+3. Talebi ikinci bir platform yöneticisi onaylar. Tek yönetici varsa talep eden kişi, talepten 7 gün sonra kendisi onaylar.
+
+Onaylı talepte panel, sunucuda çalıştırılacak komutu gösterir. Onay 30 gün geçerlidir.
+
+**Bir kez kurulacaklar** **[YAPILACAK — ilk kullanımda sunucuda doğrulanacak]**
+- `/var/lib/vetinity/silme-yedek` klasörü: sahibi `vetinity:vetinity`, izni `700`. Veri paketi, dosya arşivi ve `yedek.json` buraya yazılır.
+- `/var/opt/mssql/silme-yedek` klasörü: sahibi `mssql:mssql`, izni `700`. DB yedekleri buraya yazılır.
+- Bakım ortam dosyası `/etc/vetinity/production/bakim.env` (yalnız `root`, `600`). İçeriği `api.env` ile aynıdır; yalnız bağlantı dizeleri `RESTORE VERIFYONLY` için `CREATE DATABASE` yetkisi olan bakım girişini (`sa`) kullanır. Ek olarak şu iki satır bulunur:
+  - `TenantPurge__BackupDirectory=/var/lib/vetinity/silme-yedek`
+  - `TenantPurge__SqlBackupDirectory=/var/opt/mssql/silme-yedek`
+  
+  Parola komut satırına ve sohbete yazılmaz.
+
+**Silme**
+1. Kullanıcı onayı alınır: hangi hesap, talep numarası, sunucu komutu.
+2. API ve site durdurulur: `systemctl stop vetinity-api vetinity-site`.
+3. Önce sayım yapılır:
+   `sudo bash -c 'set -a; . /etc/vetinity/production/bakim.env; set +a; cd /var/www/vetinity/production/dbmigrator; /opt/dotnet10/dotnet Backend.Veteriner.DbMigrator.dll purge-tenant --tenant <kiracı> --dry-run'`
+   Tablo başına satır sayısı, silinecek ve korunacak kullanıcı sayısı ile dosya özeti kullanıcıya gösterilir.
+4. Aynı ortamla paneldeki komut çalıştırılır:
+   `... Backend.Veteriner.DbMigrator.dll purge-tenant --request <talep> --confirm "<hesap adı>" --by <e-posta>`
+
+   Komut sırasıyla şunları yapar:
+   1. Koşulları yeniden denetler.
+   2. Yedeği alır ve doğrular:
+      - `veri.zip`
+      - `komut.bak` ve `sorgu.bak` (`COPY_ONLY, CHECKSUM` ile alınır, `RESTORE VERIFYONLY` ile doğrulanır)
+      - `dosyalar.zip`
+      - `yedek.json`
+   3. Siler.
+   4. Talebi "Silindi" yapar ve denetim kaydını yazar.
+
+   Yedek alınamazsa çıkış kodu 1 olur, **hiçbir şey silinmez** ve yarım yedek klasörü temizlenir.
+5. Çıktıdaki yedek klasörü olay kaydına yazılır.
+6. API ve site başlatılır: `systemctl start vetinity-api vetinity-site`. Ardından kontroller yapılır:
+   - `/health/ready` sağlıklı.
+   - Silinen hesap panelde "Silinen hesaplar" altında görünüyor.
+7. Silme yarıda kaldıysa (ör. dosya ya da sorgu DB adımı), aynı komut yeniden çalıştırılır. Kiracı satırı artık yoksa yedek yeniden alınmaz; kalan satırlar ve dosyalar silinir.
+
+**Saklama:** silme yedekleri **30 gün** saklanır (Drive kopyasıyla aynı süre). Ayda bir şu iki klasördeki 30 günden eski alt klasörler ve `.bak` dosyaları silinir:
+- `/var/lib/vetinity/silme-yedek/*/`
+- `/var/opt/mssql/silme-yedek/`
+
+Silinenler olay kaydına yazılır. Bu süre içinde klinik verisini isterse `veri.zip` (tablo başına CSV) iletilir.
+
+**Kapalı hesabın veri talebi (silmeden önce):**
+`... Backend.Veteriner.DbMigrator.dll export-tenant --tenant <kiracı> --out /var/lib/vetinity/silme-yedek/disa-aktarim`
+Bu komut paneldeki tam veri paketiyle aynı ZIP'i üretir. Paket iletildikten sonra silinir.
+
+**Geri dönüş yolları**
+
+- **Yol A — silmeden hemen sonra, API başlatılmadan.** Silme API durdurulmuşken yapıldığı için `komut.bak` ve `sorgu.bak` silmenin hemen öncesindeki tam durumu taşır. Yanlışlık API başlatılmadan fark edilirse:
+  1. `sa` ile `RESTORE DATABASE [VetinityCommandDb] FROM DISK = N'<komut.bak>' WITH REPLACE, CHECKSUM` çalıştırılır. Sorgu DB için `sorgu.bak` ile aynısı yapılır.
+  2. `dosyalar.zip` şu klasöre açılır: `/var/lib/vetinity/files/<kiracı-kimliği-tiresiz>/` (sahibi `vetinity:vetinity`).
+  3. API başlatılır.
+  
+  Hesap kapalı olarak geri gelir; gerekirse panelden yeniden açılır. Bu yolda veri kaybı yoktur.
+- **Yol B — sonradan (başka hesaplar yazmaya devam ettikten sonra).** Canlı DB yedekle **değiştirilmez**; bu, diğer klinik hesaplarının o andan sonraki verisini siler.
+  1. `komut.bak` ayrı bir ada açılır: `RESTORE DATABASE [VetinityGeriYukle_<tarih>] FROM DISK = N'<komut.bak>' WITH MOVE …`. Bu işlem kılavuzdaki 9.5 provası gibi yapılır.
+  2. Tablo listesi çıkarılır: `purge-tenant --tenant <kiracı> --dry-run` bu geçici DB'ye karşı çalıştırılır (bağlantı dizesi geçici DB'yi gösterir).
+  3. Satırlar listenin **tersine** (önce ebeveyn) canlıya kopyalanır. Her tablo için:
+     - Açık kolon listesiyle `INSERT INTO [VetinityCommandDb].[dbo].[<tablo>] (…) SELECT … FROM [VetinityGeriYukle_<tarih>].[dbo].[<tablo>] WHERE <kiracıya ait>` çalıştırılır.
+     - Kimlik kolonu varsa `IDENTITY_INSERT` kullanılır.
+     - `rowversion` kolonları hariç tutulur.
+     
+     Hepsi tek işlemde yapılır.
+  4. `dosyalar.zip` açılır.
+  5. Sorgu modelleri DbMigrator ile yeniden doldurulur: `backfill-client-projections`, `backfill-pet-projections`, `rebuild-appointment-projections`, `backfill-payment-read-models`, `backfill-payment-finance-projections`.
+  6. Geçici DB silinir.
+  
+  Bu yol elle ve dikkatle yapılır; önce yerel kopyada prova edilir. Tek komutla kiracı geri yükleme (`restore-tenant`) önerilen sonraki iştir (ADR-058 K8).
+- **Yol C — yalnız veri iadesi.** Kliniğe `veri.zip` iletilir. Hesap geri gelmez.
+
 ## 10. Pilot gölge kullanım kuralları (ADR-014 K4)
 
 İlk **2 hafta gölge kullanım**: gerçek iş **eski yöntemle** (kâğıt/Excel) sürer, aynı iş Vetinity'ye **paralel** girilir.
@@ -377,5 +455,6 @@ Prova sonucu alınmamış bir yedeğe "çalışıyor" denmez.
 - UptimeRobot'un tam izleme adresleri ve uyarı alıcısı kullanıcının hesabında; belgeye kullanıcının aktardığı biçimde yazıldı.
 - Bölüm 5.3'teki API, portal ve site yayın adımları 2026-11-10 ilk kurulumundaki yöntemdir; `api-eski` ile geri alma henüz denenmedi. `web` yayını ve `web-eski` 2026-11-11'de iki kez kullanıldı.
 - Drive yedeğinin başka bir makinede indirilip açılması (sunucu kaybı senaryosu) denenmedi.
+- Bölüm 9.6 (kalıcı silme ve geri dönüş) sunucuda henüz çalıştırılmadı: klasör sahiplikleri, `bakim.env` ve `RESTORE VERIFYONLY` yetkisi ilk kullanımda doğrulanacak. Komut yerelde uçtan uca denendi: LocalDB (entegrasyon testi) ve SQL Server 2022 ayrı yerel DB'de yedek alma, `RESTORE VERIFYONLY`, silme, silme izi ve denetim kaydı; alınan `komut.bak` ayrı bir ada geri açılıp silinen hesabın içinde olduğu görüldü. Linux sunucuda, Yol A'da (canlı DB'yi yedekle değiştirme) ve Yol B'de (tek hesabı ayrı DB'den kopyalama) denenmedi.
 - Kişisel veri ihlaline ilişkin yasal süreler ve sorumluluk dağılımı doğrulanmadı (hukuki konu).
 - Önem derecesi süreleri, mesai saatleri ve nöbet düzeni öneridir; hiçbiri kararlaştırılmadı.
