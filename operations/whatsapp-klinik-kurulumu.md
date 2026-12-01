@@ -1,6 +1,6 @@
 # WhatsApp otomatik hatırlatma — klinik kurulumu (ekran paylaşarak)
 
-Sürüm 1 · 2026-12-01 · Karar: [ADR-057](../decisions/ADR-057-whatsapp-cloud-api-klinik-hesabi.md) · Sözleşme: backend `docs/WHATSAPP_API_CONTRACT.md`.
+Sürüm 2 · 2026-12-01 (müşteri başına izin, "İPTAL" yanıtı) · Karar: [ADR-057](../decisions/ADR-057-whatsapp-cloud-api-klinik-hesabi.md) · Sözleşme: backend `docs/WHATSAPP_API_CONTRACT.md`.
 
 Koordinatör ya da kullanıcı, klinik yöneticisiyle ekran paylaşarak yapar. Süre: yaklaşık 45 dakika, şablon onayı için birkaç dakika ile bir gün
 ek bekleme. Klinik ödemeyi Meta'ya kendi kartıyla yapar; Vetinity'ye ek ücret yok. Belirteç, gizli anahtar ve parola sohbete, e-postaya ya da
@@ -13,8 +13,10 @@ nota yazılmaz; klinik yöneticisi kendisi kopyalayıp panele yapıştırır.
   hat) seçilir. Numara daha önce WhatsApp'ta kullanıldıysa önce oradaki hesap silinmelidir.
 - **Görünen ad:** kliniğin adı (Meta onaylar; tabela adıyla uyumlu olmalı).
 - **Kart:** Meta'ya ileti ücretini ödeyecek kart (dolar cinsinden; Türkiye'de utility iletisi yaklaşık $0,0009).
-- **Hasta sahibi onayı:** klinik, kayıtta hasta sahibine WhatsApp'tan hatırlatma gideceğini söyleyip onay almayı kabul eder; istemeyen müşterinin
-  kartında "Hatırlatma istemiyor" işaretlenir. Panelde gönderimi açarken bu beyan onaylanır.
+- **Hasta sahibi izni:** hatırlatma yalnız **WhatsApp izni işaretli** müşteriye gider. Klinik kayıtta hasta sahibine sorar ve formdaki
+  "WhatsApp'tan hatırlatma izni var" kutusunu işaretler. Mevcut müşteriler izinsiz başlar: izin alınanlar Müşteriler › **WhatsApp izni**
+  ekranında seçilip "Bu müşterilerden WhatsApp ile hatırlatma izni aldığımızı beyan ederiz." onaylanarak toplu işaretlenir (kim, ne zaman, kaç
+  müşteri kayda geçer). Hasta sahibi portaldan açıp kapatabilir; iletiye "İPTAL" ya da "DUR" yazarsa izni kendiliğinden kapanır.
 - **Klinik telefonu:** iletide kliniğin telefonu yazar; Ayarlar › Klinikler'de telefon tanımlı olmalıdır.
 
 ## 1. Meta işletme hesabı
@@ -69,12 +71,16 @@ panelde "Meta ödeme sorunu" uyarısı çıkar.
 1. Panel › Deneme iletisi: klinik yöneticisinin kendi numarası, "Meta'nın örnek iletisi". İleti telefona gelmeli; geçmişte "Teslim edildi" /
    "Okundu" görünmeli.
 2. Şablonlar onaylanınca "Randevu hatırlatması (örnek değerlerle)" da denenir.
-3. **WhatsApp'tan otomatik hatırlatma gönder** açılır, beyan onaylanır, **Kaydet**.
+3. **WhatsApp'tan otomatik hatırlatma gönder** açılır, **Kaydet**. Kartta "N müşteride WhatsApp izni var" yazar; sıfırsa **İzinleri işaretle**
+   bağlantısıyla toplu işaretleme ekranına geçilir (önce tercihi WhatsApp olanlar listelenir).
 4. Ayarlar › Hatırlatmalar: randevu ve aşı hatırlatması açık mı, kaç saat / gün önce? E-posta da gitsin mi (kanal ayrı anahtardır)?
 
 ## 9. Sonrası
 
-- Gönderim geçmişi panelde (Ayarlar › WhatsApp). "Gönderilemedi" satırlarında Türkçe neden yazar (alıcı WhatsApp kullanmıyor, şablon onaysız…).
+- Gönderim geçmişi panelde (Ayarlar › WhatsApp). "Gönderilemedi" satırlarında Türkçe neden yazar (alıcı WhatsApp kullanmıyor, şablon onaysız…);
+  izni sonradan kapanan müşterinin bekleyen iletisi "atlandı" olur.
+- Hasta sahibinin yanıtları kliniğin Meta hesabına düşer; panelde yalnız sayısı görünür (gelen kutusu yok). Yanıtlar WhatsApp Manager'dan ya
+  da kliniğin işletme uygulamasından okunur.
 - Kart "Otomatik gönderim durdu" derse nedeni okunur (ödeme, hesap kilidi, belirteç). Sorun giderilince **Bağlantıyı sına**; belirteç yenilenmişse
   **Belirteci değiştir**.
 - Numara kalitesi "Düşük"e inerse (engelleme, şikâyet) Meta gönderimi sınırlar; şablon metni ve hatırlatma sıklığı gözden geçirilir.
