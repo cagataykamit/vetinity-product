@@ -196,7 +196,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Metindeki taahhüdün kodla karşılanması; KVKK imha yükümlülüğü |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Planlandı |
+| **Durum** | Dalda hazır, main'e alınmadı (2026-12-01, `feature/kiraci-silme-onlemleri`, [ADR-058](../decisions/ADR-058-kiraci-kapatma-ve-kalici-silme-onlemleri.md)): platform yöneticisi hesabı kapatır / yeniden açar; kalıcı silme kapanıştan 30 gün sonra, çift onayla ve zorunlu yedekle sunucuda yürür; kapalı hesabın veri paketi `export-tenant` ile. Kalan: kliniğin kendi kapatma talebi kaydı, 90 gün sayacı ve otomatik saklama süresi işi, yazılı teyit metni |
 | **Bağımlılıklar** | TRIAL-009 |
 | **Notlar** | Kaynak: 2026-11-23 hukuki metin denetimi. Dışa aktarma bugün salt okunur hesapta da çalışır; `Tenant.Deactivate` girişi kapattığı için kapatılan kiracı dışa aktaramaz. Portal gizlilik metnindeki "giriş ve erişim kayıtları 2 yıl sonra silinir" için de temizleme işi yok |
 
