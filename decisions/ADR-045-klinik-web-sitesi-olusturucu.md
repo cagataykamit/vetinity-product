@@ -23,7 +23,9 @@ Kaynak: kullanıcının 2026-11-07 tarihli modül metni, üç öncelikli özelli
 
 ### K1 — Kapsam (kullanıcı)
 
-Tek sayfa değil, çok sayfalı site. Sihirbaz 7 adım: klinik bilgileri, marka kimliği, tasarım seçimi, sayfalar, içerik, SEO ve teknik, son kontrol ve yayın. Sayfalar açılıp kapanır. Varsayılan: Ana Sayfa, Hakkımızda, Hekimlerimiz, Hizmetlerimiz, Hizmet Detayları, Sağlık Rehberi, Galeri, İletişim. İsteğe bağlı: Acil, SSS, Randevu, Ekibimiz, Şubelerimiz.
+Tek sayfa değil, çok sayfalı site. Sihirbaz 7 adım: klinik bilgileri, tasarım seçimi, marka kimliği, sayfalar, içerik, SEO ve teknik, son kontrol ve yayın. Sayfalar açılıp kapanır. Varsayılan: Ana Sayfa, Hakkımızda, Hekimlerimiz, Hizmetlerimiz, Hizmet Detayları, Sağlık Rehberi, Galeri, İletişim. İsteğe bağlı: Acil, SSS, Randevu, Ekibimiz, Şubelerimiz.
+
+2026-12-02 kullanıcı: önce tasarım, sonra marka. İlk sıra (marka, sonra tasarım) konsept seçilince marka ayarlarını siliyordu. Tasarım adımı konsepti seçer ("Bana uygun tasarım öner" burada); Marka adımı seçilen tasarımın renk, yazı ve biçimi üzerinde ince ayar yapar, hiçbir şeyi baştan kurmaz. Marka ayarı varken başka konsept ya da öneri uygulanacaksa önce sorulur ("Renk ve yazı ayarlarınız bu tasarımınkilerle değişecek."); ayar yoksa sormadan uygulanır. Metin ve fotoğraflar her durumda korunur.
 
 TIER-002'deki "ekip fotoğrafı yok" sınırı kalkar. Fiyat, kampanya ve hasta verisi yine yoktur.
 
@@ -43,7 +45,7 @@ Konseptler: Modern, Premium, Friendly, Nature. Kadran oluşturucuda yoktur. Kons
 
 ### K5 — Otomatik tasarım önerisi kural tabanlı (öneri)
 
-Klinik kimliğine göre öneri istendi (kullanıcı). Öneri açık kurallarla çalışır: renk, hekim ve hizmet sayısı, kliniğin karakter seçimi, logodan çıkarılan renk. Nedenini tek cümleyle söyler, değiştirilebilir, kontrastı bozmaz. AI yoktur; AI kredi ve maliyet konusu ayrıdır (ADR-044).
+Klinik kimliğine göre öneri istendi (kullanıcı). Öneri açık kurallarla çalışır: renk, hekim ve hizmet sayısı, kliniğin karakter seçimi, logodan çıkarılan renk. Nedenini tek cümleyle söyler, değiştirilebilir, kontrastı bozmaz. Öneri Tasarım adımındadır (K1, 2026-12-02). AI yoktur; AI kredi ve maliyet konusu ayrıdır (ADR-044).
 
 ### K6 — Yorum yok, kendi alan adı sonra (kullanıcı)
 
