@@ -33,6 +33,7 @@ Hasta sahibi iki sınıf kullanıcı üretir: (a) hesap açan (portal/uygulama);
 | Belge/onam görüntüleme ve imza | ✘ | v2+ | PORTAL-005; hukuki geçerlilik araştırması |
 | Reçete ve tedavi özeti | ✘ | ✔ v1 | AK-8 kararı (b); sade dil, klinik bazlı açma anahtarı, hukuki görüş (AK-5) sonrası |
 | Muayene notu, lab, görüntü | ✘ | ✘ | AK-8 kararıyla kapsam dışı; yeniden açılırsa ayrı karar |
+| Lab sonucu ve görüntüleme kaydı | ✘ | ✔ (2026-12-03) | **AK-8 eki (2026-12-03):** hekim sonuç başına "Sahibiyle paylaş" der; muayene notu gizli kalır. PORTAL-012 |
 
 ### K3 — Kimlik doğrulama ve müşteri hesabıyla bağ
 
@@ -121,11 +122,26 @@ Her aşama kendi backlog kaydı ve kabul ölçütleriyle gelir; v0 başarı öl�
 | AK-5 | Hukuki çerçeve | Portal hesabında Vetinity rolü (sorumlu/işleyen), İYS/ETK, silme–saklama süresi, vekâlet | Hukuk danışmanı görüşü; ADR-024 kapsamına eklenir |
 | AK-6 | SMS sağlayıcısı ve maliyet modeli | (a) klinik kendi hesabı; (b) Vetinity havuzu, pakete dahil/ek ücret; push ayrı | **KARAR (kullanıcı, 2026-10-16): v0'da SMS yok, yalnız e-posta. KARAR (kullanıcı, 2026-10-21): SMS yerine WhatsApp eklensin, şimdilik para verilmeyecek.** Kapandı. Ajan yorumu (düzeltilebilir): ücretsiz seçenek = personelin gönderdiği WhatsApp bağlantısı (K7); resmî Business API ücretli olduğu için sonraya. SMS eklenirse maliyet kararı yeniden açılır. Sonuç: kod e-postayla gelir, telefon doğrulaması sonraya kalır |
 | AK-7 | Mesajlaşma politikası | Acil durum uyarısı, yanıt süresi beklentisi, saklama | **KARAR (kullanıcı, 2026-10-21, öneri kabul): v2'ye ertelenir; politika o zaman yazılır.** Kapandı |
-| AK-8 | Sağlık verisi görünürlüğü | (a) yalnız aşı/randevu/bakiye; (b) + reçete/tedavi özeti; (c) + lab/görüntü/not | **KARAR (kullanıcı, 2026-10-16): (b) aşı/randevu/bakiye + reçete ve tedavi özeti; lab, görüntü, muayene notu görünmez.** Kapandı. Sıralama notu (ajan, onay bekler): v0'da aşı/randevu/bakiye, reçete ve tedavi özeti v1'de |
+| AK-8 | Sağlık verisi görünürlüğü | (a) yalnız aşı/randevu/bakiye; (b) + reçete/tedavi özeti; (c) + lab/görüntü/not | **KARAR (kullanıcı, 2026-10-16): (b) aşı/randevu/bakiye + reçete ve tedavi özeti; lab, görüntü, muayene notu görünmez.** Kapandı. Sıralama notu (ajan, onay bekler): v0'da aşı/randevu/bakiye, reçete ve tedavi özeti v1'de. **Ek (kullanıcı, 2026-12-03; aşağıda "AK-8 eki"):** lab sonucu ve görüntüleme kaydı hekim paylaşınca portalda görünür; muayene notu gizli kalır |
 | AK-9 | Ödeme | Bakiye gösterimi mi, online ödeme mi, hangi sağlayıcı | **KARAR (kullanıcı, 2026-10-16): yalnız bakiye gösterimi.** Kapandı; online ödeme ayrı ADR ile |
 | AK-10 | Marka | Klinik markalı mı (kendi adı/logosu), Vetinity markalı mı | **KARAR (kullanıcı, 2026-10-16, öneri kabul): klinik adı + logo, alt bilgide Vetinity.** Kapandı |
 | AK-11 | v0 zamanlaması | Pilot ve go-live'dan sonra mı, paralel mi? | **KARAR (kullanıcı, 2026-10-16, öneri kabul): şimdi, ürün işleriyle paralel.** Backend önce (portal API), sonra Angular PWA; altyapı/VPS işleri hariç (kullanıcı söyleyecek). Kapandı |
 | AK-12 | Başlık/ad | Portal ve uygulama adı, alan adı | **KARAR (kullanıcı, 2026-10-16, öneri kabul): geçici "Vetinity"; ad mağaza öncesi netleşir. Alan adı `vetinity.com`, portal adresi `portal.vetinity.com` (staging `portal-staging.vetinity.com`): bkz. [ADR-033](ADR-033-alan-adi-ve-adres-duzeni.md).** Kapandı |
+
+### AK-8 eki — Lab sonucu ve görüntüleme kaydı portalda (2026-12-03)
+
+**Karar (kullanıcı, 2026-12-03):** "portala görüntüleme ve lab sonuçlarını da ekleyelim, röntgen sonucu vs klinikler için önemliymiş." 2026-10-16 tarihli AK-8 kararı (lab, görüntü, muayene notu görünmez) bu ek ile **lab sonucu ve görüntüleme kaydı için** değişir; eski karar yukarıda olduğu gibi kalır. **Muayene notu gizli kalır.** Uygulama ayrıntıları koordinatör kararıdır (rakip pratiğinden türetildi; kullanıcıya ayrıca sorulmadı):
+
+- **Kendiliğinden yayın yok:** hekim her sonuç için panelde "Sahibiyle paylaş" der; varsayılan kapalıdır. Paylaşım geri alınabilir ("Paylaşımı kaldır"); kaldırılınca sonuç portaldan düşer.
+- **Yalnız kesinleşmiş sonuç:** lab kaydı "Sonuçlandı" olmalı (istenmiş ama sonucu gelmemiş kayıt paylaşılamaz); görüntüleme kaydı iptal edilmemiş olmalı. Paylaşılan kayıt sonradan iptal edilirse portaldan düşer.
+- **Hekim notu (sahibi görür):** paylaşırken isteğe bağlı kısa not yazılır; portalda görünen tek hekim metni budur. Lab kaydındaki hekim yorumu ve iç not, görüntüleme kaydındaki açıklama ve klinik not portala **çıkmaz** (veri azaltma, K4).
+- **Portalda gösterilen:** hayvan sayfasında "Sonuçlar": tarih, tür (laboratuvar, röntgen, ultrason…), test adı ya da görüntüleme türü; lab değerleri (birim, referans aralığı, düşük/yüksek işareti — işaret yalnız aritmetik karşılaştırmadır, tanı değildir), sonuç metni, hekim notu, ekli dosyaları (PDF/görsel) görüntüleme ve indirme.
+- **Erişim:** yalnız o hayvanın bağlı sahibine (bağ + kiracı + klinik portalı + paket kapısı, K6). Başka sahibin ya da kliniğin, paylaşılmamış veya kapalı bağın sonucu "bulunamadı" döner. Her okuma ve dosya açma denetim kaydına yazılır (içerik değil).
+- **Bildirim:** paylaşılınca hasta sahibine işlemsel e-posta: "{hayvan} için yeni sonuç paylaşıldı" (sonuç içeriği e-postada yok, portala bağlantı). Portal bağı yoksa bildirim gitmez; paylaşım yine kaydedilir, sahip sonradan bağlanırsa görür.
+- **Paket:** portal hangi paketteyse o (2026-11-16'dan beri tüm paketler); yeni paket kararı yok.
+- **Veri azaltma (K4) korunur:** varsayılan kapalı, hekim kararıyla tek tek açılır.
+
+Backlog: [PORTAL-012](../backlog/feature-backlog.md#portal-012--portalda-lab-sonucu-ve-görüntüleme-kaydı). Sözleşme: backend `docs/PORTAL_API_CONTRACT.md` §15.
 
 ## Sonuçlar
 

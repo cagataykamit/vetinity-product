@@ -1516,6 +1516,22 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Bağımlılıklar** | PORTAL-006, PORTAL-009 |
 | **Notlar** | [ADR-041](../decisions/ADR-041-portal-hesap-silme.md) (seçenek C kabul: anonimleştirme + bağ kapatma; bekleme süresi yok). Uçlar: backend `docs/PORTAL_API_CONTRACT.md` §5.10. Hukuki bağımlılıklar çalışma varsayımıyla (ÇV-1…7), HUKUKI-ONAY-LISTESI C6. Klinikteki verilerin silinmesi kapsam dışı → [PORTAL-007](#portal-007--portal-kvkk-sürümlü-kabul-bildirim-tercihi-veri-talebi). Backend önce; migration kullanıcı onayıyla |
 
+### PORTAL-012 — Portalda lab sonucu ve görüntüleme kaydı
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | PORTAL-012 |
+| **Başlık** | Portalda lab sonucu ve görüntüleme kaydı (hekim paylaşınca) |
+| **Kategori** | Portal |
+| **Problem** | Hasta sahibi tahlil ve röntgen sonucunu görmek için kliniği arıyor ya da sonuç kâğıdı/fotoğrafı WhatsApp'tan isteniyor; röntgen ve tahlil sonucunu sahibe iletmek klinikler için önemli bir iş |
+| **Önerilen çözüm** | Lab ve görüntüleme kaydında hekim "Sahibiyle paylaş" der (varsayılan kapalı, geri alınabilir, isteğe bağlı "hekim notu (sahibi görür)"); yalnız sonuçlanmış lab ve iptal edilmemiş görüntüleme paylaşılır. Portalda hayvan sayfasında "Sonuçlar": tarih, tür, test/görüntüleme adı, değerler (referans aralığı, düşük/yüksek işareti), hekim notu, dosyaları görüntüleme/indirme. Paylaşılınca sahibe e-posta (içeriksiz, portala bağlantı). Muayene notu gizli kalır |
+| **Kullanıcı değeri** | Sahip sonucu ve dosyayı kendisi görür; resepsiyon/hekim telefon ve WhatsApp yükü azalır |
+| **Öncelik** | P1 (kullanıcı kararı 2026-12-03) |
+| **Tahmini zorluk** | Orta (tahmin) |
+| **Durum** | Geliştiriliyor (2026-12-03; backend + panel + portal ayrı dallarda; yayında değil) |
+| **Bağımlılıklar** | PORTAL-006, PORTAL-010 |
+| **Notlar** | [ADR-031](../decisions/ADR-031-hasta-sahibi-portali-ve-mobil-uygulama.md) AK-8 eki (2026-12-03). Sözleşme: backend `docs/PORTAL_API_CONTRACT.md` §15 |
+
 ---
 
 ## MSG — Klinik iletişim / inbox
