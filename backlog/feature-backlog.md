@@ -1532,6 +1532,22 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Bağımlılıklar** | PORTAL-006, PORTAL-010 |
 | **Notlar** | [ADR-031](../decisions/ADR-031-hasta-sahibi-portali-ve-mobil-uygulama.md) AK-8 eki (2026-12-03). Sözleşme: backend `docs/PORTAL_API_CONTRACT.md` §15 |
 
+### PORTAL-013 — Yatıştaki hastayı portaldan canlı izleme (kamera bağlantısı)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | PORTAL-013 |
+| **Başlık** | Yatıştaki hastayı portaldan canlı izleme (kliniğin kamera bağlantısı) |
+| **Kategori** | Portal |
+| **Problem** | Hayvanı yatışta olan sahip durumunu öğrenmek için kliniği arıyor; kamerası olan klinikler izleme bağlantısını WhatsApp'tan elle paylaşıyor, bağlantı taburcudan sonra da açık kalıyor |
+| **Önerilen çözüm** | Klinik, yatış kaydına kafesin kamera izleme bağlantısını (kliniğin kendi bulut kamera uygulamasından) yapıştırır. Portalda hayvanın yatış kartında "Canlı izle" düğmesi görünür; yalnız giriş yapmış ve o hayvana bağlı sahibe, yalnız yatış sürerken. Taburcu olunca düğme kalkar. İsteğe bağlı izleme saatleri. **Vetinity görüntü almaz, taşımaz, saklamaz: yalnız kliniğin verdiği bağlantıyı gösterir** (kullanıcı kararı 2026-12-03; görüntüyü portalın içinde oynatma yolu kapsam dışı) |
+| **Kullanıcı değeri** | Sahip hayvanını kendisi görür, kliniğe telefon yükü azalır; satışta ayırt edici özellik |
+| **Öncelik** | P2 (öneri) |
+| **Tahmini zorluk** | Küçük–orta (tahmin): yatış kaydında bağlantı alanı + portal yatış kartında düğme |
+| **Durum** | Planlandı (2026-12-03, kullanıcı fikri) |
+| **Bağımlılıklar** | HOSP-001, PORTAL-006 |
+| **Notlar** | Gizlilik: kamera yalnız o kafesi görmeli (çalışanlar ve başka sahipler görünmesin); bu klinikte uygulanır, panelde bağlantı alanının yanında kısa uyarı. Bağlantı yalnız portalda, oturumlu sahibe gösterilir; e-posta/bildirime yazılmaz. Kamera bağlantısı yalnız https olmalı |
+
 ---
 
 ## MSG — Klinik iletişim / inbox
