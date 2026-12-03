@@ -1216,6 +1216,22 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Bağımlılıklar** | FIN-010 |
 | **Notlar** | Yönetim raporudur, resmî kâr-zarar değildir (M12). Sözleşme backend `docs/EXPENSES_API_CONTRACT.md` §5, `docs/PERFORMANCE_SUMMARY_API_CONTRACT.md` |
 
+### FIN-012 — Banka ve POS hesapları (muhasebe eşik analizi M3)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | FIN-012 |
+| **Başlık** | Banka ve POS hesapları |
+| **Kategori** | Finans |
+| **Problem** | Kart ve havale tahsilatı hiçbir hesaba yazılmıyordu (`Payment.CashRegisterId` yalnız nakitte); bankadaki ve POS'taki para izlenemiyordu |
+| **Önerilen çözüm** | Kasa listesine "Banka hesabı" ve "POS hesabı" türleri. Nakit kasaya, kart POS'a, havale bankaya yazılır (tahsilat, satış, vizit ödemesi, kredi iadesi, gider). Klinikte türün tek varsayılan hesabı; formda hesap seçilebilir, seçilmezse varsayılan. Bankaya yatırma (POS'tan ya da kasadan) hesaplar arası aktarımdır. Sayım yalnız nakit kasada |
+| **Kullanıcı değeri** | Klinik banka ve POS bakiyesini kasa gibi izler; kart/havale gideri ilgili hesaptan düşer |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştirildi (2026-12-03), dal `feature/banka-pos-hesaplari` (BE ve panel), main'e birleşmedi, origin'e gönderilmedi. Migration `AddBankAndPosAccounts` (`Kind` varsayılan 1 = nakit, `IsDefault`, tür başına tek varsayılan için filtreli tekil dizin, iki CHECK) hiçbir veritabanına uygulanmadı. Banka/POS ve hesap seçimi Profesyonel+ (`CashManagement`); Temel'de kart/havale hesapsız kalır. Türün ilk hesabı kendiliğinden varsayılan; pasife alınan hesap varsayılanlıktan çıkar. Eski kart/havale kayıtları geriye dönük hesaba bağlanmadı. Panel sahte API ile ekran görüntüsünde görüldü; gerçek backend ile tarayıcıda denenmedi |
+| **Bağımlılıklar** | TIER-008 (kasa), FIN-010 (gider) |
+| **Notlar** | Sözleşme backend `docs/CASH_REGISTERS_API_CONTRACT.md` (M3 bölümleri), `docs/EXPENSES_API_CONTRACT.md`, `docs/CASH_COUNT_API_CONTRACT.md`. Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M3. Bilinen sınır: ödeme düzenlemede yöntem değişirse hesap bağı kalkar, varsayılan yeniden atanmaz (iptal + yeni ödeme). Tanıtım kliniğine banka/POS hesabı tohumlanmadı |
+
 ---
 
 ## CHECKOUT — Ziyaret kapanışı ve tahsilat
