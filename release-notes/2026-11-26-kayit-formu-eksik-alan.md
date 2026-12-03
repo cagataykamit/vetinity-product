@@ -1,5 +1,7 @@
 # 2026-11-26 — Deneme kaydı: eksik alanlar ve onay kutusu; robot kontrolü geçici kapalı
 
+> **Güncelleme (2026-11-29):** Robot kontrolü yeniden açık. Kullanıcı doğru gizli anahtarı girdi; API başlangıçta "Cloudflare Turnstile insan doğrulaması etkin" yazıyor, sahte doğrulama kaydı reddediyor. Aşağıdaki "geçici kapalı" maddesi yalnız 25–29 Kasım arasını anlatır.
+
 **Canlıda:** Panel ve tanıtım `b071ce53` (`main-6GSSXSVG.js`). API kodu, portal ve klinik sitesi değişmedi. Migration yok.
 
 ## Ne değişti
