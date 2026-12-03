@@ -1528,7 +1528,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Sahip sonucu ve dosyayı kendisi görür; resepsiyon/hekim telefon ve WhatsApp yükü azalır |
 | **Öncelik** | P1 (kullanıcı kararı 2026-12-03) |
 | **Tahmini zorluk** | Orta (tahmin) |
-| **Durum** | Geliştiriliyor (2026-12-03; backend + panel + portal ayrı dallarda; yayında değil) |
+| **Durum** | Geliştirildi, birleştirilmedi (2026-12-03): BE `feature/portal-sonuclar` (`977e5d76`, `5532c335`, `4b6bf435`, `8c40c302`; migration `AddOwnerResultShares`), FE `feature/portal-sonuclar` (`ea50576f` panel, `859b9e57` portal). Hedefli testler ve ekranlar (1280/375) yerel sentetik veriyle geçti; main'e alınmadı, yayında değil |
 | **Bağımlılıklar** | PORTAL-006, PORTAL-010 |
 | **Notlar** | [ADR-031](../decisions/ADR-031-hasta-sahibi-portali-ve-mobil-uygulama.md) AK-8 eki (2026-12-03). Sözleşme: backend `docs/PORTAL_API_CONTRACT.md` §15 |
 
