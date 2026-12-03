@@ -35,6 +35,8 @@ Klinik başına bir aktif site vardır; çoklu site yok. Taslak ile yayınlanmı
 
 Öneri: dönüş, eski sürümü taslağa kopyalar; yayınlamak yine kliniğin onayıyladır. Saklanan sürüm sayısına üst sınır uygulamada belirlenir.
 
+Güncelleme (2026-12-03, kullanıcı): site başına yalnız **son 3 sürüm** saklanır ve "Sürüm geçmişi"nde gösterilir; eskiler veritabanından silinir. Yayındaki sürüm her zaman en yenisidir, eski sürüme dönüş yayınlanınca yeni sürüm olur. Sürüm silmek görselleri silmez. Uygulama: backend `ClinicSite.MaxRetainedVersions`, birikmiş sürümler için DbMigrator `prune-site-versions`.
+
 ### K3 — Sihirbaz ve çizim motoru bağımsız (kullanıcı)
 
 Motor yalnız site yapılandırmasını alıp çizer, sihirbazdan hiçbir şey almaz. Bölüm alternatifleri bir kayıt defterinden gelir; yeni tasarım paketi sihirbaz kodunu değiştirmez. İçerik ve tasarım yapılandırması ayrıdır. Önizleme ve yayın aynı bileşenleri çizer.
