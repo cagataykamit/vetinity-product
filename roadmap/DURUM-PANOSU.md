@@ -337,9 +337,9 @@ Geliştiriliyor: 1 · Canlıda (kısmen): 1 · Canlıda: 102 · Ertelendi: 1
 
 </details>
 
-## P2 (64 madde)
+## P2 (65 madde)
 
-Planlandı: 9 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 · Ertelendi: 5
+Planlandı: 10 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 · Ertelendi: 5
 
 | Kimlik | Başlık | Durum | Not |
 |---|---|---|---|
@@ -412,6 +412,7 @@ Planlandı: 9 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 
 | [TIER-021](../backlog/feature-backlog.md#tier-021--rakip-programdan-veri-aktarımı-ve-kurulum-görüşmesi) | Rakip programdan veri aktarımı ve kurulum görüşmesi | Canlıda | Panel tarayıcıda görülmedi |
 | [TIER-022](../backlog/feature-backlog.md#tier-022--ilk-hafta-rehberleri) | İlk hafta rehberleri | Canlıda | Karşılama afişi tasarımı da canlıda (FE `9f49fb1c`, 03:11) |
 | [TIER-023](../backlog/feature-backlog.md#tier-023--paketler-sayfası-okunurluğu) | Paketler sayfası okunurluğu | Canlıda |  |
+| [PORTAL-013](../backlog/feature-backlog.md#portal-013--yatıştaki-hastayı-portaldan-canlı-izleme-kamera-bağlantısı) | Yatıştaki hastayı portaldan canlı izleme (kamera bağlantısı) | Planlandı | Vetinity görüntü almaz; yalnız kliniğin bağlantısı |
 
 </details>
 
