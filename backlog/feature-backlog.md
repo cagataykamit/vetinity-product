@@ -1184,6 +1184,38 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Durum** | Ertelendi (ADR-012) |
 | **Bağımlılıklar** | FIN-003 |
 
+### FIN-010 — Gider kaydı (muhasebe eşik analizi M1)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | FIN-010 |
+| **Başlık** | Gider kaydı |
+| **Kategori** | Finans |
+| **Problem** | Gider yalnız nakit kasa çıkışı olarak giriliyordu; kira, maaş, fatura gibi bankadan ya da kartla ödenen gider girilemiyordu |
+| **Önerilen çözüm** | Ayrı gider kaydı: gün, tür (kasa ile aynı gelir/gider türü listesi), tutar, ödeme yöntemi (nakit, kart, havale), açıklama, belge no, isteğe bağlı belge eki. Nakit gider aynı işlemde kasadan çıkış yazar. Düzeltme gerekçeli iptal, silme yok. Muhasebe › Giderler sekmesi |
+| **Kullanıcı değeri** | Klinik giderini tek yerde tutar; gelir-gider raporunun (FIN-011) kaynağı |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştirildi (2026-12-03), dal `feature/gider-kaydi` (BE ve panel), main'e birleşmedi, origin'e gönderilmedi. Migration `AddExpenses` yalnız yerel test DB'lerinde. Her pakette açık (koordinatör kararı); Ana kasa dışı kasa seçimi Profesyonel'de. Yeni izinler `Expenses.Read`/`Create`/`Void` (Admin, Owner, ClinicAdmin). Bağlı kasa çıkışı kasadan iptal edilmez, gider iptaliyle birlikte iptal edilir. Varsayılan türlere Kira, Maaş, Elektrik/su/doğalgaz, İnternet ve telefon, Malzeme ve ilaç alımı, Vergi ve SGK eklendi; tek kaynak `CashMovementCategory.DefaultNames`: kiracı açılışı (kayıt, platform yönetimi), DbMigrator `seed` adımı (türü olmayan kiracı) ve tanıtım tohumu; migration yalnız türü olan kiracılara yeni adları bir kez ekler. Tür ekleme/düzenleme gider kaydının parçası, her pakette (`CashRegisters.Manage` ya da `Expenses.Create`). Tanıtım kliniğine örnek giderler (kira, maaş, malzeme). Muhasebe › Giderler sekmesi menü dalı (`feature/muhasebe-menu-adi`) üstüne eklendi. Panel sahte API ile ekran görüntüsünde görüldü; gerçek backend ile tarayıcıda denenmedi |
+| **Bağımlılıklar** | TIER-008 (kasa ve gelir/gider türü) |
+| **Notlar** | Sözleşme backend `docs/EXPENSES_API_CONTRACT.md`. Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M1. Gider türü ekleme ve düzenleme her pakette (koordinatör kararı, 2026-12-03); kasa tanımı Profesyonel'de kalır. Sonraki işler: tedarikçi (M5), tekrarlayan gider (M11) |
+
+### FIN-011 — Gelir-gider raporu (muhasebe eşik analizi M2)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | FIN-011 |
+| **Başlık** | Gelir-gider raporu |
+| **Kategori** | Finans |
+| **Problem** | Tahsilat ve ciro raporlanıyordu, gider raporlanmıyordu |
+| **Önerilen çözüm** | Dönem raporu: tahsilat − gider = net; türe ve ödeme yöntemine göre gider; önceki dönemle karşılaştırma; Excel ve PDF. İşletme performansında bölüm, Raporlar'da para kartları arasında kart |
+| **Kullanıcı değeri** | Klinik sahibi ayın ne kadar kazandırdığını tek ekranda görür |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Düşük-Orta |
+| **Durum** | Geliştirildi (2026-12-03), dal `feature/gider-kaydi`, main'e birleşmedi, origin'e gönderilmedi. Tek hesap yeri `IncomeExpenseLoader` (rapor, dışa aktarma, performans bölümü). Tahsilat kasa özetinin net tutarı; tahsilatı görme yetkisi yoksa tahsilat ve net boş. Gidere bağlı olmayan kasa çıkışı (bankaya yatırma) gider sayılmaz. Raporlar › Muhasebe'de "Gelir-gider" kartı (Tahsilat hareketleri'nin yanında); sayfa `/panel/reports/income-expense` |
+| **Bağımlılıklar** | FIN-010 |
+| **Notlar** | Yönetim raporudur, resmî kâr-zarar değildir (M12). Sözleşme backend `docs/EXPENSES_API_CONTRACT.md` §5, `docs/PERFORMANCE_SUMMARY_API_CONTRACT.md` |
+
 ---
 
 ## CHECKOUT — Ziyaret kapanışı ve tahsilat
