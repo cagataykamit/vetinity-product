@@ -1232,6 +1232,22 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Bağımlılıklar** | TIER-008 (kasa), FIN-010 (gider) |
 | **Notlar** | Sözleşme backend `docs/CASH_REGISTERS_API_CONTRACT.md` (M3 bölümleri), `docs/EXPENSES_API_CONTRACT.md`, `docs/CASH_COUNT_API_CONTRACT.md`. Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M3. Bilinen sınır: ödeme düzenlemede yöntem değişirse hesap bağı kalkar, varsayılan yeniden atanmaz (iptal + yeni ödeme). Tanıtım kliniğine banka/POS hesabı tohumlanmadı |
 
+### FIN-013 — Müşteri hesap ekstresi (muhasebe eşik analizi M4)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | FIN-013 |
+| **Başlık** | Müşteri hesap ekstresi |
+| **Kategori** | Finans |
+| **Problem** | Müşterinin hesap geçmişi tek belgede görülemiyordu; açık bakiye vardı ama dönem, açılış bakiyesi ve yürüyen bakiye yoktu; müşteriye ekstre gönderilemiyordu |
+| **Önerilen çözüm** | Müşteri kartından "Hesap ekstresi" sayfası: tarih aralığı (Bu ay, Geçen ay, Bu yıl, Tüm hareketler, Özel), açılış bakiyesi (başlangıçtan önceki bakiye), ücret, tahsilat, kredi (devir alacağı) ve iade satırları, yürüyen bakiye, dönem toplamı. PDF indirme, PDF ekli e-posta (outbox'a dosya eki), WhatsApp'ta tek tık bakiye özeti (PDF eki yok). Eski programdan aktarılan hareketler bakiyeye katılmaz, ayrı bilgi notu |
+| **Kullanıcı değeri** | Klinik müşteriye "neden bu kadar borcum var" sorusunu tek belgeyle yanıtlar; ekstre e-postayla ya da WhatsApp'tan gider |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştirildi (2026-12-04), dal `feature/musteri-ekstresi` (BE ve panel), main'e birleşmedi, origin'e gönderilmedi. Migration yok, yeni izin yok (`Charges.Read` + `Payments.Read` birlikte), her pakette açık. Panel sahte API ile ekran görüntüsünde görüldü; gerçek backend ile tarayıcıda denenmedi |
+| **Bağımlılıklar** | FIN-005 (müşteri kredisi), ADR-048 (devir bakiyesi ve eski program hareketleri), REPORT-007 (PDF yazı tipi) |
+| **Notlar** | Sözleşme backend `docs/CLIENT_STATEMENT_API_CONTRACT.md`, `docs/PORTAL_API_CONTRACT.md` §13.2 (`BalanceSummary`). Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M4. Kurallar: iptal edilen ücret ve ödeme girmez; krediden mahsup satır üretmez; tahsilat satırı alınan paradır; yalnız TRY; dönem sonu bakiyesi (bugüne kadar) bakiye ucuyla eşittir. Dönemde 5.000'den fazla satır varsa aralık daraltılır. E-posta ve WhatsApp işlemsel iletidir, hatırlatma tercihine bakılmaz |
+
 ---
 
 ## CHECKOUT — Ziyaret kapanışı ve tahsilat
