@@ -41,7 +41,7 @@
 - Köprü bilgisayarında anahtar Windows DPAPI (makine kapsamı) ile şifreli saklanır; yapılandırma dosyasına düz metin yazılmaz.
 - Yalnız TLS 1.2+ HTTPS. Köprü sunucu sertifikasını normal Windows güven zinciriyle doğrular.
 - Yerel dinleyiciler Windows güvenlik duvarında yalnız yerel alt ağa açılır (kurulum betiği).
-- Boyut sınırları: laboratuvar mesajı (ham) 1 MB, DICOM dosyası 64 MB.
+- Boyut sınırları: laboratuvar mesajı (ham) 1 MB, DICOM dosyası 50 MB (sunucunun ve nginx'in mevcut dosya tavanı; CR görüntüsü tipik olarak 10–30 MB).
 - Yetki (panel): `DeviceBridges.Manage` (köprü ekle, anahtar döndür, iptal; yönetici), `DeviceResults.Manage` (eşleşmeyen sonuçlar kutusu: görme, hastaya bağlama, yok sayma; yönetici ve hekim). Cihaz numarası almak lab kaydı oluşturma iznine (`LabResults.Create`) bağlıdır; sonuç okumak mevcut `LabResults.Read` / `Imaging.Read` izinleriyledir.
 
 ### K4 — Hasta eşleştirme: Vetinity'nin verdiği cihaz numarası
