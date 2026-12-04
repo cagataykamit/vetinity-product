@@ -1876,7 +1876,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Manuel yükleme azalır |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırılacak |
+| **Durum** | Araştırıldı; uygulama [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) ile INT-009…INT-014'te (2026-12-04) |
 | **Bağımlılıklar** | IMG-001, INT-002 |
 | **Notlar** | Temel dosya yönetimiyle aynı özellik değil |
 
@@ -2818,9 +2818,11 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Otomatik sonuç aktarımı |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırılacak |
+| **Durum** | Araştırıldı; uygulama [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) ile INT-009…INT-014'te (2026-12-04) |
 | **Bağımlılıklar** | — |
 | **Notlar** | Paket (2026-11-06, ADR-035): cihaz ve IDEXX entegrasyonu Kurumsal; üretici tarafı gerekir. **Canlı sandbox — Patients Module:** Patients > Labs clinic worklist (Lab Vendor, integration status); patient History > Labs ayrı scope — **P3** MVP dışı → [daysmart.md](../competitors/daysmart.md#clinic-wide-labs--images--rx-requests--custom-diagnoses--analytics) |
+
+### INT-002 — Dijital röntgen entegrasyonu araştırması
 
 | Alan | Değer |
 |---|---|
@@ -2832,9 +2834,105 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Doğrudan görüntü aktarımı |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Araştırılacak |
+| **Durum** | Araştırıldı; uygulama [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) ile INT-009…INT-014'te (2026-12-04) |
 | **Bağımlılıklar** | IMG-001 |
 | **Notlar** | Temel dosya yönetiminden ayrı seviye |
+
+### INT-009 — Vetinity Köprü (klinik cihaz köprüsü)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | INT-009 |
+| **Başlık** | Vetinity Köprü (klinik cihaz köprüsü) |
+| **Kategori** | Entegrasyon |
+| **Problem** | Bulut sunucu klinik ağındaki cihazlara erişemez; sonuçlar elle yazılıyor |
+| **Önerilen çözüm** | Kliniğe kurulan Windows servisi: DICOM, HL7 MLLP, ham TCP ve HTTP dinleyicileri, yerel çevrimdışı kuyruk, yalnız giden HTTPS. Panelden köprü kaydı, döndürülebilir/iptal edilebilir anahtar, durum (son görülme, kuyruk, hata) |
+| **Kullanıcı değeri** | Cihaz sonuçları kendiliğinden hasta kartına düşer |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Yüksek |
+| **Durum** | Geliştiriliyor (2026-12-04), dal `feature/cihaz-entegrasyonu` (backend+köprü, panel); main'e birleşmedi |
+| **Bağımlılıklar** | — |
+| **Notlar** | [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) K1–K3, K8–K11. Kurulum paketi imzasız (kod imzalama masrafı ertelendi). Paket özelliği `DeviceIntegration`, pilot boyunca tüm paketlerde açık; ücret kararı yok. Sözleşme backend `docs/DEVICE_INTEGRATION_API_CONTRACT.md` |
+
+### INT-010 — Hasvet VH3 hemogram bağlantısı (HL7)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | INT-010 |
+| **Başlık** | Hasvet VH3 hemogram bağlantısı (HL7) |
+| **Kategori** | Entegrasyon |
+| **Problem** | Hemogram sonuçları elle yazılıyor |
+| **Önerilen çözüm** | Köprüde HL7 v2 MLLP dinleyici ve istemci; ORU^R01 değerleri lab değer satırı olur, ham mesaj saklanır |
+| **Kullanıcı değeri** | Hemogram değerleri ve referans aralıkları otomatik gelir |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştiriliyor (2026-12-04), dal `feature/cihaz-entegrasyonu` (backend+köprü, panel); main'e birleşmedi |
+| **Bağımlılıklar** | INT-009, INT-013 |
+| **Notlar** | [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) K5. Gerçek mesaj örneği yok; ayrıştırıcı varsayılan HL7 v2.3.1 için yazıldı, benzeticiyle test edildi. Doğrulanacak: cihazın istemci/sunucu rolü, HL7 sürümü, numaranın yazıldığı alan (araştırma raporu bölüm 6) |
+
+### INT-011 — Regius Σ II röntgen görüntüsü alma (DICOM)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | INT-011 |
+| **Başlık** | Regius Σ II röntgen görüntüsü alma (DICOM) |
+| **Kategori** | Entegrasyon |
+| **Problem** | Röntgen görüntüleri hasta kaydına elle yükleniyor ya da hiç girmiyor |
+| **Önerilen çözüm** | Köprüde DICOM C-STORE alıcısı; sunucu orijinali saklar, önizleme PNG'si üretip görüntüleme kaydına ekler |
+| **Kullanıcı değeri** | Çekilen film hasta kartında ve sahibiyle paylaşımda görünür |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştiriliyor (2026-12-04), dal `feature/cihaz-entegrasyonu` (backend+köprü, panel); main'e birleşmedi |
+| **Bağımlılıklar** | INT-009, INT-013 |
+| **Notlar** | [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) K6. Konsolun (CS-7/ImagePilot) hedef ayarı servis erişimi isteyebilir. Tam DICOM görüntüleyici ve görüntü kotası INT-014 |
+
+### INT-012 — MNCHIP Pointcare biyokimya bağlantısı
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | INT-012 |
+| **Başlık** | MNCHIP Pointcare biyokimya bağlantısı |
+| **Kategori** | Entegrasyon |
+| **Problem** | Biyokimya sonuçları elle yazılıyor; cihazın LIS mesaj biçimi bilinmiyor |
+| **Önerilen çözüm** | Köprüde ham TCP ve yerel HTTP POST alıcısı; veri ayrıştırılmadan saklanır. Firma belgesi gelince ayrıştırıcı yazılır, bekleyen kayıtlar yeniden işlenir |
+| **Kullanıcı değeri** | Belge gelince o güne kadarki sonuçlar da aktarılır |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Ham yakalama geliştiriliyor (2026-12-04); ayrıştırıcı firma belgesini bekliyor |
+| **Bağımlılıklar** | INT-009 |
+| **Notlar** | [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) K5. Belge: "LIS protocol" ve "HTTP LIS integration protocol" (MNCHIP servis). Model (V2/V3/M4) klinikte doğrulanacak |
+
+### INT-013 — Cihaz numarası ve eşleşmeyen sonuçlar kutusu
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | INT-013 |
+| **Başlık** | Cihaz numarası ve eşleşmeyen sonuçlar kutusu |
+| **Kategori** | Entegrasyon |
+| **Problem** | Cihazdan gelen sonucun hangi hastaya ait olduğu bilinmeli; yanlış eşleşme tehlikeli |
+| **Önerilen çözüm** | Vetinity hasta ve lab istemine 6 haneli cihaz numarası verir (Luhn denetim haneli); personel cihaza bu numarayı yazar. Eşleşmeyen sonuç kutuya düşer; panelden hastaya bağlanır ya da yok sayılır. Ad/doğum tarihiyle tahmini eşleştirme yok |
+| **Kullanıcı değeri** | Sonuç kaybolmaz, yanlış hastaya gitmez |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştiriliyor (2026-12-04), dal `feature/cihaz-entegrasyonu` (backend+köprü, panel); main'e birleşmedi |
+| **Bağımlılıklar** | INT-009 |
+| **Notlar** | [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) K4, K7 |
+
+### INT-014 — DICOM iş listesi (MWL), görüntü kotası ve tam görüntüleyici
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | INT-014 |
+| **Başlık** | DICOM iş listesi (MWL), görüntü kotası ve tam görüntüleyici |
+| **Kategori** | Entegrasyon |
+| **Problem** | Röntgen konsoluna hasta bilgisi elle yazılıyor; DICOM orijinalleri depolamada büyük yer tutar |
+| **Önerilen çözüm** | Vetinity istemlerini konsola iş listesi olarak sunmak (MWL SCP), görüntü depolama kotası ve ücreti, tarayıcıda DICOM görüntüleyici |
+| **Kullanıcı değeri** | Konsolda numara yazma hatası biter; depolama maliyeti kontrol altında |
+| **Öncelik** | P2 |
+| **Tahmini zorluk** | Yüksek |
+| **Durum** | Sonra (ADR-059 K13) |
+| **Bağımlılıklar** | INT-011 |
+| **Notlar** | [ADR-059](../decisions/ADR-059-cihaz-entegrasyonu-klinik-koprusu.md) K13. Konsolun MWL desteği doğrulanınca; kota ücret kararıyla birlikte |
 
 ### INT-003 — SMS entegrasyonu
 
