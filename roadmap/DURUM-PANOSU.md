@@ -1,7 +1,7 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-12-03 21:10 (durum panosu oturumu; 21:02 yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
-> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): API ve DbMigrator `cc844534` (2026-12-03 21:01), panel `main-W26D4QYV.js` (FE main `7ca4d6d7`, 21:01), klinik sitesi `main-2CGNKZJK.js` (18:10), portal `main-ZOGX6TUK.js` (17:40). BE ve FE main origin'de. Son sürüm notu origin'de [2026-11-30 yayın adayı](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); 12-01…12-03 yayınları koordinatörün iş sırası notunda (depo dışında); ürün belgeleri `C:\wt\main-docs` yerel main'de 27 commit ileride, origin'e gönderilmedi. Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
+> **Son güncelleme:** 2026-12-04 10:30 (durum panosu oturumu; 10:20 yayını M3, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): API `c7bf19a0` (2026-12-04 10:20), panel `main-2V6QAXPJ.js` (FE main `7b50106e`, 10:20), klinik sitesi `main-2CGNKZJK.js` (18:10), portal `main-ZOGX6TUK.js` (17:40). BE ve FE main origin'de. Son sürüm notu origin'de [2026-11-30 yayın adayı](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); 12-01…12-03 yayınları koordinatörün iş sırası notunda (depo dışında); ürün belgeleri `C:\wt\main-docs` yerel main'de 27 commit ileride, origin'e gönderilmedi. Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
 **Pilot klinik henüz canlıda değil** (kullanıcı, 2026-11-19). Kullanıcı E-vet aktarmasını canlıda kendisi denedi ve aktardı; pilot kliniğe henüz verilmedi. "Canlıda" etiketi kodun yayında olduğunu söyler, klinikte kullanıldığını değil.
@@ -106,7 +106,8 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Demo: portal vitrini müşterisi, gerçekçi röntgen ve notları, gece sıfırlama (her gün 05:00, `/etc/cron.d/vetinity-demo-sifirla`), demo talep birikmesi düzeltmesi | BE `35882313`, `04000d37`, `d89f0cc8` (yalnız DbMigrator) | Canlıda (2026-12-03 17:25–18:50) | Cron dosyası ve son günlük satırı (18:49 bitti) sunucuda görüldü |
 | Muhasebe menü adı: "Para" → "Muhasebe", "Ödemeler" → "Tahsilatlar", Kasa başa | FE `bb92f005` (main `7ca4d6d7`) | Canlıda (2026-12-03 21:02) |  |
 | Gider kaydı (M1) ve gelir-gider raporu (M2), her pakette | BE `cc844534`, FE `f6c08a9b` (main `7ca4d6d7`); belge `docs/gider-kaydi-backlog` `f0e2d84` (main-docs yerel) | Canlıda (2026-12-03 21:02) | Migration `AddExpenses`, yedek 21:00; seed 3 yeni izin. Canlıda girişle denenmedi |
-| Kalan muhasebe eksikleri: M3 banka/POS hesapları, M4 müşteri hesap ekstresi, M6 mali müşavir dökümü, M7 borç vadesi ve hatırlatma, M5 tedarikçi cari (E8 ile) | Analiz `docs/muhasebe-esik-analizi` `65dba79` (main-docs yerel) | Sırada (sıradaki M3) | Kullanıcı: "eksikleri yapalım" |
+| Banka ve POS hesapları (M3, FIN-012) | BE `c7bf19a0`, FE `7b50106e`; belge `docs/banka-pos-backlog` `3066c9d` (main-docs yerel `5489ea8`) | Canlıda (2026-12-04 10:20) | Migration `AddBankAndPosAccounts`, yedek 10:18. Canlıda girişle denenmedi |
+| Kalan muhasebe eksikleri: M4 müşteri hesap ekstresi, M6 mali müşavir dökümü, M7 borç vadesi ve hatırlatma, M5 tedarikçi cari (E8 ile) | Analiz `docs/muhasebe-esik-analizi` `65dba79` (main-docs yerel) | Sırada (sıradaki M4) | Kullanıcı: "eksikleri yapalım" |
 | PORTAL-013: yatıştaki hastayı kamera bağlantısıyla izleme (Vetinity görüntü almaz) | Belge `docs/portal-yatis-kamera` (main-docs yerel) | Planlandı (P2) |  |
 | WhatsApp otomatik kanal araştırması | — | Karar bekliyor | Araştırma bitti, ADR yazılacak (koordinatör bildirimi 2026-11-23) |
 
@@ -183,7 +184,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 ## Kullanıcının onayını bekleyenler
 
 **Canlıya çıkış**
-Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25, 2026-11-24 10:25, 11-24 2. yayın, 11-26, 11-28 (iki), 11-29, 11-30/12-01 toplu, 12-01 12:20, 12:35, 19:03, 20:48, 12-02 00:14, 14:03, 14:45, 16:14, 21:55, 23:00, 2026-12-03 12:45, 13:20, 14:05, 14:20, 14:45, 15:05, 15:30, 16:30, 17:25, 17:40, 18:10, 18:50, 21:02 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
+Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25, 2026-11-24 10:25, 11-24 2. yayın, 11-26, 11-28 (iki), 11-29, 11-30/12-01 toplu, 12-01 12:20, 12:35, 19:03, 20:48, 12-02 00:14, 14:03, 14:45, 16:14, 21:55, 23:00, 2026-12-03 12:45, 13:20, 14:05, 14:20, 14:45, 15:05, 15:30, 16:30, 17:25, 17:40, 18:10, 18:50, 21:02, 2026-12-04 10:20 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
 
 **Ürün kararı**
 1. ~~RECORD-006 / ADR-043~~ Karar verildi (2026-11-14, Fable önerileri kabul). ADR dalı `docs/adr043-fable-degerlendirme` main'e alınmadı; kodlama "Şu an yürüyenler"de.
