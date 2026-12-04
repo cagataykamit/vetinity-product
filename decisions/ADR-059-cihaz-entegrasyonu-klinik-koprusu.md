@@ -18,7 +18,12 @@
 
 ### K1 — Mimari: klinikte bir Windows servisi, yalnız giden HTTPS
 
-- **Vetinity Köprü**, klinikte sürekli açık kalan bir Windows bilgisayarına kurulan .NET 10 Windows servisidir. Cihazları yerel ağda dinler (ya da cihaz sunucuysa ona bağlanır), aldığını yerel kuyruğa yazar ve Vetinity API'ye **giden HTTPS** ile yükler.
+- **Vetinity Köprü**, klinikte cihazlarla aynı ağdaki bir Windows bilgisayarına kurulan .NET 10 Windows servisidir. Cihazları yerel ağda dinler (ya da cihaz sunucuysa ona bağlanır), aldığını yerel kuyruğa yazar ve Vetinity API'ye **giden HTTPS** ile yükler.
+- Pilot klinikte köprü bilgisayarı 7/24 değil, yalnız klinik açıkken çalışır (2026-12-04).
+  - Servis otomatik başlar; oturum açmak gerekmez.
+  - Bilgisayar kapalıyken cihazın gönderdiği sonuç köprüye ulaşmaz. Regius görüntüyü sakladığı için sonradan yeniden gönderilir. Lab cihazlarında cihazın yeniden gönderme özelliği ya da elle giriş kullanılır.
+  - Lab sonucunun tekrarı ham içeriğin özetiyle tanınır. Bu yüzden cihaz yeniden gönderirken mesajı değiştirirse sonuç iki kez görünebilir.
+  - Panel köprüyü "Kapalı — son görülme" ile gösterir. Güç ve uyku önerileri kurulum notundadır.
 - Klinik modeminde port açılmaz; bulut kliniğe bağlanmaz.
 - Köprü cihaz başına şu dinleyicileri sunar (yapılandırma dosyasıyla açılır):
   - **DICOM C-STORE SCP** ve C-ECHO (Regius ve ileride başka CR/DR/US).
@@ -133,4 +138,4 @@
 
 ## Açık sorular (kurucu, klinikte)
 
-Araştırma raporu bölüm 6'daki kontroller. Özellikle: VH3'ün istemci/sunucu rolü ve HL7 sürümü; MNCHIP mesaj belgesi; Regius konsolunun türü (CS-7/ImagePilot) ve DICOM hedef ayarına kimin erişebildiği; köprü için 7/24 açık bir Windows bilgisayar.
+Araştırma raporu bölüm 6'daki kontroller. Özellikle: VH3'ün istemci/sunucu rolü ve HL7 sürümü; MNCHIP mesaj belgesi; Regius konsolunun türü (CS-7/ImagePilot) ve DICOM hedef ayarına kimin erişebildiği; VH3 ve MNCHIP'in kayıtlı sonuçları sonradan yeniden gönderip gönderemediği (köprü bilgisayarı kapalıyken gelenler için).
