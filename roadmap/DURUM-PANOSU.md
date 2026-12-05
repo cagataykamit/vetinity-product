@@ -1,6 +1,6 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-12-05 23:35 (durum panosu oturumu; demo sıfırlama düzeltmesi, belge deposu eşitlendi, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Son güncelleme:** 2026-12-05 23:50 (durum panosu oturumu; eski üç kullanıcı maddesi kapandı: robot kontrolü, ADE kiracısı, alan adı). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
 > **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): API `56c2d4f9` (2026-12-04 19:55), panel `main-DAOIXTWF.js` ve `styles-22WSFALZ.css` (FE main `8be0410d`, 2026-12-05 22:20; yalnız stil değişti), klinik sitesi `main-2CGNKZJK.js` (18:10), portal `main-ZOGX6TUK.js` (17:40). BE ve FE main origin'de. Son sürüm notu (2026-12-05'te belge deposu eşitlenmeden önce) origin'de [2026-11-30 yayın adayı](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); 12-01…12-03 yayınları koordinatörün iş sırası notunda (depo dışında); ürün belgeleri `C:\wt\main-docs` yerel main'de 27 commit ileride, origin'e gönderilmedi. Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
@@ -165,7 +165,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 4. Pilot klinik 2026-11-27'de canlıda kaydoldu; örnek veri 2026-12-02 temizlendi; aktarım Kolayvet aşı dozu düzeltmesini bekliyor.
 
 **2026-11-24…12-02 yayınlarından kalanlar**
-1. Turnstile (robot kontrolü) kapalı: doğru gizli anahtar girilip açılacak (kullanıcı); 400 yanıtındaki hata kodları günlüğe yazılmıyor.
+1. ~~Turnstile (robot kontrolü) kapalı~~ 2026-11-29'dan beri açık (koordinatör; API günlüğünde 2026-12-04 12:05 ve 19:53'te "Cloudflare Turnstile insan doğrulaması etkin", pano oturumu da gördü).
 2. Kurucu indirim kodu ILK10 canlıda tanımlı değil (kullanıcı yönetici ekranından açacak).
 3. Gerçek Meta hesabıyla otomatik WhatsApp gönderimi denenmedi; kliniğin ayrı numarası ve şirket kaydı bekleniyor.
 4. Klinik sitesinde üst çubuk ve hizmet ayrıntısında "Hemen ara" kaldı.
@@ -177,7 +177,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 **2026-12-03 devrinden kalanlar**
 0. ~~Demo gece sıfırlaması 12-04 ve 12-05'te başarısız~~ Düzeltildi 2026-12-05 23:29; elle çalıştırma hatasız bitti.
 1. ~~`C:\wt\main-docs` yerel main origin'den ayrışık~~ Eşitlendi ve push edildi (2026-12-05, `5113837`).: ADR-045 eki, portal davet/sonuç belgeleri, PORTAL-013, muhasebe analizi gönderilmedi. Ayrışma çözülmeli.
-2. ADE Endüstriyel test kiracısı: kullanıcı panelden kapatacak; kalıcı silme en erken kapanış + 30 gün (~2027-01-02, ADR-058).
+2. ADE Endüstriyel test kiracısı 2026-12-02 15:09'da kullanıcı tarafından kapatıldı (koordinatör sunucuda doğruladı); kalıcı silme kapanıştan 30 gün sonra, ~2027-01-01 (ADR-058).
 3. Demo: sitedeki Vetinity logosunu kaldırmak (Web sayfam › Marka › Yayınla); aydınlatma metnindeki telefon ve adresi uydurma bilgiyle değiştirmek; 5 eski bölüm başlığını boşaltıp yayınlamak (kullanıcı).
 4. Satış ortağı panel girişi için daveti ve portal demo hesabının parolasını kullanıcı koyacak.
 5. Sitede kullanıcı sihirbazdan kendi sitesine gidemediğini söyledi: "Siteyi aç" 1280 px altında yalnız simge.
@@ -216,12 +216,12 @@ Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 0
 10. SMTP uygulama parolasını döndürmek (Gmail parolası daha önce sızmıştı).
 11. Pilot açılışında kiracının hatırlatma ayarlarında e-posta kanalı, randevu ve aşı hatırlatmasını açmak (şu an kapalı; canlıda hiç uygulama e-postası gitmedi).
 12. Rol bazlı testleri canlıda yapmak (yeni izinler için 2026-11-23'te çıkış-giriş yapıldı).
-13. Alan adı geçişi (ADR-033): kullanıcı söyleyince; WEB-008 buna bağlı.
-14. Cloudflare Turnstile gizli anahtarını doğru girip robot kontrolünü açmak (2026-11-25'ten beri kapalı).
+13. ~~Alan adı geçişi (ADR-033)~~ Yapıldı: www, panel, portal, api canlı; www'deki panel yolları panel.vetinity.com'a 301 ile yönleniyor (2026-12-05 pano kontrolü). WEB-008 (tanıtımın ayrı derlemesi) ayrı iş olarak kalır.
+14. ~~Robot kontrolünü açmak~~ 2026-11-29'dan beri açık.
 15. Kurucu indirim kodu ILK10'u platform yönetiminden tanımlamak.
 16. WhatsApp otomatik gönderim için şirket kaydı ve Meta doğrulaması (ADR-057).
 17. ~~Muhasebe menü adı görünüm onayı~~ Canlıda 2026-12-03 21:02.
-18. ADE Endüstriyel test kiracısını panelden kapatmak.
+18. ~~ADE Endüstriyel test kiracısını kapatmak~~ Kapatıldı 2026-12-02 15:09; kalıcı silme ~2027-01-01.
 19. Demo sitesi: logo, aydınlatma metni bilgileri, eski bölüm başlıkları; satış ortağı daveti ve portal demo parolası.
 
 ## Dış yanıt bekleyenler
