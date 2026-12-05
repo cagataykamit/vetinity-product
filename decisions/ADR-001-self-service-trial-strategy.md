@@ -64,3 +64,12 @@ Vetinity, gizlenen veya yalnızca satış temsilcisinin ekran paylaşımında g�
 - [Release plan — Aşama 3](../roadmap/release-plan.md#aşama-3--self-service-trial-açılışı)
 - [Roadmap P0](../roadmap/roadmap.md#p0--çıkış-öncesi-ürün-deneyimi)
 - [Ürün vizyonu](../vision/vision.md)
+
+## Ek (2026-11-30, kullanıcı kararı): deneme kiracısında içe aktarma sınırı yok
+
+Kullanıcının sözü: "Evet, sınır koyma. Klinik deneme aşamasında böyle bir sorun yaşarsa kullanmaz projeyi."
+
+- Deneme kiracısındaki içe aktarma tablo başına 500 satır sınırı (TRIAL-004) kalktı; E-vet, Kolayvet ve Excel aktarmalarının hepsi için. `Trial.ImportLimitExceeded` kodu ve sihirbazdaki deneme uyarısı yok.
+- Kötüye kullanıma karşı yalnız teknik güvenlik tavanı kalır ve deneme ile ücretli kiracıda aynıdır: dosya 10 MB, tablo başına 50.000, parti toplamı 100.000 satır, arka plan işlerinin zaman aşımı (backend `IMPORT_API_CONTRACT.md` §4.1, `TRIAL_LIMITS_API_CONTRACT.md` K4).
+- Denemenin öbür sınırları aynen durur: hatırlatma e-postası günde 20, dışa aktarma 1.000 satır, elle açılan kayıtta kullanım kotası (1.000 müşteri, 2.000 hasta) ve 500 MB depolama.
+- **İçe aktarma kullanım kotasına da bakmaz** (karar 2026-11-30, aynı gün): aktarmanın açtığı müşteri ve hasta TRIAL-006 kotası (1.000 müşteri, 2.000 hasta) sayılmadan oluşur; klinik eski verisini denemede tam taşır. Elle açılan yeni kayıt kotada kalır. Kural tek yer backend `TrialQuotaGuard` (`fromImport`).

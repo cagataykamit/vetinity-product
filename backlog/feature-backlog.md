@@ -100,7 +100,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Günlük kullanımın büyük bölümü deneyimlenir; risk kontrol altında |
 | **Öncelik** | P1 (roadmap 2026-10-09, ADR-001/002: P0 → P1; etiket 2026-10-24 düzeltildi) |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Geliştirildi (main + origin, 2026-10-24 gece, karar: Standart): denemede e-posta hatırlatma günde 20, dışa aktarma 1.000 satır, içe aktarma tablo başına 500 satır; 422 Trial.* kodları + kullanıcı mesajı + "Aboneliğe geç"; ücretli kiracıda kısıt yok |
+| **Durum** | Geliştirildi (main + origin, 2026-10-24 gece, karar: Standart): denemede e-posta hatırlatma günde 20, dışa aktarma 1.000 satır, içe aktarma tablo başına 500 satır (2026-11-30 kaldırıldı, ADR-001 eki); 422 Trial.* kodları + kullanıcı mesajı + "Aboneliğe geç"; ücretli kiracıda kısıt yok |
 | **Bağımlılıklar** | TRIAL-001 |
 | **Notlar** | Kısıtlamalar kullanıcıya açık şekilde gösterilmeli |
 
@@ -134,7 +134,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Tahmini zorluk** | Orta |
 | **Durum** | Geliştirildi (P1 Dalga 4a, 2026-11-01; main + origin; main'e 2026-11-02, origin'e 2026-11-04): deneme kiracısında toplam müşteri 1.000, hasta 2.000, dosya depolama 500 MB; aşımda 422 `Trial.ClientQuotaExceeded` / `PetQuotaExceeded` / `StorageQuotaExceeded` + "Aboneliğe geç". Kullanıcı sayısı plan koltuğuyla (Basic 3) zaten sınırlı, şube sınırsız. Değerler ajan önerisi (TRIAL-004 ile tutarlı; rakip belgelerinde kota verisi yok). BE `dc7e3ddd`, FE `e9c80cb4`; sözleşme backend `docs/TRIAL_LIMITS_API_CONTRACT.md` K7 §3.4 |
 | **Bağımlılıklar** | TRIAL-001 |
-| **Notlar** | Limitler günlük klinik deneyimini engellememeli |
+| **Notlar** | Limitler günlük klinik deneyimini engellememeli. 2026-11-30 (kullanıcı kararı, ADR-001 eki): içe aktarmanın açtığı müşteri ve hasta kotaya bakmaz; kota yalnız elle açılan yeni kayıtta uygulanır (backend `TrialQuotaGuard`, `fromImport`). |
 
 ### TRIAL-007 — Trial'dan ücretli plana dönüşüm
 
@@ -196,7 +196,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Metindeki taahhüdün kodla karşılanması; KVKK imha yükümlülüğü |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Planlandı |
+| **Durum** | Dalda hazır, main'e alınmadı (2026-12-01, `feature/kiraci-silme-onlemleri`, [ADR-058](../decisions/ADR-058-kiraci-kapatma-ve-kalici-silme-onlemleri.md)): platform yöneticisi hesabı kapatır / yeniden açar; kalıcı silme kapanıştan 30 gün sonra, çift onayla ve zorunlu yedekle sunucuda yürür; kapalı hesabın veri paketi `export-tenant` ile. Kalan: kliniğin kendi kapatma talebi kaydı, 90 gün sayacı ve otomatik saklama süresi işi, yazılı teyit metni |
 | **Bağımlılıklar** | TRIAL-009 |
 | **Notlar** | Kaynak: 2026-11-23 hukuki metin denetimi. Dışa aktarma bugün salt okunur hesapta da çalışır; `Tenant.Deactivate` girişi kapattığı için kapatılan kiracı dışa aktaramaz. Portal gizlilik metnindeki "giriş ve erişim kayıtları 2 yıl sonra silinir" için de temizleme işi yok |
 
@@ -2962,9 +2962,9 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Tanıdık iletişim kanalı |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Planlandı |
+| **Durum** | Geliştirildi (dalda, 2026-12-01; yayında değil) |
 | **Bağımlılıklar** | — |
-| **Notlar** | Paket (2026-11-06, ADR-035): Profesyonel ve Kurumsal; sağlayıcı anlaşması gerekir. **E-Vet SMART (2026-09-27):** Takvim > Hatırlatma — WhatsApp Web handoff, prefilled reminder metni; Business API / server-side send **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#whatsapp-web-handoff-hatırlatma). **E-Vet SMART (2026-10-01):** Müşteri Kartı → Whatsapp — person-message handoff (in-app inbox **gözlemlenmedi**); API/server-side **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#müşteri-modül) |
+| **Notlar** | **2026-12-01 ([ADR-057](../decisions/ADR-057-whatsapp-cloud-api-klinik-hesabi.md)):** otomatik randevu ve aşı hatırlatması kliniğin kendi Meta Cloud API hesabıyla (aracı yok); dal `feature/whatsapp-cloud-api`, kurulum [operations/whatsapp-klinik-kurulumu.md](../operations/whatsapp-klinik-kurulumu.md). Embedded Signup sonra. Paket (2026-11-06, ADR-035): Profesyonel ve Kurumsal; sağlayıcı anlaşması gerekir. **E-Vet SMART (2026-09-27):** Takvim > Hatırlatma — WhatsApp Web handoff, prefilled reminder metni; Business API / server-side send **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#whatsapp-web-handoff-hatırlatma). **E-Vet SMART (2026-10-01):** Müşteri Kartı → Whatsapp — person-message handoff (in-app inbox **gözlemlenmedi**); API/server-side **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#müşteri-modül) |
 
 ### INT-005 — e-Fatura / e-SMM
 
@@ -3706,7 +3706,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Klinik verisini kaybetmeden daha kolay geçer |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Geliştirildi (2026-11-09): main'de BE `f242b3da`, FE `dd4f5a63`; **canlıda** (2026-11-14 git kontrolü: canlı sürümde). İçe aktarmada "Hangi programdan geliyorsunuz?" (Kolayvet, E-vet, Genel Excel/CSV); seçime göre hazır sütun eşlemesi ("Hazır" etiketi), kullanıcı düzeltir; profiller backend'de tek yerde (`ImportSourceProfiles`), seçilen profil partide saklanır. Panelde "Geçiş desteği" talebi (program, yaklaşık kayıt sayısı, uygun gün ve saat aralıkları, not); her pakette açılır, Kurumsal'da ücretsiz, diğerlerinde "ücretli, fiyat size bildirilecek" (`PlanFeature.FreeMigrationSupport`, kodda tutar yok); kurulum görüşmesi 1 saat; kapsam müşteri, hasta, aşı geçmişi. Talep TIER-010 kaydının yeni konusu, platform talepler sayfasında "Geçiş desteği" filtresiyle. Sözleşme backend `docs/IMPORT_API_CONTRACT.md` §4.5, §7.15 ve `docs/CUSTOM_DEVELOPMENT_REQUESTS_API_CONTRACT.md` §11. Migration `AddDataMigrationSupport`: canlı sürüm bu şemayı kullanıyor (canlı DB'ye bakılmadı). Panel tarayıcıda görülmedi |
+| **Durum** | Geliştirildi (2026-11-09): main'de BE `f242b3da`, FE `dd4f5a63`; **canlıda** (2026-11-14 git kontrolü: canlı sürümde). İçe aktarmada "Hangi programdan geliyorsunuz?" (Kolayvet, E-vet, Genel Excel/CSV); seçime göre hazır sütun eşlemesi ("Hazır" etiketi), kullanıcı düzeltir; profiller backend'de tek yerde (`ImportSourceProfiles`), seçilen profil partide saklanır. Panelde "Geçiş desteği" talebi (program, yaklaşık kayıt sayısı, uygun gün ve saat aralıkları, not); her pakette açılır, Kurumsal'da ücretsiz, diğerlerinde "ücretli, fiyat size bildirilecek" (`PlanFeature.FreeMigrationSupport`, kodda tutar yok); kurulum görüşmesi 1 saat; kapsam müşteri, hasta, aşı geçmişi. Talep TIER-010 kaydının yeni konusu, platform talepler sayfasında "Geçiş desteği" filtresiyle. Sözleşme backend `docs/IMPORT_API_CONTRACT.md` §4.5, §7.15 ve `docs/CUSTOM_DEVELOPMENT_REQUESTS_API_CONTRACT.md` §11. Migration `AddDataMigrationSupport`: canlı sürüm bu şemayı kullanıyor (canlı DB'ye bakılmadı). Panel tarayıcıda görülmedi. **2026-11-25 kullanıcı kararı (ADR-035 eki):** geçiş desteği ve kurulum görüşmesi tüm paketlerde ücretsiz; kapsam içe aktarmanın aktardığı her şey (müşteri, hasta, aşı, klinik geçmiş, açık bakiye ve hesap hareketleri, gelecek randevular, ürün ve hizmet kartları). Dal `feature/gecis-destegi-herkese` (migration yok): BE `4070f605`, `77f5e34d`; FE `801578fc`; main'e birleşmedi, canlıda değil |
 | **Bağımlılıklar** | ADR-019, TIER-010 |
 | **Notlar** | Kullanıcı kararları (2026-11-09): önce Kolayvet ve E-vet, geçiş desteği Kurumsal'da ücretsiz, kurulum görüşmesi 1 saat. Eşlemelerin hiçbiri gerçek dosyayla doğrulanmadı: Kolayvet için kamuya açık sütun adı bulunamadı (profil eşlemesiz), E-vet eşlemeleri rakip incelemesindeki ekran sütunlarından, aşı için yok. Gerçek dosya gelince yalnız `ImportSourceProfiles` düzeltilip doğrulandı işaretlenir (pilot klinikten örnek dosya istenecek). KVKK: dosya e-postayla gönderilmez, klinik panele yükler, destek kliniğin izniyle ekran paylaşımında yardım eder; hukuk soruları `HUKUKI-ONAY-LISTESI` A12. Varsayımlar: aynı anda tek açık geçiş talebi, yalnız Admin/Owner açar |
 
@@ -3724,7 +3724,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Tahmini zorluk** | Büyük |
 | **Durum** | Geliştirildi ve canlıda (main'e birleşti; canlı yayın 2026-11-14). Karar [ADR-048](../decisions/ADR-048-tam-veri-gecisi.md); sözleşme backend `docs/IMPORT_API_CONTRACT.md` bölüm 12. **2026-11-14 pilot doğrulaması (E-vet):** sahibi değişen hayvan, aynı adlı hasta belirsizliği, zincirleme eleme, sahipsiz hasta, erken tamamlanmış görev ve ekran anlaşılırlığı bulguları; B1–B7 düzeltmeleri canlıda (2026-11-14 02:40 yayını, backend `d56a01c5`, panel `9420ca94`; örnek dosyada hatalı hasta 8→0, aşı 162→11, klinik geçmiş 72→19). Kalan küçük iş: aynı sahipte aynı adlı iki canlı hasta için kullanıcıya seçim ekranı, adı 2 harften kısa müşteriler. Pilot aktarma yeniden yapılacak ([bulgular](../research/evet-pilot-aktarma-bulgulari-2026-11-14.md)) |
 | **Bağımlılıklar** | ADR-019, TIER-021, FIN-007 (açılış bakiyesi içe aktarmada çözülür) |
-| **Notlar** | Alınmaz: belge/ek, stok miktarı, alacak (negatif) bakiye, geçmiş randevu, yapılandırılmış reçete/lab. Geçiş desteği talebinin kapsam metni yeni kapsama göre güncellenir |
+| **Notlar** | Alınmaz: belge/ek, stok miktarı, alacak (negatif) bakiye, geçmiş randevu, yapılandırılmış reçete/lab. Geçiş desteği talebinin kapsam metni yeni kapsama göre güncellendi (2026-11-25, TIER-021) |
 
 ### TIER-022 — İlk hafta rehberleri
 

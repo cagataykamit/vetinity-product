@@ -63,3 +63,43 @@ Kullanıcı kararı: kamerayla barkod okutma (TIER-006, `MobileBarcode`) premium
 ## Ek (2026-11-23): Tanıtımda olumsuz dil yok
 
 Kullanıcı kararı: "eksikleri tamamla tanıtımda negatif dil istemiyorum". Bu ek, "Şu an olmayanlar: dürüst kısa liste" kararını değiştirir. Tanıtım sitesi, Paketler ve SSS ürünün yaptığını söyler; olmayan özellik listelenmez ve "şu an yok" diye anılmaz (ör. "Hatırlatmalar e-postayla gider", "Telefonda tarayıcıdan tam çalışır", "Siteniz Vetinity adresinde yayınlanır"). Karar yalnız metinle ilgilidir; paket karşılaştırma tablosundaki işaretler (pakette olmayan özellik için çarpı) olduğu gibi kalır. Yanlış vaat yine yazılmaz: olmayan bir özellik var gibi anlatılmaz; yapay zekâ "talep üzerine açılır" diye anlatılır. "14 gün ücretsiz · kart gerekmez · satış görüşmesi yok" olumlu vaat olarak kalır. Hukuki metinler bu ekin kapsamında değildir.
+
+## Ek (2026-11-25): Geçiş desteği tüm paketlerde ücretsiz
+
+Kullanıcı kararı: "geçişte destek kısmını komple yapmamız lazım herkese, bu bizim müşteri kazanmamızı engeller". Geçiş desteği ve 1 saatlik kurulum görüşmesi (TIER-021, `FreeMigrationSupport`) **Temel dahil tüm paketlerde ücretsiz**; 2026-11-09 notundaki "Kurumsal'da ücretsiz, diğer paketlerde ücretli" kuralının ve aynı günkü tanıtım notundaki "Yalnız Kurumsal'da: ücretsiz geçiş desteği" dağılımının yerine geçer. Destek kapsamı içe aktarmanın bugün aktardığı her şeydir (ADR-048): müşteriler ve hastalar, aşı geçmişi, klinik geçmiş (muayene notları), açık bakiye ve hesap hareketleri, gelecek randevular, ürün ve hizmet kartları; ekranlarda olumlu dille sayılır (2026-11-23 eki). Paketler tablosunda satır "tüm paketler"e açıldı, Kurumsal kartındaki fark listesinden çıktı. `PlanFeature` değeri ve "ücretli, fiyat bildirilir" yolu ileride yeniden ücretlendirme için durur; daha önce açılmış talepler kayıtlı ücret bilgisini korur. Paketler sayfasının yeniden tasarımı (dördüncü kart, destek satırı, yıllık ödeme, "+ KDV") ayrı iştir. Dal `feature/gecis-destegi-herkese`: BE `4070f605`, `77f5e34d`; FE `801578fc`.
+
+## Ek (2026-11-25, 2026-11-29): Paketler sayfası
+
+Kullanıcı kararları (koordinatör aracılığıyla, taslak istenmedi; 2026-11-29 düzeltmeleriyle):
+
+- **Yıllık ödeme:** "2 ay hediye" kalır (2026-11-25'teki "yarı fiyat" kararı 2026-11-29'da geri alındı; ADR-037 2026-11-29 eki). Yıllık: 8.900 / 17.900 / 37.900 TL. "Yıllık ödemede 2 ay hediye" Paketler sayfasında tek yerde, dönem anahtarının yanında düz yazı olarak durur; kartlarda yalnız "aylık ortalama" yazar.
+- **KDV:** ayrı "Fiyatlar KDV hariç" cümlesi kalktı; fiyatın yanında küçük "+ KDV" yazar ("₺890 + KDV / ay"): ana sayfa ve paketler kartları, karşılaştırma tablosu başlığı ve kayıt sayfasındaki paket seçimi. Tutar, "+ KDV" ve dönem aynı satırda kalır, dar ekranda da kırılmaz (dört sütunda tutar biraz küçülür). SSS'teki "Fiyatlara KDV dahil mi?" cevabı ve JSON-LD (`valueAddedTaxIncluded: false`) bununla tutarlı; SEO açıklaması "fiyatlara KDV eklenir" der.
+- **Destek satırı:** Temel "E-posta ve WhatsApp", Profesyonel "E-posta ve WhatsApp, öncelikli", Kurumsal "E-posta, WhatsApp ve telefon, öncelikli". "Kurulum" bu satırdan çıktı (geçiş desteği ve kurulum görüşmesi her pakette, 2026-11-25 eki).
+- **Dördüncü kart "Size özel çözümler":** abonelik paketi değil; fiyat ve ödeme yok, "Teklif alın" sitedeki WhatsApp destek hattını hazır mesajla açar, ikinci bağlantı e-posta. Kimin için: en büyük paketin kullanıcı sınırını aşan ekip ya da çok şube (zincir klinik); sayı backend kataloğundan türer (Kurumsal 15 → "16 ve üzeri kullanıcı"). Hastane anılmaz (ADR-034 karar 1 aynen). İçerik: özel entegrasyonlar (cihaz, laboratuvar), yerinde kurulum ve ekip eğitimi, özel sözleşme ve ödeme koşulları. Kurumsal'daki "Size özel geliştirmeler" satırı durur. Kart karşılaştırma tablosuna sütun olarak girmez; ana sayfadaki paket kartlarında da görünür.
+
+Temel kartında tek özellikli grup sayı yerine özelliğin adıyla yazılır ("Destek: 1 özellik" yerine "Ücretsiz geçiş desteği"). Dal `feature/gecis-destegi-herkese`: FE `4d441d0b` (destek satırı), `7fd1a102` (+ KDV), `ba5e4a9d` (dördüncü kart), `b08e65c3` (2026-11-29: 2 ay hediye tek yerde, + KDV tek satır ve kayıt sayfasında, kitle sayısı katalogdan, hastane yok).
+
+## Ek (2026-11-30): Kurucu klinik teklifi
+
+Kullanıcı kararı (pilot görüşmesi öncesi): **ilk 10 klinik** için kurucu klinik teklifi.
+
+- **Ücretsiz süre:** 14 günlük denemeye ek **3 ay ücretsiz**. Bu süre deneme değil, ödemesiz etkin abonelik dönemidir: deneme kısıtları (TRIAL-004/006: içe aktarma, dışa aktarma, kota, günlük e-posta) uygulanmaz, çünkü kurucu klinik gerçek verisiyle çalışır. Süre kayıttan itibaren 14 gün + 3 aydır; bitince ilk ödeme normal ödeme akışıyla yapılır.
+- **İndirim:** **2 yıl %20 indirim** (2026-12-01 kararı; önceki "2 yıl fiyat kilidi"nin yerine, aşağıdaki eke bakın). İlk ödemeden itibaren 24 ay, o günkü liste fiyatından %20 indirim. Zam yapılırsa kurucu kliniğin fiyatı da artar, ama hep %20 altında öder.
+- **Veri taşıma:** ücretsiz (2026-11-25 kararıyla zaten tüm paketlerde).
+- **Ücretsiz dönemde paket:** üst pakete geçiş ödemesizdir; alt pakete geçiş dönem sonuna planlanır; yıllık ödeme dönem bitince seçilir.
+- **Uygulama:** satış ortağı kodu altyapısı (ADR-037) üzerine: koda ücretsiz ay ve indirim süresi (2026-12-01) koşulları; "ilk 10" kodun kullanım limitidir. Kurucu kodu: indirim %20, indirim süresi 24 ay, komisyon %0, kullanım limiti 10, ücretsiz ay 3, fiyat kilidi 0; ortak olarak Vetinity'nin kendisi. Kod adı henüz seçilmedi (KURUCU10 reddedildi). Klinik kodu kayıt sayfasındaki "Ortak kodu" alanına yazar ya da `…/r/KOD` bağlantısıyla gelir; kayıttan sonra, ilk ödemeden önce Ayarlar > Abonelik'te de girebilir. Panelde Ayarlar > Abonelik'te "Kurucu klinik" etiketiyle "%20 indirim · ilk ödemeden itibaren 24 ay (bitiş tarihi)", ücretsiz dönemde "İndirim ilk ödemeyle başlar" ve indirimli tutar görünür. Sözleşme: backend `docs/SALES_PARTNER_DISCOUNT_API_CONTRACT.md` §9 ve §10. Dallar `feature/kurucu-klinik` ve `feature/kurucu-indirim-24-ay` (BE, FE); migration `AddFounderClinicOffer` ve `AddDiscountCodeDurationMonths`.
+
+### Ek (2026-11-29, kurucu klinik): Ücretsiz dönemde ödeme
+
+Kullanıcı kararı: "Ücretsiz dönemde isterse ödeme yapsın insanlar, deneme süresi kadar uzatırız, ne olacak ya." Kurucu klinik ücretsiz döneminde (14 gün + 3 ay) dilerse ödeme yapar, aylık ya da yıllık. **Ödenen dönem ücretsiz dönemin bittiği gün başlar**; kalan ücretsiz günler kaybolmaz (1. ayda yıllık ödeyen klinik ücretsiz sürenin üstüne 12 ay alır). Ödeme tam dönem fiyatıdır (2026-12-01'den beri liste fiyatından %20 indirimli; indirimin 24 ayı bu ödenen dönemle başlar). Ödemeden sonra ücretsiz günler sürer; paket yükseltmesi artık ödemelidir (ödenen dönem başlamadığı için farkın tamamı). Abonelik ekranında "Ödemeniz ücretsiz döneminiz bittikten sonra başlar: GG.AA.YYYY" yazar. Bu, yukarıdaki "yıllık ödeme dönem bitince seçilir" maddesinin yerine geçer. Kural tek yerde: backend `TenantSubscription.ActivatePaidPlan` (ücretsiz dönemdeki her ödemede dönem başlangıcı ücretsiz dönemin sonu). BE `b4fdb231`.
+
+### Ek (2026-12-01, kurucu klinik): Fiyat kilidi yerine 24 ay %20 indirim
+
+Kullanıcı kararı: fiyatlar 2027 başında artacak; 2 yıllık fiyat kilidi Vetinity'yi eski fiyata bağlar. Bu yüzden kurucu klinik teklifinde **fiyat kilidi yok**; yerine **24 ay boyunca liste fiyatından %20 indirim**. Zam yapılırsa kurucu kliniğin fiyatı da artar, ama hep %20 altında öder. Diğer maddeler aynı: ilk 10 klinik, 14 gün deneme + 3 ay ücretsiz, ücretsiz veri taşıma, ücretsiz dönemde isteyen öder.
+
+- **24 ay nereden başlar:** ilk ücretli dönemin başlangıcından (ADR-037 2026-12-01 eki). Ücretsiz dönemde ödeme yapılsa da ödenen dönem ücretsiz dönem bitince başladığı için 24 ay da o gün başlar; ücretsiz ayları yemez.
+- **Yıllık ödeme:** 24 ay içinde iki yıllık ödemenin ikisi de %20 indirimli; yıllık ödemenin pencere dışında kalan kısmına indirim yoktur (ADR-037 eki).
+- **Kesinti:** kilit olmadığı için 7 günlük pay kuralı kurucu teklifinde artık bir şeyi düşürmez; indirim penceresi takvimle işler (ödenen dönemin başı pencere içindeyse indirim).
+- **Fiyat kilidi özelliği** genel kod koşulu olarak kodda kalır (0 = yok); kurucu kodunda 0'dır.
+- **Tanıtım ve belgeler:** "2 yıl fiyat kilidi" yerine "2 yıl %20 indirim". Ekran etiketi "Kurucu klinik" kalır; kod adı seçilince ayrıca değişir.
+- **Uygulama:** dal `feature/kurucu-indirim-24-ay`, BE `2bdd22aa` `02d134cc`, FE `c8a89c15` `7f4f60f7`. Canlıda önce migration `AddDiscountCodeDurationMonths`, sonra kurucu kodu yönetici ekranından: %20, indirim süresi 24, komisyon 0, limit 10, ücretsiz ay 3, fiyat kilidi 0.

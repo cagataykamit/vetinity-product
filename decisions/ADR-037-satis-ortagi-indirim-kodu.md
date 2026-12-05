@@ -45,3 +45,46 @@ Ayrıntı ve uç sözleşmesi: backend `docs/SALES_PARTNER_DISCOUNT_API_CONTRACT
 **Mevcut akışta görülen, bu işte düzeltilmeyen riskler:** (a) panel finalize ucu ödemeyi sağlayıcıdan doğrulamadan aboneliği etkinleştiriyor; (b) süresi dolmuş denemede üst plana geçişte fark deneme penceresine göre oranlanıyor ve çekilen tutar 1 kuruşa iniyor.
 
 **Düzeltme (2026-10-24, backend dal `feat/bill-002-003`, backlog BILL-002/003; main'e alınmadı):** (a) panel finalize yalnız `Manual` sağlayıcı oturumunu etkinleştirir; iyzico/Stripe oturumunda 409 `Billing.ManualFinalizeNotAllowed` döner, etkinleştirme yalnız imzası doğrulanan webhook ile olur (sağlayıcıya sorgu eklenmedi). (b) Süresi dolmuş deneme/ücretli dönemde yükseltme hedef planın tam fiyatıyla çekilir, kod indirimi bu tutara uygulanır; oranlama yalnız etkin ücretli dönem içindeki yükseltmede kalır.
+
+## Ek (2026-11-29): Yıllık ödemede 2 ay hediye kalır
+
+2026-11-25'te yıllık ödemenin 6 ay ücretine ("yarı fiyat") indirilmesi istenmişti; kod yalnız dalda kaldı, canlıya çıkmadı. Kullanıcı kararı (2026-11-29): **"yarı fiyat" olmayacak, kural "2 ay hediye"**: yıllık ödemede 10 ay ücreti alınır, canlıdaki kural budur. `SubscriptionPricing.YearlyBilledMonths = 10` tek yerde kalır; katalog, panel özeti ve checkout tutarı aynı kuraldan okur. Tanıtımda kazanç metni sayfada bir kez yazılır ("Yıllık ödemede 2 ay hediye", Paketler'de dönem anahtarının yanında); kartlarda tekrar etmez. Dal `feature/gecis-destegi-herkese`: 6 ay commit'i ve onu geri alan commit birlikte durur (BE `2ca67f84`, `cdd9d552`); net etkisi yoktur.
+
+## Ek (2026-11-30): Koda ücretsiz ay ve fiyat kilidi
+
+Kurucu klinik teklifi (ADR-035 2026-11-30 eki) için indirim koduna iki isteğe bağlı koşul eklendi; mevcut kodlar etkilenmez (ikisi de 0):
+
+- **Ücretsiz ay** (0–12): kodla kayıt olan, hiç ödeme yapmamış kiracıya denemenin üstüne ödemesiz etkin dönem verir.
+- **Fiyat kilidi** (0–60 ay): kodun kullanıldığı andaki paket fiyatlarını sabitler; abonelik kesilince düşer.
+
+İndirim yüzdesi %0 olabilir (kurucu kod indirim değil, ücretsiz dönem ve kilit verir); komisyon %0 ile ortak Vetinity'nin kendisidir. Koşullar kullanım anında kopyalanır, sonradan kodu değiştirmek var olan kullanımları etkilemez. "Kodun geçerli sayılması" ve tek tip geçersiz yanıt kuralı (madde 5) değişmedi; kullanım limiti dolunca kod geçersizdir.
+
+## Ek (2026-12-01): İndirim süresi koda özel; yıllık ödemede pencere kuralı
+
+Kurucu klinik teklifi değişti (ADR-035 2026-12-01 eki: fiyat kilidi yerine 24 ay %20 indirim). Bunun için madde 3–4'teki sabit "ilk 12 ay" koda özel oldu:
+
+- **İndirim süresi (ay)** kod koşuludur: 1–36, varsayılan **12**. Mevcut kodların değeri 12'dir; davranışları değişmez. Kullanım anında koddan kopyalanır (yüzdeler gibi). Komisyon penceresi aynı süreyi izler.
+- **Pencere başlangıcı:** ilk tahsilatın karşılık geldiği **ücretli dönemin başlangıcı**. Normalde ödeme anıdır; kurucu klinik ücretsiz dönemde öderse ödenen dönem ücretsiz dönemin bitişinde başladığı için pencere de o gün başlar.
+- **Aylık:** dönem başlangıcı pencere içindeyse indirim tamdır (değişmedi).
+- **Yıllık (yeni kural):** yıllık ödemenin indirimi, ödenen yılın **pencere içinde kalan süresi oranında**dır. Gerekçe: madde 3'teki "yıllıkta tek tahsilat" kuralının amacı, bir yıllık ödemenin 12 ayı kapsadığı için indirimli sürenin 12 ayı aşmamasıydı ("yıllık satışta da 1 kerelik"). Oran kuralı bunu genelleştirir:
+  - 12 aylık kodda ilk yıllık ödeme tam indirimli, ikinci yıllık ödeme pencere dışında kalır → indirimsiz. Eski davranış korunur.
+  - 24 aylık kodda iki yıllık ödemenin ikisi de tam indirimli.
+  - Pencere sonunu aşan yıllık ödemede (ör. birkaç aylık ödemeden sonra yıllığa geçiş) indirim yalnız pencere içinde kalan kısma uygulanır; toplam indirimli süre koda yazılan süreyi aşmaz. Eski kurala göre bu durumda yıllık ödeme hiç indirim almıyordu; bu küçük değişiklik bilerek yapıldı (müşteri vaat edilen süreyi tam alır, fazlasını almaz).
+  - Paket yükseltme farkında da aynı oran uygulanır (yükseltilen kalan dönemin pencere içindeki kısmı).
+- **Komisyon:** tahsilatın dönemi pencereyle örtüşüyorsa net tutar üzerinden işlenir (eskisi gibi tek kural); kurucu kodunda komisyon %0.
+- **Uygulama:** dal `feature/kurucu-indirim-24-ay`. BE `2bdd22aa` (kod, migration `AddDiscountCodeDurationMonths`, testler), `02d134cc` (sözleşme §10); FE `c8a89c15` (abonelik), `7f4f60f7` (kod formu). Kural tek yerde: `DiscountRedemption.DiscountShare`.
+
+## Ek (2026-12-01, ikinci): Komisyon paket başına, süresi 12 ay
+
+Kullanıcı kararı (2026-12-01): satış ortağı komisyonu pakete göre olacak. Madde 2'deki tek komisyon yüzdesi ve 2026-12-01 ekindeki "komisyon penceresi indirim süresini izler" kuralı bununla değişir.
+
+- **Oranlar:** Temel **%20**, Profesyonel **%15**, Kurumsal **%10**. Yeni kodda bu değerler varsayılan gelir. Platform yöneticisi kod başına değiştirebilir. Oranlar kullanım anında koddan kopyalanır; kodu sonradan değiştirmek var olan kullanımları etkilemez. Mevcut kodların tek oranı üç pakete aynen taşınır (canlıda henüz kod yok).
+- **Hangi oran:** her tahsilat, o tahsilatın paketinin oranıyla hesaplanır. Paket değişirse sonraki tahsilatlar yeni paketin oranını alır. Yükseltme farkı tahsilatında yeni paketin oranı geçerlidir. Tahsilat kaydı paketi ve uygulanan oranı saklar.
+- **Taban (değişmedi):** kliniğin indirim sonrası gerçekten ödediği tutar, KDV hariç. Ücretsiz aylarda tahsilat olmadığından komisyon yoktur. İade edilen tahsilatın komisyonu düşer.
+- **Süre:** ilk tahsilatın ücretli dönem başlangıcından itibaren **12 ay**, kodun indirim süresinden **bağımsız**. Uygulama kararı: kullanıcı "12 ay" dedi; indirim süresi artık koda özel (1–36 ay) olduğundan komisyon ona bağlı kalsaydı uzun indirimli bir ortak kodu 12 aydan uzun komisyon öderdi.
+  - 24 aylık indirimli kodda komisyon 12. ayda biter, indirim sürer.
+  - 12 aydan kısa indirimli kodda komisyon 12 aya kadar sürer; bu tahsilatlar indirimsizdir.
+- **Yıllık ödeme:** tutarın tamamına aynı oran uygulanır. Komisyon tahsilatla hak edilir (madde 4'teki "tek seferlik" ile aynı). Yıllık ödemenin dönemi 12 ay içinde başlıyorsa tamamı komisyonludur; indirimdeki gibi oranlama yoktur.
+- **Ödeme:** ay sonunda, tahsil edilmiş (iptal edilmemiş) tutarlar üzerinden. Gerçek ödeme işletme açılınca başlar; sistem şimdiden hesaplayıp tutar. Ödeme sistem dışıdır (madde 8).
+- **Görünürlük (değişmedi):** yalnız platform yöneticisi. Kod formunda üç oran; tahsilat listesinde ve CSV'de paket ve uygulanan oran görünür. Klinik tarafında hiçbir şey görünmez.
+- **Uygulama:** dal `feature/komisyon-paket-bazli`. BE `6780ee8b` (sözleşme §11), `9ba7ab3e` (kod, migration `AddPlanCommissionRates`, testler); FE `664b8313` (kod formu, tahsilat listesi). Backend sözleşmesi `docs/SALES_PARTNER_DISCOUNT_API_CONTRACT.md` §11. Kural tek yerde: `DiscountRedemption.RecordCollection` (süre) ve `PlanCommissionRates` (paket oranı).
