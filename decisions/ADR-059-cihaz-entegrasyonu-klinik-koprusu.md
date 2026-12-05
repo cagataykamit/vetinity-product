@@ -139,3 +139,19 @@
 ## Açık sorular (kurucu, klinikte)
 
 Araştırma raporu bölüm 6'daki kontroller. Özellikle: VH3'ün istemci/sunucu rolü ve HL7 sürümü; MNCHIP mesaj belgesi; Regius konsolunun türü (CS-7/ImagePilot) ve DICOM hedef ayarına kimin erişebildiği; VH3 ve MNCHIP'in kayıtlı sonuçları sonradan yeniden gönderip gönderemediği (köprü bilgisayarı kapalıyken gelenler için).
+
+Pilot klinikteki cihaz fotoğraflarından öğrenilenler (2026-12-04):
+
+**MNCHIP Pointcare V3** (Tianjin MNCHIP):
+- Arkada RJ45 ağ girişi var.
+- LIS ekranında "TCP SOCKET / HTTP POST" seçimi, Target IP ve Target Port alanları ile bir "Bağlan" düğmesi var. Yani **cihaz istemcidir**: köprünün ham TCP dinleyicisine (5100) bağlanır ve bağlantıyı açık tutar. Köprü bu kullanımı destekliyor ve test ediyor.
+- Mesaj biçimi hâlâ bilinmiyor. İlk gerçek sonuç köprüde ham saklanacak; ayrıştırıcı ona göre yazılacak (INT-012).
+
+**Hasvet VH3** (üretici URIT Medical; yazılım V8.68.220520, kitaplık Vet V8.50):
+- Arkada RJ45, iki seri port (DB9) ve USB var.
+- LIS/iletişim ekranı henüz görülmedi; istemci/sunucu rolü ve HL7 sürümü hâlâ açık.
+- Numune kimliği 8 haneli ve kendiliğinden artıyor ("Sonraki Kimlik: 00000223"). Bu yüzden:
+  - Eşleştirme baştaki sıfırları atar.
+  - Girilen numaranın bir fazlası hiçbir zaman geçerli numara sayılmaz; tüm aralık test edildi.
+
+**Ağ:** cihazlar 192.168.1.x ağında. Köprü bilgisayarına sabit IP verilmesi kurulum notuna eklendi, çünkü bilgisayar her gün kapanıp açılıyor.
