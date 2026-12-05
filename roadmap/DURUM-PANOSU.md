@@ -1,6 +1,6 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-12-06 00:15 (durum panosu oturumu; 00:11 API yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Son güncelleme:** 2026-12-06 00:30 (durum panosu oturumu; SMTP parolası yenilendi, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
 > **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): API `c7addf5e` (2026-12-06 00:11), panel `main-DAOIXTWF.js` ve `styles-22WSFALZ.css` (FE main `8be0410d`, 2026-12-05 22:20; yalnız stil değişti), klinik sitesi `main-2CGNKZJK.js` (18:10), portal `main-ZOGX6TUK.js` (17:40). BE ve FE main origin'de. Son sürüm notu (2026-12-05'te belge deposu eşitlenmeden önce) origin'de [2026-11-30 yayın adayı](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); 12-01…12-03 yayınları koordinatörün iş sırası notunda (depo dışında); ürün belgeleri `C:\wt\main-docs` yerel main'de 27 commit ileride, origin'e gönderilmedi. Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
@@ -213,7 +213,7 @@ Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 0
 7. ~~Virüs taraması~~ Yapıldı (2026-11-16 03:47): ClamAV 1.5.4 sunucuda, tarama açık.
 8. Canlıdan gerçek e-posta (davet, hatırlatma, parola sıfırlama) gidişi denenmedi.
 9. Hukuki metinlerdeki yer tutucular dolduruldu (2026-11-23, taraf "Vetinity", canlıda 09:45). Şahıs işletmesi unvanı ve vergi numarası gelince yalnız taraf adı yazılır.
-10. SMTP uygulama parolasını döndürmek (Gmail parolası daha önce sızmıştı). Sunucu betiği hazır (koordinatör, 2026-12-05); kalan iş kullanıcıda.
+10. ~~SMTP uygulama parolasını döndürmek~~ Yenilendi 2026-12-06 ~00:25: kullanıcı betikle girdi, API yeniden başladı, Gmail girişi ve deneme e-postası başarılı (koordinatör). Kalan: kullanıcı eski uygulama parolalarını Google hesabından silecek.
 11. Pilot açılışında kiracının hatırlatma ayarlarında e-posta kanalı, randevu ve aşı hatırlatmasını açmak (şu an kapalı; canlıda hiç uygulama e-postası gitmedi).
 12. Rol bazlı testleri canlıda yapmak (yeni izinler için 2026-11-23'te çıkış-giriş yapıldı).
 13. ~~Alan adı geçişi (ADR-033)~~ Yapıldı: www, panel, portal, api canlı; www'deki panel yolları panel.vetinity.com'a 301 ile yönleniyor (2026-12-05 pano kontrolü). WEB-008 (tanıtımın ayrı derlemesi) ayrı iş olarak kalır.
