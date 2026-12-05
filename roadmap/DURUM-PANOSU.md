@@ -14,7 +14,7 @@ Durum etiketleri: Canlıda · Canlıda (kısmen) · Main'de, canlıya çıkmadı
 |---|---|---|---|---|---|
 | P0 | 27 | 27 | 0 | 0 | 0 |
 | P1 | 105 | 102 | 1 | 1 (MOBILE-002 geliştiriliyor) | 1 |
-| P2 | 64 | 32 | 10 | 17 (7 planlı, 10 araştırılacak) | 5 |
+| P2 | 65 | 32 | 10 | 18 (8 planlı, 10 araştırılacak) | 5 |
 | P3 | 11 | 0 | 1 | 9 (2 planlı, 7 araştırılacak) | 1 |
 
 P4: 28 madde ve 5 ticari karar, rakipte olup bizde olmayanlar; kullanıcı önceliklendirecek (aşağıda [P4](#p4-şu-an-olmayanlar-28-madde-kullanıcı-önceliklendirecek)).
