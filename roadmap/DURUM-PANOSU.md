@@ -1,7 +1,7 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-11-24 10:35 (durum panosu oturumu; klinik sitesi dört tasarım yayını, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
-> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): backend `6d6542ec` (2026-11-23 14:24), panel, tanıtım ve klinik sitesi `b71bcc55` (`main-Y7WFL47T.js`; 2026-11-24 10:25), portal `498bafa9` (`main-4X6GMUJ7.js`; 2026-11-23 09:45). [Sürüm notu](../release-notes/2026-11-24-klinik-sitesi-dort-tasarim.md). Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
+> **Son güncelleme:** 2026-12-05 23:00 (durum panosu oturumu; durum sorusu için yeniden tarama: sunucu, git, koordinatör notları). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): API `56c2d4f9` (2026-12-04 19:55), panel `main-DAOIXTWF.js` ve `styles-22WSFALZ.css` (FE main `8be0410d`, 2026-12-05 22:20; yalnız stil değişti), klinik sitesi `main-2CGNKZJK.js` (18:10), portal `main-ZOGX6TUK.js` (17:40). BE ve FE main origin'de. Son sürüm notu origin'de [2026-11-30 yayın adayı](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); 12-01…12-03 yayınları koordinatörün iş sırası notunda (depo dışında); ürün belgeleri `C:\wt\main-docs` yerel main'de 27 commit ileride, origin'e gönderilmedi. Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
 **Pilot klinik henüz canlıda değil** (kullanıcı, 2026-11-19). Kullanıcı E-vet aktarmasını canlıda kendisi denedi ve aktardı; pilot kliniğe henüz verilmedi. "Canlıda" etiketi kodun yayında olduğunu söyler, klinikte kullanıldığını değil.
@@ -14,8 +14,8 @@ Durum etiketleri: Canlıda · Canlıda (kısmen) · Main'de, canlıya çıkmadı
 |---|---|---|---|---|---|
 | P0 | 27 | 27 | 0 | 0 | 0 |
 | P1 | 105 | 102 | 1 | 1 (MOBILE-002 geliştiriliyor) | 1 |
-| P2 | 64 | 30 | 10 | 19 (9 planlı, 10 araştırılacak) | 5 |
-| P3 | 11 | 0 | 0 | 10 (3 planlı, 7 araştırılacak) | 1 |
+| P2 | 64 | 32 | 10 | 17 (7 planlı, 10 araştırılacak) | 5 |
+| P3 | 11 | 0 | 1 | 9 (2 planlı, 7 araştırılacak) | 1 |
 
 P4: 28 madde ve 5 ticari karar, rakipte olup bizde olmayanlar; kullanıcı önceliklendirecek (aşağıda [P4](#p4-şu-an-olmayanlar-28-madde-kullanıcı-önceliklendirecek)).
 
@@ -82,6 +82,39 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Pilot kiracı kalıcı silindi (kullanıcı kararı): canlıdaki tek klinik kiracısı, E-vet aktarması dahil (138.020 satır, 1 kullanıcı). Canlıda yalnız Platform kiracısı kaldı; pilot klinik aynı e-postayla sıfırdan kaydolup içe aktarmayı kendisi yapacak | Silme aracı BE `feature/kiraci-kalici-silme` (+3: `purge-tenant` komutu), main'e alınmadı | Yapıldı (2026-11-23 ~12:37) | Öncesi yedek 12:35 (komut ve sorgu DB `.bak` sunucuda görüldü). Satır sayısı ve kalan kiracı koordinatör bildirimi; DB'de ben okumadım |
 | Giriş sayfaları L-01 A (sabah onaysız çıkan A2 geri alındı); tanıtım telefon T-03 B "Günün saatleri"; T-02 güncel ürün görselleri; yapay zekâ tanıtımı ve paket kredisi satırı; olumlu dil ([ADR-035](../decisions/ADR-035-paketler-ve-fiyat.md) eki: "bizde yok" cümleleri kalktı, kırmızı çarpı kaldı); SSS "Nasıl destek alırım?" | BE `6d6542ec`, panel/tanıtım `143e1385`, docs `c53348d` | Canlıda (2026-11-23 ~14:25) | Migration yok. Canlıda girişle denenmedi ([sürüm notu](../release-notes/2026-11-23-giris-a-tanitim-telefon-yapay-zeka.md)) |
 | Klinik sitesi dört tasarım (Modern, Zarif, Samimi, Doğal) kendi düzenleriyle geri geldi, K-01 düzeltmeleri her birinde (kullanıcı kararı: tek görünüm yok) | Panel/site `b71bcc55`, docs `ff7644e` | Canlıda (2026-11-24 10:25) | Migration yok. Yayınlanmış klinik sitesi olmadığı için gerçek sitede ve site oluşturucuda tarayıcıda görülmedi ([sürüm notu](../release-notes/2026-11-24-klinik-sitesi-dort-tasarim.md)) |
+| Klinik sitesi: online randevu kapalıyken girişte "Ara · numara" | Panel/site `c872ba21` | Canlıda (2026-11-24, 2. yayın) | Üst çubuk ve hizmet ayrıntısında hâlâ "Hemen ara" ([sürüm notu](../release-notes/2026-11-24-klinik-sitesi-giris-ara-numara.md)) |
+| Deneme kaydı: eksik alanlar adlarıyla, onay kutusu hizası; robot kontrolü (Turnstile) geçici kapalı | Panel `b071ce53` | Canlıda (2026-11-26) | Doğru Turnstile gizli anahtarı girilince açılacak (kullanıcı) ([sürüm notu](../release-notes/2026-11-26-kayit-formu-eksik-alan.md)) |
+| e-Belge entegratör kartı yerleşimi | Panel `69688b10` | Canlıda (2026-11-28) | [sürüm notu](../release-notes/2026-11-28-e-belge-yerlesim.md) |
+| Ayarlar › Yapay zekâ (klinik açar/kapatır, kullanım); Kolayvet'ten geçiş; kayıt sonrası otomatik giriş; lab Değerlendir; Bugün grup kartları; demo klinik komutu | BE `6358a6d6`, panel `2db3001d` | Canlıda (2026-11-28) | Migration `AddClinicAiAcknowledgement`, yedek 16:22. Kayıt sonrası giriş ve AI ayarları canlıda tarayıcıda denenmedi ([sürüm notu](../release-notes/2026-11-28-ai-ayari-kolayvet-kayit-lab.md)) |
+| Süreç denetimi P1'leri ve kararsız P2/P3'ler; Paketler: yıllıkta 2 ay hediye, "+ KDV", geçiş desteği tüm paketlerde ücretsiz | BE `d326ecdc`, panel `d3159aaa` | Canlıda (2026-11-29) | [sürüm notu](../release-notes/2026-11-29-denetim-duzeltmeleri-paketler.md) |
+| Toplu yayın: denetim A (ücret, lab test kataloğu, stok sayımı; [ADR-056](../decisions/ADR-056-ucret-lab-stok-sureci.md)), denetim B (hızlı kayıt, kısırlaştırma üç durumlu, KVKK anonimleştirme [ADR-055](../decisions/ADR-055-kvkk-musteri-anonimlestirme.md), gerekçeli "Yine de kaydet", yatış ilaç çizelgesi, bakım talimatı e-postası), Kolayvet denetimi (aşı kayıpları, gecikmiş aşıların tümü görünür), denemede içe aktarma sınırı kalktı, kurucu klinik | `release/denetim-2026-11-30` main'de, canlı sürümün atası | Canlıda (2026-11-30/12-01) | 9 migration; kısırlaştırma "Hayır" → Bilinmiyor dönüşümü veri değiştirir ([sürüm notu](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); not "yayın adayı" olarak kaldı) |
+| Tek tık WhatsApp hatırlatma (Randevular › Hatırlatmalar, hasta kartında aşı satırı) | BE `8f280578`, panel `72ba828b` | Canlıda (2026-12-01 12:20) | Migration `AddWhatsAppReminderSends`, yedek 12:16 (koordinatör notu) |
+| Tanıtım: anlatılmayan özellikler eklendi; sitede başka firma ve program adı yazılmaz | Panel `8f513f4b` | Canlıda (2026-12-01 12:35) | Koordinatör notu: canlıda rakip adı 0 |
+| Otomatik WhatsApp, kliniğin kendi Meta hesabı ([ADR-057](../decisions/ADR-057-whatsapp-cloud-api-klinik-hesabi.md)); kiracı kapatma ve kalıcı silme önlemleri ([ADR-058](../decisions/ADR-058-kiraci-kapatma-ve-kalici-silme-onlemleri.md), TRIAL-010); denetim P3 | BE `c3424768`, panel `a0b783f2`, portal `main-XFJWGZNW.js`, docs `3a0b5d6` | Canlıda (2026-12-01 19:03) | Migration `AddWhatsAppCloudApi`, `AddTenantClosureAndDeletionRequests`, yedek 19:02. Gerçek Meta hesabıyla gönderim ve `purge-tenant` Linux'ta denenmedi (koordinatör notu) |
+| Kurucu klinik: 24 ay %20 indirim (kod ILK10, kart başlığı "Açılış teklifi"), koda özel indirim süresi | BE `02d134cc`, panel `3317682c`, docs `871a9f6` | Canlıda (2026-12-01 20:48) | Migration `AddDiscountCodeDurationMonths`, yedek 20:48. Canlıda kod tanımlı değil: ILK10'u kullanıcı yönetici ekranından açacak |
+| Satış ortağı komisyonu paket başına (Temel %20, Profesyonel %15, Kurumsal %10; 12 ay) | BE `9ba7ab3e`, panel `664b8313`, docs `24cc859` | Canlıda (2026-12-02 00:14) | Migration `AddPlanCommissionRates`, yedek 00:14 ([ADR-037](../decisions/ADR-037-satis-ortagi-indirim-kodu.md) eki) |
+| İçe aktarma: numaralı yönerge, Kolayvet ayrıntılı hasta listesi yolu; `clear-example-clinic` komutu; örnek veri rozeti ve uyarısı, aktarım notları görünümü | BE `7d63935b`, panel `3a0a618e` | Canlıda (2026-12-02 14:03 ve 14:45) | Sürüm notu yok |
+| Pilot klinik Kolayvet aktarımı: 52 müşteri, 61 hasta, 318 aşı (23 bilerek atlandı), 9 randevu, başarısız 0; Kolayvet ile karşılaştırmada fark 0 (tek eksik aşı elle eklendi) | — | Tamamlandı (2026-12-02 16:18) | Geri alma 2026-12-17 16:18'e kadar açık. Hatırlatmalar kapalı. Hekime verilebilir; notlar: 9 randevu 10:00 varsayılan, 1 aydan eski gecikmişler Excel listesinde, Kolayvet'e artık kayıt girilmesin (koordinatör notu) |
+| Kolayvet aşı dozu kuralı ve hasta notları | BE `228e0ee6` | Canlıda (2026-12-02 16:14) | Migration yok |
+| Aşı zinciri gelecek plan; takvimde saatsiz aşılar düğmesiz; klinik adresleri; deneme kayıtları; kiracıda "iç hesap" işareti | BE `6d82ad53`, panel `4916a728` | Canlıda (2026-12-02 21:55) | Migration `AddTenantIsInternal`, yedek 21:39. Vetinity Demo iç hesap işaretlendi |
+| Web sayfası sihirbazı: önce tasarım, sonra marka | Panel `b8eb3201` | Canlıda (2026-12-02 23:00) | Kullanıcı görünümü onayladı |
+| Klinik sitesi ve sihirbaz düzeltmeleri (12:45, 13:20, 14:05, 18:10): site başlıkları ve boyutu, logo görünümü, "Diğer" menüsü, kısa ortalı alt sayfa başlığı, son adımda Yayınla, anlaşılır randevu nedenleri, son 3 site sürümü saklanır | FE `59f92e8b`…`66e6268f`, BE `2a9080b3` | Canlıda (2026-12-03) | Logo kaybının kök nedeni düzeltildi; kullanıcı logoyu yeniden yüklemeli |
+| Portal: randevu başlığı logo görünümüne uyar; giriş kodu mesajı; hizalama ve "Siteyi aç" | BE `44985ac7`, `5654f7fd`, FE `0467999b`, `3d23bad4`, `3585dc9a` | Canlıda (2026-12-03 14:20, 17:40) | "Siteyi aç" 1280 px altında yalnız simge; her ekranda yazılı gösterilmesi öneriliyor |
+| Yerinde köprüler 1–5: sihirbazda online randevu anahtarı, Talepler boş durumu, Ayarlar'da özellik durum etiketleri, aşı sonrası hatırlatma uyarısı | FE `2ff4732f`, BE `ea9aeab5`, FE `3c71f26f` | Canlıda (2026-12-03 14:45, 15:05) | Migration yok |
+| Portal daveti akışta (PORTAL-009): yeni müşteride davet kutusu, toplu davet yalnız hiç davet almamışa; Sekreter ve Veteriner davet edebilir | BE `1ccaf47d`, `1bb8296f`, FE `cacdf18d` | Canlıda (2026-12-03 15:30, 16:30) | Seed: `OwnerPortal.Invite` 4 rol bağı |
+| Portalda lab ve görüntüleme sonuçları, hekim "Sahibiyle paylaş" (PORTAL-012; ADR-031 AK-8 eki) | BE `1bb8296f`, FE `5dbbeabe` | Canlıda (2026-12-03 16:30) | Migration `AddOwnerResultShares`, yedek 16:25. Belge dalı yalnız yerel main-docs'ta |
+| Demo: portal vitrini müşterisi, gerçekçi röntgen ve notları, gece sıfırlama (her gün 05:00, `/etc/cron.d/vetinity-demo-sifirla`), demo talep birikmesi düzeltmesi | BE `35882313`, `04000d37`, `d89f0cc8` (yalnız DbMigrator) | Canlıda (2026-12-03 17:25–18:50); **gece sıfırlama 12-04 ve 12-05 05:00'te başarısız** | Günlükte iki gece de "bitti" yok: DbMigrator `seed-demo-clinic` `UX_Visits_TenantId_PetId_Active` benzersiz indeksinde çift kayıt hatasıyla düşüyor; ayrıca betik `api.env` 13. satırını kabuk komutu gibi okuyor. Demo verisi 12-03 18:49'dan beri sıfırlanmadı (pano taraması 2026-12-05) |
+| Muhasebe menü adı: "Para" → "Muhasebe", "Ödemeler" → "Tahsilatlar", Kasa başa | FE `bb92f005` (main `7ca4d6d7`) | Canlıda (2026-12-03 21:02) |  |
+| Gider kaydı (M1) ve gelir-gider raporu (M2), her pakette | BE `cc844534`, FE `f6c08a9b` (main `7ca4d6d7`); belge `docs/gider-kaydi-backlog` `f0e2d84` (main-docs yerel) | Canlıda (2026-12-03 21:02) | Migration `AddExpenses`, yedek 21:00; seed 3 yeni izin. Canlıda girişle denenmedi |
+| Banka ve POS hesapları (M3, FIN-012) | BE `c7bf19a0`, FE `7b50106e`; belge `docs/banka-pos-backlog` `3066c9d` (main-docs yerel `5489ea8`) | Canlıda (2026-12-04 10:20) | Migration `AddBankAndPosAccounts`, yedek 10:18. Canlıda girişle denenmedi |
+| Müşteri hesap ekstresi (M4, FIN-013) | BE `75ea4d04`, FE `c482f4e4`; belge `docs/musteri-ekstresi-backlog` `7b3e949` (main-docs yerel) | Canlıda (2026-12-04 12:08) | Migration yok. Canlıda girişle denenmedi |
+| Kalan muhasebe eksikleri: M6 mali müşavir dökümü, M7 borç vadesi ve hatırlatma, M5 tedarikçi cari (E8 ile) | Analiz `docs/muhasebe-esik-analizi` `65dba79` (main-docs yerel) | Sırada | Önce cihazların klinikte tek tek bağlanması, sonra M6, M7, M5 (koordinatör notu; cihaz entegrasyonu öncelikli) |
+| Cihaz entegrasyonu ([ADR-059](../decisions/ADR-059-cihaz-entegrasyonu.md); kliniğe kurulan köprü programı bizde). Pilot klinik cihazları: MNCHIP biyokimya, Hasvet VH3 hemogram, Regius Σ II CR | BE `56c2d4f9`, FE `1f0e12b8`, `8543d9d1` | Canlıda (2026-12-04 19:55; köprü kurulum paketi 20:20) | Migration `AddDeviceIntegration`. Köprü 0.1.1 kurulum paketi panelden indirilir (Ayarlar › Cihazlar ve köprü). Gerçek cihaz bağlantısı klinik bilgisi bekliyor (koordinatör bildirimi) |
+| Geniş ekran: panel 27" ekranda tüm alanı kullanır ve büyür, tanıtım sitesi orantılı büyür | FE `d9a87dd5` (`feature/genis-ekran`) | Canlıda (2026-12-05 21:25) | Yalnız stil; canlı stil dosyası değişti (sunucuda görüldü) |
+| Tanıtım: önerilen paket kartı hizası; büyük ekranda giriş sayfası kayması | FE `8be0410d` | Canlıda (2026-12-05 22:25) | Canlı stil dosyası değişti (sunucuda görüldü) |
+| Veteriner bul sayfasında üst çubuk hizası | FE `5964b417` | Canlıda (2026-12-05 22:36) | Site servisi 22:36'da yeniden başladı (sunucuda görüldü) |
+| Veteriner bul: koyu tema ve tema düğmesi; tercih tanıtım sitesiyle ortak, Windows ayarını artık izlemez | FE `5d03af47` (main `8340464d`) | Canlıda (2026-12-05 ~22:53) | Site servisi 22:53'te yeniden başladı (sunucuda görüldü); panel derlemesi değişmedi |
+| PORTAL-013: yatıştaki hastayı kamera bağlantısıyla izleme (Vetinity görüntü almaz) | Belge `docs/portal-yatis-kamera` (main-docs yerel) | Planlandı (P2) |  |
 | WhatsApp otomatik kanal araştırması | — | Karar bekliyor | Araştırma bitti, ADR yazılacak (koordinatör bildirimi 2026-11-23) |
 
 Taslak dallar (main'e alınmaz, bilgi için): FE `taslak/hesabi-kapat` (CHECKOUT-001 tasarımı; uygulandı, canlıda), `taslak/vital-olcumu` (HOSP-004, B seçildi), `claude/raporlar-tasarim-7ebf18` (Rapor Merkezi taslakları, B uygulandı), `taslak/klinik-web-sayfasi` (kliniğe özel web sayfası sihirbazı), `taslak/ozellik-tablosu`, `taslak/talep-baslik`.
@@ -128,7 +161,28 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 **Pilot verisi**
 1. ~~Pilot verisinde 9 gündür açık kalmış eski bir geliş kaydı.~~ Konu kapandı: pilot kiracı 2026-11-23 ~12:37 kalıcı silindi (yedek 12:35).
 2. Pilot klinik aynı e-postayla yeniden kaydolup E-vet içe aktarmasını kendisi yapacak; ürün adı sözlüğü ve aktarma düzeltmeleri bu yeni aktarmada denenmiş olur.
-3. Silme aracı (`purge-tenant`, BE `feature/kiraci-kalici-silme`) main'e alınmadı.
+3. ~~Silme aracı main'e alınmadı.~~ Kalıcı silme önlemleriyle canlıda (2026-12-01 19:03, ADR-058); Linux'ta denenmedi.
+4. Pilot klinik 2026-11-27'de canlıda kaydoldu; örnek veri 2026-12-02 temizlendi; aktarım Kolayvet aşı dozu düzeltmesini bekliyor.
+
+**2026-11-24…12-02 yayınlarından kalanlar**
+1. Turnstile (robot kontrolü) kapalı: doğru gizli anahtar girilip açılacak (kullanıcı); 400 yanıtındaki hata kodları günlüğe yazılmıyor.
+2. Kurucu indirim kodu ILK10 canlıda tanımlı değil (kullanıcı yönetici ekranından açacak).
+3. Gerçek Meta hesabıyla otomatik WhatsApp gönderimi denenmedi; kliniğin ayrı numarası ve şirket kaydı bekleniyor.
+4. Klinik sitesinde üst çubuk ve hizmet ayrıntısında "Hemen ara" kaldı.
+5. `date-input-datetime` testi gece yarısına yakın kırılıyor (CI düzeltmesi `077ce2e6` main'de); 00:xx'te "Önceki saat" değeri değiştirmiyor (ürün davranışı, bakılacak).
+6. Kayıt sonrası otomatik giriş, AI ayarları, paketler sayfası ve Kolayvet gerçek dosyası canlıda denenmedi.
+7. 2026-11-30 notu "yayın adayı" olarak kaldı; 12-01 ve 12-02 yayınlarının sürüm notu yazılmadı.
+8. Koordinatörün karar listesi (`karar-bekleyenler-2026-11-30.md`, depo dışında): oda indirimi, SMS modeli, AI ek kredi satışı, P4 önceliklendirme ve diğerleri.
+
+**2026-12-03 devrinden kalanlar**
+0. Demo gece sıfırlaması 12-04 ve 12-05'te başarısız (ayrıntı "Şu an yürüyenler"de, koordinatöre iletildi).
+1. `C:\wt\main-docs` yerel main origin'den ayrışık (2026-12-05: 39 ileri, 26 geri): ADR-045 eki, portal davet/sonuç belgeleri, PORTAL-013, muhasebe analizi gönderilmedi. Ayrışma çözülmeli.
+2. ADE Endüstriyel test kiracısı: kullanıcı panelden kapatacak; kalıcı silme en erken kapanış + 30 gün (~2027-01-02, ADR-058).
+3. Demo: sitedeki Vetinity logosunu kaldırmak (Web sayfam › Marka › Yayınla); aydınlatma metnindeki telefon ve adresi uydurma bilgiyle değiştirmek; 5 eski bölüm başlığını boşaltıp yayınlamak (kullanıcı).
+4. Satış ortağı panel girişi için daveti ve portal demo hesabının parolasını kullanıcı koyacak.
+5. Sitede kullanıcı sihirbazdan kendi sitesine gidemediğini söyledi: "Siteyi aç" 1280 px altında yalnız simge.
+6. Arşivlenmemiş eski oturumların durumu devirde kontrol edilmedi (bakanlik-ats-basvuru, paketler-tasarim, takvim-saatsiz-asilar, bigg-basvuru, kolayvet-karsilastirma, kolayvet-asi-kurali, site-tasarim-once, aktarim-notlari-gorunum, asi-fazlasi-tartisma, gecis-destegi-ucretsiz).
+7. Gider kaydı oturumunun bildirimleri eski koordinatöre gidiyor; yeni koordinatör dallardan izleyecek.
 
 **Yerel temizlik (acele yok)**
 1. `.claude/launch.json`'da biriken deneme girdileri; `C:wt` altındaki birleşmiş worktree'ler (silmeden önce her birinde `git status` boş olmalı); yerel dev DB'deki deneme verileri (5 örnek ilaç kaydı dahil). `seed-dev-drug-guide` yalnız Development içindir, canlıda çalıştırılmaz.
@@ -137,7 +191,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 ## Kullanıcının onayını bekleyenler
 
 **Canlıya çıkış**
-Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25, 2026-11-24 10:25 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
+Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25, 2026-11-24 10:25, 11-24 2. yayın, 11-26, 11-28 (iki), 11-29, 11-30/12-01 toplu, 12-01 12:20, 12:35, 19:03, 20:48, 12-02 00:14, 14:03, 14:45, 16:14, 21:55, 23:00, 2026-12-03 12:45, 13:20, 14:05, 14:20, 14:45, 15:05, 15:30, 16:30, 17:25, 17:40, 18:10, 18:50, 21:02, 2026-12-04 10:20, 12:08, 19:55, 20:20, 2026-12-05 21:25, 22:25, 22:36, ~22:53 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
 
 **Ürün kararı**
 1. ~~RECORD-006 / ADR-043~~ Karar verildi (2026-11-14, Fable önerileri kabul). ADR dalı `docs/adr043-fable-degerlendirme` main'e alınmadı; kodlama "Şu an yürüyenler"de.
@@ -163,6 +217,12 @@ Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 0
 11. Pilot açılışında kiracının hatırlatma ayarlarında e-posta kanalı, randevu ve aşı hatırlatmasını açmak (şu an kapalı; canlıda hiç uygulama e-postası gitmedi).
 12. Rol bazlı testleri canlıda yapmak (yeni izinler için 2026-11-23'te çıkış-giriş yapıldı).
 13. Alan adı geçişi (ADR-033): kullanıcı söyleyince; WEB-008 buna bağlı.
+14. Cloudflare Turnstile gizli anahtarını doğru girip robot kontrolünü açmak (2026-11-25'ten beri kapalı).
+15. Kurucu indirim kodu ILK10'u platform yönetiminden tanımlamak.
+16. WhatsApp otomatik gönderim için şirket kaydı ve Meta doğrulaması (ADR-057).
+17. ~~Muhasebe menü adı görünüm onayı~~ Canlıda 2026-12-03 21:02.
+18. ADE Endüstriyel test kiracısını panelden kapatmak.
+19. Demo sitesi: logo, aydınlatma metni bilgileri, eski bölüm başlıkları; satış ortağı daveti ve portal demo parolası.
 
 ## Dış yanıt bekleyenler
 
@@ -175,7 +235,7 @@ Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 0
 | BirFatura | Entegrasyon başvurusu | Yanıt bekleniyor (2026-11-12 yeniden gönderildi) |
 | Sovos (Digital Planet) | İş ortaklığı | Yanıt bekleniyor (2026-11-10'dan beri) |
 | Apple / Google | Geliştirici hesapları | Ertelendi (2026-11-15, masraf yok) |
-| Tarım ve Orman Bakanlığı | HBS web servis sorusu (ADR-036 D9); ruhsatlı ürün listesi izin talebi (ADR-049) | Gönderildi (2026-11-16, CİMER, başvuru türü "İstek"): HBS web servisi ve ruhsatlı veteriner ilaçları listesinin kullanım izni tek yazıda. Yanıt bekleniyor (en geç 30 gün) |
+| Tarım ve Orman Bakanlığı | HBS web servis sorusu (ADR-036 D9); ruhsatlı ürün listesi izin talebi (ADR-049) | Gönderildi (2026-11-16, CİMER, başvuru türü "İstek"): HBS web servisi ve ruhsatlı veteriner ilaçları listesinin kullanım izni tek yazıda. Yanıt bekleniyor (en geç 30 gün) 2026-11-28: yanıt geldi; ATS ve e-Reçete işlem prosedürü ve iş planı başvurusu CİMER'e gönderildi, yanıt bekleniyor |
 
 ## Öncelik başına durum
 
@@ -283,7 +343,7 @@ Geliştiriliyor: 1 · Canlıda (kısmen): 1 · Canlıda: 102 · Ertelendi: 1
 | [PORTAL-006](../backlog/feature-backlog.md#portal-006--portal-kimliği-davet-ve-müşteri-bağı) | Portal kimliği, davet ve müşteri bağı | Canlıda |  |
 | [PORTAL-007](../backlog/feature-backlog.md#portal-007--portal-kvkk-sürümlü-kabul-bildirim-tercihi-veri-talebi) | Portal KVKK: sürümlü kabul, bildirim tercihi, veri talebi | Canlıda |  |
 | [PORTAL-008](../backlog/feature-backlog.md#portal-008--portal-api-ayrımı-ve-kiracı-izolasyonu) | Portal API ayrımı ve kiracı izolasyonu | Canlıda | Çapraz kiracı test kapsamı doğrulanmadı |
-| [PORTAL-009](../backlog/feature-backlog.md#portal-009--klinik-panelinde-portal-yönetimi) | Klinik panelinde portal yönetimi | Canlıda |  |
+| [PORTAL-009](../backlog/feature-backlog.md#portal-009--klinik-panelinde-portal-yönetimi) | Klinik panelinde portal yönetimi | Canlıda | 2026-12-03: davet akışta, toplu davet, Sekreter ve Veteriner de davet eder |
 | [PORTAL-010](../backlog/feature-backlog.md#portal-010--portal-bildirimleri-e-posta-whatsapp-bağlantısı-push) | Portal bildirimleri (e-posta, WhatsApp bağlantısı, push) | Canlıda |  |
 | [PORTAL-011](../backlog/feature-backlog.md#portal-011--portal-hesabını-silme-self-servis) | Portal hesabını silme (self-servis) | Canlıda | Migration 2026-11-10 canlı kurulumda uygulandı |
 | [TIMELINE-001](../backlog/feature-backlog.md#timeline-001--hasta-timeline) | Hasta timeline | Canlıda |  |
@@ -339,18 +399,18 @@ Geliştiriliyor: 1 · Canlıda (kısmen): 1 · Canlıda: 102 · Ertelendi: 1
 
 ## P2 (65 madde)
 
-Planlandı: 10 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30 · Ertelendi: 5
+Planlandı: 8 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 32 · Ertelendi: 5
 
 | Kimlik | Başlık | Durum | Not |
 |---|---|---|---|
 | [UX-009](../backlog/feature-backlog.md#ux-009--menü-görünümünün-son-hali-satırlar-netleşince) | Menü görünümünün son hali (satırlar netleşince) | Planlandı |  |
 | [APPT-023](../backlog/feature-backlog.md#appt-023--sms-bildirimleri) | SMS bildirimleri | Planlandı |  |
 | [INT-003](../backlog/feature-backlog.md#int-003--sms-entegrasyonu) | SMS entegrasyonu | Planlandı | Deneme dalında ertelendi olarak işaretleniyor (SMS deneme kaydından çıkarıldı) |
-| [INT-004](../backlog/feature-backlog.md#int-004--whatsapp-entegrasyonu) | WhatsApp entegrasyonu | Planlandı |  |
+| [INT-004](../backlog/feature-backlog.md#int-004--whatsapp-entegrasyonu) | WhatsApp entegrasyonu | Canlıda | 2026-12-01: tek tık (12:20) ve otomatik Meta Cloud API (19:03, ADR-057). Gerçek Meta hesabıyla denenmedi |
 | [INT-006](../backlog/feature-backlog.md#int-006--pos-ve-online-ödeme) | POS ve online ödeme | Planlandı |  |
 | [WEB-008](../backlog/feature-backlog.md#web-008--tanıtım-sitesinin-ayrı-derlemesi-ve-çerezsiz-ziyaret-sayacı) | Tanıtım sitesinin ayrı derlemesi ve çerezsiz ziyaret sayacı | Planlandı | Sıraya alındı (kullanıcı 2026-11-22, sıra 4) |
 | [TIER-011](../backlog/feature-backlog.md#tier-011--hekim-mobil-uygulaması) | Hekim mobil uygulaması | Planlandı |  |
-| [TRIAL-010](../backlog/feature-backlog.md#trial-010--kiracı-kapatma-ve-veri-imha-akışı) | Kiracı kapatma ve veri imha akışı | Planlandı | Yeni (2026-11-23 hukuki metin denetimi) |
+| [TRIAL-010](../backlog/feature-backlog.md#trial-010--kiracı-kapatma-ve-veri-imha-akışı) | Kiracı kapatma ve veri imha akışı | Canlıda | 2026-12-01 19:03 (ADR-058). `purge-tenant` Linux'ta denenmedi |
 | [TIER-012](../backlog/feature-backlog.md#tier-012--iys-ve-tarbil-araştırması) | İYS ve Tarbil araştırması | Planlandı | Araştırma bitti, ADR-046 kabul; ticari ileti gönderimi canlıda kapalı |
 | [PORTAL-005](../backlog/feature-backlog.md#portal-005--dijital-onam-ve-imza) | Dijital onam ve imza | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 6; başlamadan onay biçimi kararı: "okudum, onaylıyorum" mı e-imza mı) |
 | [MSG-001](../backlog/feature-backlog.md#msg-001--klinik-inbox) | Klinik inbox | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
@@ -361,7 +421,7 @@ Planlandı: 10 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30
 | [MSG-006](../backlog/feature-backlog.md#msg-006--konuşma-arşivleme-ve-kapatma) | Konuşma arşivleme ve kapatma | Araştırılacak | Sıraya alındı (kullanıcı 2026-11-22, sıra 5; önce araştırma ve tasarım) |
 | [IMG-005](../backlog/feature-backlog.md#img-005--dicom-desteği-araştırması) | DICOM desteği araştırması | Araştırılacak |  |
 | [IMG-006](../backlog/feature-backlog.md#img-006--dijital-röntgen-cihazı-entegrasyonu-araştırması) | Dijital röntgen cihazı entegrasyonu araştırması | Araştırılacak |  |
-| [INT-001](../backlog/feature-backlog.md#int-001--laboratuvar-cihazı-entegrasyonu-araştırması) | Laboratuvar cihazı entegrasyonu araştırması | Araştırılacak |  |
+| [INT-001](../backlog/feature-backlog.md#int-001--laboratuvar-cihazı-entegrasyonu-araştırması) | Laboratuvar cihazı entegrasyonu araştırması | Araştırılacak | 2026-12-04 19:55: cihaz entegrasyonu canlıda (ADR-059); gerçek cihaz bağlantısı klinik bilgisi bekliyor. Backlog durumu güncellenmedi |
 | [RECORD-003](../backlog/feature-backlog.md#record-003--record-attachment) | Record attachment | Canlıda (kısmen) | Dosya eki yalnız görüntüleme ve lab kayıtlarında |
 | [PORTAL-002](../backlog/feature-backlog.md#portal-002--portal-hayvan-profili) | Portal hayvan profili | Canlıda (kısmen) | Fotoğraf, belge, not, ziyaret yok |
 | [PORTAL-003](../backlog/feature-backlog.md#portal-003--portal-reminders-visits-ve-documents) | Portal reminders, visits ve documents | Canlıda (kısmen) | Ziyaret ve belge listesi yok |
@@ -418,11 +478,11 @@ Planlandı: 10 · Araştırılacak: 10 · Canlıda (kısmen): 10 · Canlıda: 30
 
 ## P3 (11 madde)
 
-Planlandı: 3 · Araştırılacak: 7 · Ertelendi: 1
+Planlandı: 2 · Araştırılacak: 7 · Canlıda (kısmen): 1 · Ertelendi: 1
 
 | Kimlik | Başlık | Durum | Not |
 |---|---|---|---|
-| [APPT-030](../backlog/feature-backlog.md#appt-030--whatsapp-bildirimleri) | WhatsApp bildirimleri | Planlandı |  |
+| [APPT-030](../backlog/feature-backlog.md#appt-030--whatsapp-bildirimleri) | WhatsApp bildirimleri | Canlıda (kısmen) | Hatırlatma WhatsApp'tan: tek tık ve otomatik (2026-12-01, INT-004); onay kanalı ve gerçek Meta gönderimi yok |
 | [APPT-033](../backlog/feature-backlog.md#appt-033--qr-kod-ile-randevu-sayfası) | QR kod ile randevu sayfası | Planlandı |  |
 | [UX-010](../backlog/feature-backlog.md#ux-010--ingilizce-dil-desteği) | İngilizce dil desteği | Planlandı | P3'e alındı (kullanıcı, 2026-11-17): sonra yapılacak |
 | [EXAM-014](../backlog/feature-backlog.md#exam-014--item-rules-bundle-ve-record-oluşturma) | Item rules (bundle ve record oluşturma) | Araştırılacak |  |
@@ -446,7 +506,7 @@ Kaynak: koordinatör bildirimi 2026-11-23 (kullanıcı isteği: kaybolmasın, so
 | 4 |  | e-Fatura / e-Arşiv | — | Kod hazır, Nilvera hesabı yok |
 | 5 |  | Online ödeme | — | iyzico canlı anahtarı ertelendi |
 | 6 | Satıştan önce | SMS | INT-003 | M; ücretli hesap |
-| 7 |  | Otomatik WhatsApp | INT-004 | Araştırma bitti (`whatsapp-otomatik-arastirma.md`), ~10–15 gün |
+| 7 |  | ~~Otomatik WhatsApp~~ | INT-004 | Canlıda 2026-12-01 (ADR-057); gerçek Meta hesabı bekleniyor |
 | 8 |  | İYS | TIER-012 |  |
 | 9 |  | Toplu fiyat güncelleme | yeni | S |
 | 10 |  | Telefon uygulaması + push | MOBILE-002/003 | Mağaza hesapları ertelendi |
@@ -462,16 +522,16 @@ Kaynak: koordinatör bildirimi 2026-11-23 (kullanıcı isteği: kaybolmasın, so
 | 20 |  | Personel / İK | — |  |
 | 21 |  | Görev yönetimi | MSG-004 |  |
 | 22 |  | Pet otel / konaklama | — |  |
-| 23 |  | IDEXX / cihaz entegrasyonu; PACS/DICOM | INT-001; IMG-005/006 |  |
+| 23 |  | IDEXX / cihaz entegrasyonu; PACS/DICOM | INT-001; IMG-005/006 | Cihaz köprüsü canlıda 2026-12-04 (ADR-059); gerçek cihaz bağlantısı klinik bilgisi bekliyor. PACS/DICOM yok |
 | 24 |  | AI ile alış faturası okuma, teşhis yardımı | AI-105 |  |
 | 25 |  | Kliniğin kendi alan adı | ADR-045 |  |
-| 26 |  | Kiracı kapatma ve veri imha akışı | TRIAL-010 | P2'de de var |
+| 26 |  | ~~Kiracı kapatma ve veri imha akışı~~ | TRIAL-010 | Canlıda 2026-12-01 (ADR-058) |
 | 27 |  | Hastane paketi | ADR-034 |  |
 | 28 |  | Büyükbaş tohumlama | — | Hedef dışı |
 
 **Kullanıcı kararı bekleyen ticari konular**
 1. Telefonla destek ve destek saatleri.
-2. Ücretsiz veri taşıma hangi paketlerde (bugün yalnız Kurumsal).
-3. Yıllık indirim (öneri: 8 ay fiyatı; 7.120 / 14.320 / 30.320 TL).
+2. ~~Ücretsiz veri taşıma hangi paketlerde~~ Karar 2026-11-25: tüm paketlerde (ADR-035 eki, canlıda 11-29).
+3. ~~Yıllık indirim~~ Karar 2026-11-29: yıllıkta 2 ay hediye kalır (ADR-035 eki).
 4. Aşı sihirbazı ve hatırlatıcıların tüm paketlere inmesi.
 5. Kurumsal kullanıcı sınırı.

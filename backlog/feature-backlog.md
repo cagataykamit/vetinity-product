@@ -196,7 +196,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Metindeki taahhüdün kodla karşılanması; KVKK imha yükümlülüğü |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
-| **Durum** | Dalda hazır, main'e alınmadı (2026-12-01, `feature/kiraci-silme-onlemleri`, [ADR-058](../decisions/ADR-058-kiraci-kapatma-ve-kalici-silme-onlemleri.md)): platform yöneticisi hesabı kapatır / yeniden açar; kalıcı silme kapanıştan 30 gün sonra, çift onayla ve zorunlu yedekle sunucuda yürür; kapalı hesabın veri paketi `export-tenant` ile. Kalan: kliniğin kendi kapatma talebi kaydı, 90 gün sayacı ve otomatik saklama süresi işi, yazılı teyit metni |
+| **Durum** | Canlıda (2026-12-01 19:03; `feature/kiraci-silme-onlemleri`, [ADR-058](../decisions/ADR-058-kiraci-kapatma-ve-kalici-silme-onlemleri.md)): platform yöneticisi hesabı kapatır / yeniden açar; kalıcı silme kapanıştan 30 gün sonra, çift onayla ve zorunlu yedekle sunucuda yürür; kapalı hesabın veri paketi `export-tenant` ile. Kalan: kliniğin kendi kapatma talebi kaydı, 90 gün sayacı ve otomatik saklama süresi işi, yazılı teyit metni |
 | **Bağımlılıklar** | TRIAL-009 |
 | **Notlar** | Kaynak: 2026-11-23 hukuki metin denetimi. Dışa aktarma bugün salt okunur hesapta da çalışır; `Tenant.Deactivate` girişi kapattığı için kapatılan kiracı dışa aktaramaz. Portal gizlilik metnindeki "giriş ve erişim kayıtları 2 yıl sonra silinir" için de temizleme işi yok |
 
@@ -2702,7 +2702,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Yüksek ulaşılabilirlik |
 | **Öncelik** | P3 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Planlandı |
+| **Durum** | Kısmen canlıda (2026-12-01): hatırlatma WhatsApp'tan tek tık ve otomatik (INT-004); onay kanalı yok |
 | **Bağımlılıklar** | APPT-013, INT-004 |
 | **Notlar** | İlk faz dışı |
 
@@ -2962,7 +2962,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Kullanıcı değeri** | Tanıdık iletişim kanalı |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Yüksek |
-| **Durum** | Geliştirildi (dalda, 2026-12-01; yayında değil) |
+| **Durum** | Canlıda (2026-12-01: tek tık WhatsApp hatırlatma 12:20, otomatik Meta Cloud API 19:03; [ADR-057](../decisions/ADR-057-whatsapp-cloud-api-klinik-hesabi.md)). Gerçek Meta hesabıyla gönderim denenmedi |
 | **Bağımlılıklar** | — |
 | **Notlar** | **2026-12-01 ([ADR-057](../decisions/ADR-057-whatsapp-cloud-api-klinik-hesabi.md)):** otomatik randevu ve aşı hatırlatması kliniğin kendi Meta Cloud API hesabıyla (aracı yok); dal `feature/whatsapp-cloud-api`, kurulum [operations/whatsapp-klinik-kurulumu.md](../operations/whatsapp-klinik-kurulumu.md). Embedded Signup sonra. Paket (2026-11-06, ADR-035): Profesyonel ve Kurumsal; sağlayıcı anlaşması gerekir. **E-Vet SMART (2026-09-27):** Takvim > Hatırlatma — WhatsApp Web handoff, prefilled reminder metni; Business API / server-side send **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#whatsapp-web-handoff-hatırlatma). **E-Vet SMART (2026-10-01):** Müşteri Kartı → Whatsapp — person-message handoff (in-app inbox **gözlemlenmedi**); API/server-side **doğrulanmadı** — → [e-vet.md](../competitors/e-vet.md#müşteri-modül) |
 
