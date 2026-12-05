@@ -1,6 +1,6 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-12-05 22:40 (durum panosu oturumu; 22:36 Veteriner bul düzeltmesi, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Son güncelleme:** 2026-12-05 23:10 (durum panosu oturumu; Veteriner bul koyu tema, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
 > **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): API `56c2d4f9` (2026-12-04 19:55), panel `main-DAOIXTWF.js` ve `styles-22WSFALZ.css` (FE main `8be0410d`, 2026-12-05 22:20; yalnız stil değişti), klinik sitesi `main-2CGNKZJK.js` (18:10), portal `main-ZOGX6TUK.js` (17:40). BE ve FE main origin'de. Son sürüm notu origin'de [2026-11-30 yayın adayı](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); 12-01…12-03 yayınları koordinatörün iş sırası notunda (depo dışında); ürün belgeleri `C:\wt\main-docs` yerel main'de 27 commit ileride, origin'e gönderilmedi. Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
@@ -113,6 +113,7 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Geniş ekran: panel 27" ekranda tüm alanı kullanır ve büyür, tanıtım sitesi orantılı büyür | FE `d9a87dd5` (`feature/genis-ekran`) | Canlıda (2026-12-05 21:25) | Yalnız stil; canlı stil dosyası değişti (sunucuda görüldü) |
 | Tanıtım: önerilen paket kartı hizası; büyük ekranda giriş sayfası kayması | FE `8be0410d` | Canlıda (2026-12-05 22:25) | Canlı stil dosyası değişti (sunucuda görüldü) |
 | Veteriner bul sayfasında üst çubuk hizası | FE `5964b417` | Canlıda (2026-12-05 22:36) | Site servisi 22:36'da yeniden başladı (sunucuda görüldü) |
+| Veteriner bul: koyu tema ve tema düğmesi; tercih tanıtım sitesiyle ortak, Windows ayarını artık izlemez | FE `5d03af47` (main `8340464d`) | Canlıda (2026-12-05 ~22:53) | Site servisi 22:53'te yeniden başladı (sunucuda görüldü); panel derlemesi değişmedi |
 | PORTAL-013: yatıştaki hastayı kamera bağlantısıyla izleme (Vetinity görüntü almaz) | Belge `docs/portal-yatis-kamera` (main-docs yerel) | Planlandı (P2) |  |
 | WhatsApp otomatik kanal araştırması | — | Karar bekliyor | Araştırma bitti, ADR yazılacak (koordinatör bildirimi 2026-11-23) |
 
@@ -189,7 +190,7 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 ## Kullanıcının onayını bekleyenler
 
 **Canlıya çıkış**
-Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25, 2026-11-24 10:25, 11-24 2. yayın, 11-26, 11-28 (iki), 11-29, 11-30/12-01 toplu, 12-01 12:20, 12:35, 19:03, 20:48, 12-02 00:14, 14:03, 14:45, 16:14, 21:55, 23:00, 2026-12-03 12:45, 13:20, 14:05, 14:20, 14:45, 15:05, 15:30, 16:30, 17:25, 17:40, 18:10, 18:50, 21:02, 2026-12-04 10:20, 12:08, 19:55, 20:20, 2026-12-05 21:25, 22:25, 22:36 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
+Yapıldı: 2026-11-16 03:47, 15:28, 18:40, 2026-11-17 21:03, 22:50, 2026-11-19 06:11, 2026-11-20 01:43, 06:30, 08:20, 11:09, 20:27, 2026-11-21 13:31, 14:55, 15:14 2026-11-22 07:40, 22:45 ve 2026-11-23 gecesi (tasarım taraması, 02:31 zaman çizelgesi), 2026-11-23 09:45, 11:00, ~14:25, 2026-11-24 10:25, 11-24 2. yayın, 11-26, 11-28 (iki), 11-29, 11-30/12-01 toplu, 12-01 12:20, 12:35, 19:03, 20:48, 12-02 00:14, 14:03, 14:45, 16:14, 21:55, 23:00, 2026-12-03 12:45, 13:20, 14:05, 14:20, 14:45, 15:05, 15:30, 16:30, 17:25, 17:40, 18:10, 18:50, 21:02, 2026-12-04 10:20, 12:08, 19:55, 20:20, 2026-12-05 21:25, 22:25, 22:36, ~22:53 yayınları (ayrıntı "Şu an yürüyenler"de ve sürüm notlarında). Bekleyen yayın yok.
 
 **Ürün kararı**
 1. ~~RECORD-006 / ADR-043~~ Karar verildi (2026-11-14, Fable önerileri kabul). ADR dalı `docs/adr043-fable-degerlendirme` main'e alınmadı; kodlama "Şu an yürüyenler"de.
