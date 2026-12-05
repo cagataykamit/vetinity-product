@@ -1,6 +1,6 @@
 # Durum panosu
 
-> **Son güncelleme:** 2026-12-05 23:10 (durum panosu oturumu; Veteriner bul koyu tema, koordinatör bildirimi). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
+> **Son güncelleme:** 2026-12-05 23:00 (durum panosu oturumu; durum sorusu için yeniden tarama: sunucu, git, koordinatör notları). Tek bakışta neredeyiz: P0–P3 işleri, yürüyenler, onay ve dış yanıt bekleyenler.
 > **Kaynak:** [backlog](../backlog/feature-backlog.md) + git. "Canlıda" = commit, canlı sürümün atası. Canlı (sunucuda okundu): API `56c2d4f9` (2026-12-04 19:55), panel `main-DAOIXTWF.js` ve `styles-22WSFALZ.css` (FE main `8be0410d`, 2026-12-05 22:20; yalnız stil değişti), klinik sitesi `main-2CGNKZJK.js` (18:10), portal `main-ZOGX6TUK.js` (17:40). BE ve FE main origin'de. Son sürüm notu origin'de [2026-11-30 yayın adayı](../release-notes/2026-11-30-denetim-kolayvet-kurucu.md); 12-01…12-03 yayınları koordinatörün iş sırası notunda (depo dışında); ürün belgeleri `C:\wt\main-docs` yerel main'de 27 commit ileride, origin'e gönderilmedi. Üç depoda main = origin = canlı (push edildi). Ekranlar canlıda denenmedi.
 > **Güncelleme kuralı:** iş bitince, canlıya çıkınca ya da karar verilince bu dosya ve backlog'daki Durum satırı aynı dalda, ayrı commit'le güncellenir.
 
@@ -103,12 +103,12 @@ Backlog dışında yürüyen işler (E-vet aktarma düzeltmeleri, menü yolları
 | Yerinde köprüler 1–5: sihirbazda online randevu anahtarı, Talepler boş durumu, Ayarlar'da özellik durum etiketleri, aşı sonrası hatırlatma uyarısı | FE `2ff4732f`, BE `ea9aeab5`, FE `3c71f26f` | Canlıda (2026-12-03 14:45, 15:05) | Migration yok |
 | Portal daveti akışta (PORTAL-009): yeni müşteride davet kutusu, toplu davet yalnız hiç davet almamışa; Sekreter ve Veteriner davet edebilir | BE `1ccaf47d`, `1bb8296f`, FE `cacdf18d` | Canlıda (2026-12-03 15:30, 16:30) | Seed: `OwnerPortal.Invite` 4 rol bağı |
 | Portalda lab ve görüntüleme sonuçları, hekim "Sahibiyle paylaş" (PORTAL-012; ADR-031 AK-8 eki) | BE `1bb8296f`, FE `5dbbeabe` | Canlıda (2026-12-03 16:30) | Migration `AddOwnerResultShares`, yedek 16:25. Belge dalı yalnız yerel main-docs'ta |
-| Demo: portal vitrini müşterisi, gerçekçi röntgen ve notları, gece sıfırlama (her gün 05:00, `/etc/cron.d/vetinity-demo-sifirla`), demo talep birikmesi düzeltmesi | BE `35882313`, `04000d37`, `d89f0cc8` (yalnız DbMigrator) | Canlıda (2026-12-03 17:25–18:50) | Cron dosyası ve son günlük satırı (18:49 bitti) sunucuda görüldü |
+| Demo: portal vitrini müşterisi, gerçekçi röntgen ve notları, gece sıfırlama (her gün 05:00, `/etc/cron.d/vetinity-demo-sifirla`), demo talep birikmesi düzeltmesi | BE `35882313`, `04000d37`, `d89f0cc8` (yalnız DbMigrator) | Canlıda (2026-12-03 17:25–18:50); **gece sıfırlama 12-04 ve 12-05 05:00'te başarısız** | Günlükte iki gece de "bitti" yok: DbMigrator `seed-demo-clinic` `UX_Visits_TenantId_PetId_Active` benzersiz indeksinde çift kayıt hatasıyla düşüyor; ayrıca betik `api.env` 13. satırını kabuk komutu gibi okuyor. Demo verisi 12-03 18:49'dan beri sıfırlanmadı (pano taraması 2026-12-05) |
 | Muhasebe menü adı: "Para" → "Muhasebe", "Ödemeler" → "Tahsilatlar", Kasa başa | FE `bb92f005` (main `7ca4d6d7`) | Canlıda (2026-12-03 21:02) |  |
 | Gider kaydı (M1) ve gelir-gider raporu (M2), her pakette | BE `cc844534`, FE `f6c08a9b` (main `7ca4d6d7`); belge `docs/gider-kaydi-backlog` `f0e2d84` (main-docs yerel) | Canlıda (2026-12-03 21:02) | Migration `AddExpenses`, yedek 21:00; seed 3 yeni izin. Canlıda girişle denenmedi |
 | Banka ve POS hesapları (M3, FIN-012) | BE `c7bf19a0`, FE `7b50106e`; belge `docs/banka-pos-backlog` `3066c9d` (main-docs yerel `5489ea8`) | Canlıda (2026-12-04 10:20) | Migration `AddBankAndPosAccounts`, yedek 10:18. Canlıda girişle denenmedi |
 | Müşteri hesap ekstresi (M4, FIN-013) | BE `75ea4d04`, FE `c482f4e4`; belge `docs/musteri-ekstresi-backlog` `7b3e949` (main-docs yerel) | Canlıda (2026-12-04 12:08) | Migration yok. Canlıda girişle denenmedi |
-| Kalan muhasebe eksikleri: M6 mali müşavir dökümü, M7 borç vadesi ve hatırlatma, M5 tedarikçi cari (E8 ile) | Analiz `docs/muhasebe-esik-analizi` `65dba79` (main-docs yerel) | Sırada (sıradaki M6) | Kullanıcı: "eksikleri yapalım" |
+| Kalan muhasebe eksikleri: M6 mali müşavir dökümü, M7 borç vadesi ve hatırlatma, M5 tedarikçi cari (E8 ile) | Analiz `docs/muhasebe-esik-analizi` `65dba79` (main-docs yerel) | Sırada | Önce cihazların klinikte tek tek bağlanması, sonra M6, M7, M5 (koordinatör notu; cihaz entegrasyonu öncelikli) |
 | Cihaz entegrasyonu ([ADR-059](../decisions/ADR-059-cihaz-entegrasyonu.md); kliniğe kurulan köprü programı bizde). Pilot klinik cihazları: MNCHIP biyokimya, Hasvet VH3 hemogram, Regius Σ II CR | BE `56c2d4f9`, FE `1f0e12b8`, `8543d9d1` | Canlıda (2026-12-04 19:55; köprü kurulum paketi 20:20) | Migration `AddDeviceIntegration`. Köprü 0.1.1 kurulum paketi panelden indirilir (Ayarlar › Cihazlar ve köprü). Gerçek cihaz bağlantısı klinik bilgisi bekliyor (koordinatör bildirimi) |
 | Geniş ekran: panel 27" ekranda tüm alanı kullanır ve büyür, tanıtım sitesi orantılı büyür | FE `d9a87dd5` (`feature/genis-ekran`) | Canlıda (2026-12-05 21:25) | Yalnız stil; canlı stil dosyası değişti (sunucuda görüldü) |
 | Tanıtım: önerilen paket kartı hizası; büyük ekranda giriş sayfası kayması | FE `8be0410d` | Canlıda (2026-12-05 22:25) | Canlı stil dosyası değişti (sunucuda görüldü) |
@@ -175,7 +175,8 @@ Kaynak: eski koordinatörün arşivden önceki devir notu (`C:Vetinitykoordinato
 8. Koordinatörün karar listesi (`karar-bekleyenler-2026-11-30.md`, depo dışında): oda indirimi, SMS modeli, AI ek kredi satışı, P4 önceliklendirme ve diğerleri.
 
 **2026-12-03 devrinden kalanlar**
-1. `C:\wt\main-docs` yerel main origin'den ayrışık (27 ileri, 26 geri): ADR-045 eki, portal davet/sonuç belgeleri, PORTAL-013, muhasebe analizi gönderilmedi. Ayrışma çözülmeli.
+0. Demo gece sıfırlaması 12-04 ve 12-05'te başarısız (ayrıntı "Şu an yürüyenler"de, koordinatöre iletildi).
+1. `C:\wt\main-docs` yerel main origin'den ayrışık (2026-12-05: 39 ileri, 26 geri): ADR-045 eki, portal davet/sonuç belgeleri, PORTAL-013, muhasebe analizi gönderilmedi. Ayrışma çözülmeli.
 2. ADE Endüstriyel test kiracısı: kullanıcı panelden kapatacak; kalıcı silme en erken kapanış + 30 gün (~2027-01-02, ADR-058).
 3. Demo: sitedeki Vetinity logosunu kaldırmak (Web sayfam › Marka › Yayınla); aydınlatma metnindeki telefon ve adresi uydurma bilgiyle değiştirmek; 5 eski bölüm başlığını boşaltıp yayınlamak (kullanıcı).
 4. Satış ortağı panel girişi için daveti ve portal demo hesabının parolasını kullanıcı koyacak.
@@ -520,7 +521,7 @@ Kaynak: koordinatör bildirimi 2026-11-23 (kullanıcı isteği: kaybolmasın, so
 | 20 |  | Personel / İK | — |  |
 | 21 |  | Görev yönetimi | MSG-004 |  |
 | 22 |  | Pet otel / konaklama | — |  |
-| 23 |  | IDEXX / cihaz entegrasyonu; PACS/DICOM | INT-001; IMG-005/006 |  |
+| 23 |  | IDEXX / cihaz entegrasyonu; PACS/DICOM | INT-001; IMG-005/006 | Cihaz köprüsü canlıda 2026-12-04 (ADR-059); gerçek cihaz bağlantısı klinik bilgisi bekliyor. PACS/DICOM yok |
 | 24 |  | AI ile alış faturası okuma, teşhis yardımı | AI-105 |  |
 | 25 |  | Kliniğin kendi alan adı | ADR-045 |  |
 | 26 |  | ~~Kiracı kapatma ve veri imha akışı~~ | TRIAL-010 | Canlıda 2026-12-01 (ADR-058) |
