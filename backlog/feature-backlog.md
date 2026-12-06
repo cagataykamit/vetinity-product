@@ -3410,7 +3410,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Başlık** | Otomatik hatırlatıcılar |
 | **Kategori** | TIER |
 | **Problem** | Bugün e-posta ile aşı ve randevu hatırlatması var; klinik diğer takipleri elle yapıyor |
-| **Önerilen çözüm** | Paket: Profesyonel ve Kurumsal. Klinik başına ayarlanabilir kurallar (ör. kontrol muayenesi, borç); kanal önce e-posta, SMS ve WhatsApp entegrasyonlar gelince. Bugünkü e-posta hatırlatması Temel'de kalır. Kural listesi tasarımda netleşir |
+| **Önerilen çözüm** | Paket: kontrol ve borç kuralı tüm paketlerde, "uzun süredir gelmeyen" (ticari ileti) Profesyonel ve Kurumsal (2026-12-06 kullanıcı kararı, ADR-035; önce yalnız Profesyonel ve Kurumsal). Klinik başına ayarlanabilir kurallar (ör. kontrol muayenesi, borç); kanal önce e-posta, SMS ve WhatsApp entegrasyonlar gelince. Bugünkü e-posta hatırlatması Temel'de kalır. Kural listesi tasarımda netleşir |
 | **Kullanıcı değeri** | Müşteri geri dönüşü elle takip gerektirmez |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |
@@ -3442,7 +3442,7 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Başlık** | Otomatik aşı sihirbazı |
 | **Kategori** | TIER |
 | **Problem** | Aşı takibi var ama aşı takvimi hekim tarafından tek tek planlanıyor |
-| **Önerilen çözüm** | Paket: Profesyonel ve Kurumsal. Tür ve yaşa göre klinikçe tanımlı takvimden önerilen aşı planı; hekim onaylar. Bugünkü aşı takibi Temel'de kalır. Klinik içerik tasarımda netleşir |
+| **Önerilen çözüm** | Paket: tüm paketler (2026-12-06 kullanıcı kararı, ADR-035; önce Profesyonel ve Kurumsal). Tür ve yaşa göre klinikçe tanımlı takvimden önerilen aşı planı; hekim onaylar. Bugünkü aşı takibi Temel'de kalır. Klinik içerik tasarımda netleşir |
 | **Kullanıcı değeri** | Aşı planı hızlanır, atlanan doz azalır |
 | **Öncelik** | P2 |
 | **Tahmini zorluk** | Orta |

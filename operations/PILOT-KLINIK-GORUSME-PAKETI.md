@@ -14,7 +14,7 @@ Bunlar netleşmeden kliniğe söz verme; görüşmede "bunu size yazılı iletec
 | 2 | Pilot süresi | Öneri: 2 hafta gölge + 4 hafta gerçek kullanım; sonunda birlikte değerlendirme |
 | 3 | Başlangıç tarihi | Sunucu kurulumuna bağlı (bölüm 6). Kurulum ve doğrulama hazır olduktan sonra en az 1 hafta pay bırak; kesin tarih verme |
 | 4 | Sözleşme tarafı | **Karar (kullanıcı, 2026-11-09): Vetinity şahıs işletmesi olarak kurulacak.** Metinlerdeki `[Şirket unvanı]` yerine işletme sahibinin adı soyadı ve işletme adı, `[MERSİS/ticaret sicil no]` yerine vergi dairesi ve vergi numarası yazılır (kayıt tamamlanınca). Kuruluş tarihi, Bağ-Kur ve iş yeri adresi mali müşavir sorusu (HBS/e-belge paketi madde 10–12) |
-| 5 | Destek kanalı | **Karar (2026-11-09): WhatsApp destek hattı 0543 958 00 91**; panelin sol menüsünün altında "WhatsApp destek" bağlantısı hazır mesajla (klinik adıyla) açılır. Açık: hangi saatler, mesai dışında acil durumda kim aranır (kılavuz §12) |
+| 5 | Destek kanalı | **Karar (2026-11-09): WhatsApp destek hattı 0543 958 00 91**; panelin sol menüsünün altında "WhatsApp destek" bağlantısı hazır mesajla (klinik adıyla) açılır. **Kurucu klinik (2026-12-06, ADR-035):** ilk 10 kurucu kliniğe paket ayırmadan hafta içi mesai saatlerinde telefonla destek. Açık: hangi saatler, mesai dışında acil durumda kim aranır (kılavuz §12) |
 | 6 | Bakım saati | Öneri: hafta içi 23:00–01:00 |
 | 7 | Veri kaybı ve kesinti hedefi | Öneri: en çok 15 dk veri kaybı, en çok 4 saat kesinti (ADR-014 K2'yi yazılı kabul) |
 
@@ -89,7 +89,7 @@ Gösterim **canlıdan** yapılır (`https://panel.vetinity.com`, 2026-11-10'dan 
 3. **Muayene:** randevudan muayene aç, metin parçaları, vital, kesinleştirme ve ek not.
 4. **Ücret ve ödeme:** ücret, tahsilat, bakiye, gün sonu, kasa sayımı (Kurumsal).
 5. **Aşı:** aşı kaydı, aşı sihirbazı (takvimden öneri, hekim onayı), aşı defteri, HBS yardımcısı.
-6. **Hatırlatmalar:** aşı/randevu e-postası, onayla/iptal ve takvime ekle bağlantıları, otomatik hatırlatıcılar (kontrol, borç).
+6. **Hatırlatmalar:** aşı/randevu e-postası, onayla/iptal ve takvime ekle bağlantıları, otomatik hatırlatıcılar (kontrol, borç; 2026-12-06'dan beri aşı sihirbazıyla birlikte tüm paketlerde).
 7. **Hasta sahibi portalı:** aşı, randevu, bakiye; portaldan randevu talebi.
 8. **Klinik web sitesi:** sihirbaz, canlı önizleme, en yakın müsait saatler.
 9. **Raporlar:** ana ekranda soru kartları ve "Bakmanız gerekenler" bandı (ADR-052; Özet sayfası kaldırıldı), ardından gün sonu, borç raporu, işletme performansı ve kırılımlar, kayıt defterleri.
