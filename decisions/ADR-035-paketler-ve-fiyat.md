@@ -103,3 +103,14 @@ Kullanıcı kararı: fiyatlar 2027 başında artacak; 2 yıllık fiyat kilidi Ve
 - **Fiyat kilidi özelliği** genel kod koşulu olarak kodda kalır (0 = yok); kurucu kodunda 0'dır.
 - **Tanıtım ve belgeler:** "2 yıl fiyat kilidi" yerine "2 yıl %20 indirim". Ekran etiketi "Kurucu klinik" kalır; kod adı seçilince ayrıca değişir.
 - **Uygulama:** dal `feature/kurucu-indirim-24-ay`, BE `2bdd22aa` `02d134cc`, FE `c8a89c15` `7f4f60f7`. Canlıda önce migration `AddDiscountCodeDurationMonths`, sonra kurucu kodu yönetici ekranından: %20, indirim süresi 24, komisyon 0, limit 10, ücretsiz ay 3, fiyat kilidi 0.
+
+## Ek (2026-12-06): Aşı sihirbazı, kontrol ve borç hatırlatıcısı tüm paketlerde; kurucu kliniğe telefon desteği
+
+Kullanıcı kararı: rakip aşı sihirbazını ve hatırlatıcıları en küçük pakette veriyor; Temel kısılmış görünmesin.
+
+- **Otomatik aşı sihirbazı** (TIER-005, `VaccinationWizard`) Temel dahil **tüm paketlerde**.
+- **Kontrol muayenesi ve ödenmemiş bakiye hatırlatıcısı** (TIER-003, `FollowUp`, `Debt`) **tüm paketlerde**.
+- **"Uzun süredir gelmeyen" hasta hatırlatıcısı** (TIER-003, `NoReturn`, ticari ileti; İYS kaydı ve sahip onayı ister) **Profesyonel ve Kurumsal**'da kalır. `AutomatedReminders` özelliği artık yalnız bu ticari ileti kuralını bağlar; hangi kuralın paket istediği backend'de tek yerde (`ClinicReminderRulePlan`).
+- Paketler sayfası ve tanıtım kartlarında "Otomatik hatırlatıcılar" satırı ikiye ayrıldı: "Kontrol ve borç hatırlatıcısı" (tüm paketler), "Uzun süredir gelmeyen hasta hatırlatıcısı" (Profesyonel ve Kurumsal).
+- **Kurucu klinik:** ilk 10 kurucu kliniğe paket ayırmadan **hafta içi mesai saatlerinde telefonla destek**. Panelde ve sitede kurucu klinik teklifinin metni yoktur (teklif yalnız kodla ve Abonelik ekranındaki "Açılış teklifi" kartında koddan gelen ücretsiz ay ve indirimle görünür; telefon desteği koda bağlı bir koşul değildir), bu yüzden metne satır eklenmedi; Paketler sayfasının Destek satırı değişmedi (telefon yalnız Kurumsal). Görüşmede ve teklif metinlerinde (pilot görüşme paketi) söylenir.
+- **Uygulama:** dal `feature/paket-hatirlatici` (BE, FE), migration yok. Sözleşmeler backend `docs/PLAN_FEATURES_API_CONTRACT.md`, `AUTOMATED_REMINDERS_API_CONTRACT.md` (kural yanıtına `requiredPlanFeature`; 403 yalnız ticari kuralı kapalıdan açığa geçirirken), `VACCINATION_SCHEDULE_API_CONTRACT.md`.
