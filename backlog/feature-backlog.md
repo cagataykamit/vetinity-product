@@ -1264,6 +1264,22 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Bağımlılıklar** | FIN-010 (gider), FIN-011 (gelir-gider), FIN-012 (banka ve POS hesapları), ADR-036 (e-belge) |
 | **Notlar** | Sözleşme backend `docs/ACCOUNTANT_PACKAGE_API_CONTRACT.md`. Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M6. Kararlar (rakip pratiğinden türetildi, 2026-12-07): uç `Expenses.Read` (sahip, klinik yöneticisi); tek klinik, en çok 366 gün; her bölüm kendi okuma iznine bağlı, izni olmayan bölümün sayfası yazılmaz ve Özet'te "Yetkiniz olmadığı için dökümde yok" yazar. e-Belge dönemi kesilme zamanına göre; iptal edilen ve alıcının reddettiği belge listede durumuyla görünür, toplama girmez; test ortamı belgesi alınmaz; VKN/TCKN panelle aynı maskeli; matrah ve KDV oran bazında, e-SMM stopajı ayrı. Tahsilatlar işaretli (iptal ve kredi iadesi eksi), ödeme yöntemine göre net. İptal edilen gider yazılmaz. Kasa ve Banka sayfası kasa hareketleri raporunun satırlarıyla aynı; Özet'te hesap başına devreden, net tahsilat, (hareket varsa) giriş/çıkış/aktarım, dönem sonu. JSON önizleme ve denetim kaydı yok. Ortak Excel yazıcısı çok sayfalı çalışma kitabını ve bilgi satırlarını destekler (`RegisterXlsxWriter.AddSheet`) |
 
+### FIN-015 — Borca vade ve hatırlatma (muhasebe eşik analizi M7)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | FIN-015 |
+| **Başlık** | Borca vade ve vadesi geçen borçlar |
+| **Kategori** | Finans |
+| **Problem** | Klinik "ay sonunda öderim" diyen müşterinin borcuna vade yazamıyordu; borç hatırlatıcısı vadeye bakmadan ücretten N gün sonra gidiyordu; vadesi geçenler ayrı listelenemiyordu |
+| **Önerilen çözüm** | Ücrete isteğe bağlı ödeme vadesi (yeni ücrette alan; ücret listesinde ve müşteri kartında "Vade" ile var olan açık ücretlere toplu verilir/kaldırılır). Raporlar › Muhasebe › "Vadesi geçen borçlar": müşteri, telefon, vadesi geçen tutar, ücret sayısı, en eski vade, gecikme günü; en az gecikme ve arama filtresi; CSV/Excel/PDF. Müşteri kartında "Açık borç" altında vadesi geçen tutar ve gün; ücret listesinde vade etiketi; ekstrede ve ekstre PDF'inde ücret satırında vade. Borç hatırlatıcısı vadeli ücrette vadeden sonraki gün gider ve vadeyi yazar; vadesiz ücret eski N gün kuralıyla devam eder |
+| **Kullanıcı değeri** | Veresiye takibi: kime ne zaman ödeme sözü verildiği ve kimin geciktiği tek listede; hatırlatma doğru günde gider |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştirildi (2026-12-08), dal `feature/borc-vade` (BE ve panel), main'e birleşmedi, origin'e gönderilmedi. Migration `20261207222230_AddChargeDueDate` (yalnız ekleyici, `Charges.DueDate date NULL` + filtreli indeks); canlıya uygulanmadı. Yeni izin yok, her pakette açık. Panel sahte API ile ekran görüntüsünde görüldü; gerçek backend ile tarayıcıda denenmedi |
+| **Bağımlılıklar** | FIN-013 (müşteri hesap ekstresi), otomatik hatırlatma kuralları (Debt), borç raporu (`OUTSTANDING_BALANCE_REPORT_API_CONTRACT.md`) |
+| **Notlar** | Sözleşme backend `docs/CHARGE_DUE_DATE_API_CONTRACT.md`. Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M7. Kararlar (rakip pratiğinden türetildi, 2026-12-08): K1 vade ücret düzeyinde, yalnız tarih; müşteri varsayılan vadesi yok. K2 bugün ≤ vade ≤ bugün+365; kaldırma serbest; ödenmiş ya da iptal ücrete vade verilmez (409). K3 vadesi geçmiş = vade < bugün (İstanbul) ve kalan > 0; vade günü gecikme sayılmaz. K4 vade vermek `Charges.Create` ister, denetim kaydı `Charge.SetDueDate`; tek istekte tek müşterinin en çok 100 ücreti, atomik. K5 vadeli ücret vadeden sonraki gün hatırlatma adayı olur, N yalnız vadesiz ücrete uygulanır. K6 iletide vade yazar, tutar yazmaz. K7 liste müşteri bazında. Bilinen sınırlar: vade uzatılırsa aynı ücrete ikinci ileti gitmez (tekilleştirme ücret başına); vadesiz ücretler bu listede yok (Borç raporunda); demo verisinde vadeli ücret yok |
+
 ---
 
 ## CHECKOUT — Ziyaret kapanışı ve tahsilat
