@@ -1280,6 +1280,22 @@ Kod-belge kuralı (WORKFLOW.md): kod main'e alınınca ilgili maddenin Durum sat
 | **Bağımlılıklar** | FIN-013 (müşteri hesap ekstresi), otomatik hatırlatma kuralları (Debt), borç raporu (`OUTSTANDING_BALANCE_REPORT_API_CONTRACT.md`) |
 | **Notlar** | Sözleşme backend `docs/CHARGE_DUE_DATE_API_CONTRACT.md`. Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M7. Kararlar (rakip pratiğinden türetildi, 2026-12-08): K1 vade ücret düzeyinde, yalnız tarih; müşteri varsayılan vadesi yok. K2 bugün ≤ vade ≤ bugün+365; kaldırma serbest; ödenmiş ya da iptal ücrete vade verilmez (409). K3 vadesi geçmiş = vade < bugün (İstanbul) ve kalan > 0; vade günü gecikme sayılmaz. K4 vade vermek `Charges.Create` ister, denetim kaydı `Charge.SetDueDate`; tek istekte tek müşterinin en çok 100 ücreti, atomik. K5 vadeli ücret vadeden sonraki gün hatırlatma adayı olur, N yalnız vadesiz ücrete uygulanır. K6 iletide vade yazar, tutar yazmaz. K7 liste müşteri bazında. Bilinen sınırlar: vade uzatılırsa aynı ücrete ikinci ileti gitmez (tekilleştirme ücret başına); vadesiz ücretler bu listede yok (Borç raporunda); demo verisinde vadeli ücret yok |
 
+### FIN-016 — Tedarikçi cari (muhasebe eşik analizi M5)
+
+| Alan | Değer |
+|---|---|
+| **Kimlik** | FIN-016 |
+| **Başlık** | Tedarikçi cari |
+| **Kategori** | Finans |
+| **Problem** | Tedarikçi kavramı yoktu (mal kabulde serbest metin ad); ecza deposuna ya da firmaya ne kadar borçlu olunduğu, hangi alışın vadesinin geçtiği izlenemiyordu |
+| **Önerilen çözüm** | Muhasebe › "Tedarikçiler": tedarikçi kartı (ad, VKN/TCKN, telefon, e-posta, adres, not, aktif/pasif). Borç iki yoldan yazılır: mal kabulde tedarikçi seçilir (tutar varsayılanı maliyet toplamı, isteğe bağlı vade) ya da kartta "Alış ekle" (gün, vade, tutar, belge no). Ödeme tedarikçi seçilmiş giderdir (kasa/banka/POS çıkışı gider kuralıyla), kısmi ödeme serbest. Kartta bakiye, vadesi geçen tutar, en yakın vade ve dönemli ekstre (PDF/Excel). Raporlar › Muhasebe › "Tedarikçi borçları" (yalnız vadesi geçenler filtresi, CSV/Excel/PDF). Muhasebeci dökümünde "Tedarikçiler" sayfası |
+| **Kullanıcı değeri** | Klinik depoya borcunu ve vadesini tek yerde görür; ödeme gider olarak gelir-gider raporuna zaten girer |
+| **Öncelik** | P1 |
+| **Tahmini zorluk** | Orta |
+| **Durum** | Geliştirildi (2026-12-08), dal `feature/tedarikci-cari` (BE ve panel), main'e birleşmedi, origin'e gönderilmedi. Migration `20261208185130_AddSuppliers` (yalnız ekleyici: `Suppliers`, `SupplierBills`, `Expenses.SupplierId`); hiçbir paylaşılan veritabanına uygulanmadı. Yeni izin yok (gider izinleri), her pakette açık. Panel sahte API ile ekran görüntüsünde görüldü; gerçek backend ile tarayıcıda denenmedi |
+| **Bağımlılıklar** | FIN-010 (gider), FIN-012 (banka ve POS hesapları), FIN-014 (muhasebeci dökümü), mal kabul (`GOODS_RECEIPT_API_CONTRACT.md`) |
+| **Notlar** | Sözleşme backend `docs/SUPPLIERS_API_CONTRACT.md`, `docs/EXPENSES_API_CONTRACT.md`, `docs/GOODS_RECEIPT_API_CONTRACT.md`, `docs/ACCOUNTANT_PACKAGE_API_CONTRACT.md`. Kaynak `roadmap/MUHASEBE-ESIK-ANALIZI-2026-12.md` (dal `docs/muhasebe-esik-analizi`) M5. Kararlar (rakip pratiğinden türetildi, 2026-12-08): tek hesap yeri `SupplierLedger`; tedarikçi kiracı genelinde, alış tek klinikte; izinler okuma `Expenses.Read`, kart/alış/ödeme `Expenses.Create`, alış iptali `Expenses.Void`; mal kabulde borç `Expenses.Create` ister (yoksa 403, stok da yazılmaz); borçtan fazla ödeme yazılmaz (409, ADR-012 ile tutarlı), avans ve iade alışı sonraki dilim; ödeme alışa bağlanmaz, en eski alıştan kapatır; vadesi geçmiş = vade < bugün (İstanbul); ödemeyle kapanmış alış iptal edilmez (önce gider iptali); pasif tedarikçiye alış ve ödeme yazılmaz; muhasebeci dökümünde VKN/TCKN maskeli; yalnız TRY. Panelde ödeme penceresi tutarı bakiye, türü "Malzeme ve ilaç alımı" önerir. Bilinen sınırlar: mal kabuldeki eski serbest metin tedarikçi adları karta bağlanmadı; demo verisinde tedarikçi yok |
+
 ---
 
 ## CHECKOUT — Ziyaret kapanışı ve tahsilat
